@@ -4,8 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b0791d41-7cf0-46fd-b8e8-7446b0ec6ba7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+    <list default="true" id="b0791d41-7cf0-46fd-b8e8-7446b0ec6ba7" name="Changes" comment="Created skeleton interfaces need for the model. Harry and Elgin also present.">
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/EmployeeData.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/Sale.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/Shift.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/Tool.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/Vehicle.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/dataStructures/status.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/interfaces/Database.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/interfaces/ModelInterface.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/interfaces/PasswordManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/interfaces/Printer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/d4_usecaseDiagram.mdj" beforeDir="false" afterPath="$PROJECT_DIR$/d4_usecaseDiagram.mdj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Model.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Model.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,11 +29,18 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MarkdownSettingsMigration">
@@ -34,7 +55,9 @@
     </option>
   </component>
   <component name="ProjectId" id="2GVmlTYNkIxbxbjQNilwpwYjZkJ" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -46,10 +69,17 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "WebServerToolWindowFactoryState": "false",
     "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "editor.preferences.import"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/data structures" />
+      <recent name="$PROJECT_DIR$/src/model" />
+    </key>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -59,8 +89,16 @@
       <option name="presentableId" value="Default" />
       <updated>1666482275950</updated>
       <workItem from="1666482277127" duration="1000" />
-      <workItem from="1666482851763" duration="307000" />
+      <workItem from="1666482851763" duration="7882000" />
     </task>
+    <task id="LOCAL-00001" summary="Setup project. Created empty Model interface.">
+      <created>1666483269398</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1666483269398</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -76,5 +114,14 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Setup project. Created empty Model interface." />
+    <MESSAGE value="Created skeleton interfaces need for the model. Harry and Elgin also present." />
+    <option name="LAST_COMMIT_MESSAGE" value="Created skeleton interfaces need for the model. Harry and Elgin also present." />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
