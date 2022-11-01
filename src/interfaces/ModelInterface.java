@@ -33,6 +33,17 @@ public interface ModelInterface {
     ArrayList<Shift> getSchedule(String userID, Date startDate, Date EndDate);
 
     /**
+     * This method creates a Shift object, You can remove it, but I don't know how else we're able to logically implement
+     * the functions that need it (ie. addShift(), removeShift(), etcc)
+     *
+     * @param date The date of the shift
+     * @param startTime The start time of the shift
+     * @param endTime The end time of the shift
+     * @return
+     */
+    protected Shift createShift(Data date, Data startTime, Data endTime)
+
+    /**
      * Schedules an employee for a specific shift
      *
      * @param userID the id of the employee to schedule

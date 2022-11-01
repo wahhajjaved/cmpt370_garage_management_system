@@ -20,8 +20,13 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
+	protected Shift createShift(Data date, Data startTime, Data endTime) {
+		return new Shift(date, startTime, endTime);
+	}
+	@Override
 	public boolean addShifts(String userID, Shift shift) {
-		return false;
+
+
 	}
 
 	@Override
