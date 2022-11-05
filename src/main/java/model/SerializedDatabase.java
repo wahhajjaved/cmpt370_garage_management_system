@@ -22,7 +22,12 @@ public final class SerializedDatabase implements Database {
         return instance;
     }
 
+    public ArrayList<EmployeeData> getEmployeeData() {
+        return employeeData;
+    }
 
-
+    public ArrayList<Shift> getShifts() {
+        return shifts;
+    }
 
 }
