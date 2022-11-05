@@ -21,7 +21,7 @@ public final class SerializedDatabase implements Database, Serializable {
 
     public static SerializedDatabase getInstance(){
         if(instance == null){
-            instance = new SerializedDatabase();
+            new SerializedDatabase();
         }
         return instance;
     }
@@ -37,9 +37,22 @@ public final class SerializedDatabase implements Database, Serializable {
     /**
      * Loads data from disk
      */
-    private void load(){
+    private static boolean load(){
+        try{
+            FileInputStream f = new FileInputStream("SerializedDatabase.txt");
+            ObjectInputStream i = new ObjectInputStream(f);
 
-
+            instance = (SerializedDatabase) i.readObject();
+            i.close();
+            f.close();
+            return true;
+        }
+        catch (FileNotFoundException e){
+            return false;
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     /**
