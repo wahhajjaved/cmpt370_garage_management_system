@@ -1,5 +1,7 @@
 package dataStructures;
 
+import java.util.Date;
+
 public class Sale {
 	String firstName;
 	String lastName;
@@ -7,7 +9,11 @@ public class Sale {
 	String price;
 	String plateNumber;
 	String vehicleStatus;
+	Date date;
 
+	public Date getDate() {return date;}
+
+	public void setDate(Date date) {this.date = date;}
 	public String getFirstName() {
 		return firstName;
 	}

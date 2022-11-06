@@ -115,11 +115,9 @@ public class Model implements ModelInterface {
 	@Override
 	public void addSales(Sale sale) {
 		if (sale == null) {
-			return ;
+			return;
 		}
-
-
-
+		allSales.add(sale);
 	}
 
 	@Override
@@ -127,7 +125,13 @@ public class Model implements ModelInterface {
 		if (startDate == null || endDate == null) {
 			return null;
 		}
-		return null;
+		ArrayList<Sale> history = new ArrayList<>();
+		for (Sale s : this.allSales) {
+			if (s.getDate().after(startDate) && s.getDate().before(endDate)) {
+				history.add(s);
+			}
+		}
+		return history;
 	}
 
 	@Override
