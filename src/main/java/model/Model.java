@@ -3,15 +3,17 @@ package model;
 import dataStructures.EmployeeData;
 import dataStructures.Sale;
 import dataStructures.Shift;
+import interfaces.Database;
 import interfaces.ModelInterface;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Map;
 
 //test commit
 public class Model implements ModelInterface {
 
-	//Database dataBase = new SerializedDatabase();
+	Database dataBase;
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
 		if (userName == null || password == null) {
@@ -22,11 +24,19 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public ArrayList<Shift> getSchedule(String userID, Date startDate, Date EndDate) {
-		if (userID == null || startDate == null || EndDate == null) {
+	public ArrayList<Shift> getSchedule(String userID, Date startDate, Date endDate) {
+		if (userID == null || startDate == null || endDate == null) {
 			return null;
 		}
-		return null;
+
+		ArrayList<Shift> modifiedschd = new ArrayList<>(); // filtered dates
+		ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID); // retrieve employees schedule
+		for (Shift s : shifts) {
+			if (s.getDate().after(startDate) && s.getDate().before(endDate)) { // check condition
+				modifiedschd.add(s);
+			}
+		}
+		return modifiedschd;
 	}
 
 	@Override
