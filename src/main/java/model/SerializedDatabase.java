@@ -16,14 +16,12 @@ public final class SerializedDatabase implements Database, Serializable {
     private Map<String, ArrayList<Shift>> shifts;
 
     private SerializedDatabase() {
-        employeeData = new HashMap<>();
-        shifts = new HashMap<>();
         load();
     }
 
     public static SerializedDatabase getInstance(){
         if(instance == null){
-            new SerializedDatabase();
+            instance = new SerializedDatabase();
         }
         return instance;
     }
@@ -39,36 +37,57 @@ public final class SerializedDatabase implements Database, Serializable {
     /**
      * Loads data from disk
      */
-    private static boolean load(){
+    private boolean load(){
         try{
-            FileInputStream f = new FileInputStream("SerializedDatabase.txt");
-            ObjectInputStream i = new ObjectInputStream(f);
+            FileInputStream ef = new FileInputStream("employeeData.txt");
+            ObjectInputStream i1 = new ObjectInputStream(ef);
 
-            instance = (SerializedDatabase) i.readObject();
-            i.close();
-            f.close();
-            return true;
+            employeeData = (Map<String, EmployeeData>) i1.readObject();
+            i1.close();
+            ef.close();
         }
         catch (FileNotFoundException e){
-            return false;
+            employeeData = new HashMap<>();
+            shifts = new HashMap<>();
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
             return false;
         }
+
+        try{
+            FileInputStream sf = new FileInputStream("shifts.txt");
+            ObjectInputStream si = new ObjectInputStream(sf);
+
+            shifts = (Map<String, ArrayList<Shift>>) si.readObject();
+            si.close();
+            sf.close();
+        }
+        catch (FileNotFoundException e){
+            shifts = new HashMap<>();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
     }
 
     /**
      * saves data to disk
      */
-    public static boolean save(){
+    public boolean save(){
         try{
-            FileOutputStream f = new FileOutputStream("SerializedDatabase.txt");
-            ObjectOutputStream o = new ObjectOutputStream(f);
+            FileOutputStream ef = new FileOutputStream("employeeData.txt");
+            ObjectOutputStream eo = new ObjectOutputStream(ef);
+            FileOutputStream sf = new FileOutputStream("shifts.txt");
+            ObjectOutputStream so = new ObjectOutputStream(sf);
 
-            o.writeObject(getInstance());
+            eo.writeObject(employeeData);
+            so.writeObject(shifts);
 
-            o.close();
-            f.close();
+            eo.close();
+            ef.close();
+            sf.close();
+            so.close();
             return true;
         }
         catch (FileNotFoundException e){
@@ -79,8 +98,11 @@ public final class SerializedDatabase implements Database, Serializable {
         }
     }
 
-
-
-
-
+    /**
+     * for unit testing the load function.
+     */
+    public static void resetDB(){
+        instance = null;
+    }
 }
+

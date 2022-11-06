@@ -2,7 +2,7 @@ package dataStructures;
 
 import java.util.Date;
 
-public class EmployeeData {
+public class EmployeeData implements Comparable{
     String id;
     String firstName;
     String midName;
@@ -96,6 +96,28 @@ public class EmployeeData {
 
     public void setEmployeeType(String employeeType) {
         this.employeeType = employeeType;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+        if(o == null)
+            throw new NullPointerException();
+        if(!this.equals(o.getClass()))
+            throw new ClassCastException();
+
+        EmployeeData c = (EmployeeData) o;
+        if( this.id.equals(c.id)  &&
+            this.firstName.equals (c.firstName) &&
+            this.midName.equals( c.midName) &&
+            this.lastName.equals ( c.lastName ) &&
+            this.phone.equals (c.phone) &&
+            this.email.equals(c.email) &&
+            this.dob.equals(c.dob) &&
+            this.sin.equals(c.sin) &&
+            this.employeeType.equals(c.employeeType) )
+            return 0;
+        else
+            return -1;
     }
 }
 
