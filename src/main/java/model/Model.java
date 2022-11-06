@@ -6,13 +6,14 @@ import dataStructures.Shift;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Map;
 
 //test commit
 public class Model implements ModelInterface {
-
+	Map<String,EmployeeData> allEmployeeData;
 	Database dataBase;
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
@@ -77,8 +78,11 @@ public class Model implements ModelInterface {
 
 	@Override
 	public ArrayList<EmployeeData> getAllEmployees() {
-
-		return null;
+		ArrayList<EmployeeData> dataList = new ArrayList<>();
+		for (EmployeeData employee : allEmployeeData.values()) {
+			dataList.add(employee);
+		}
+		return dataList;
 	}
 
 	@Override
@@ -86,7 +90,7 @@ public class Model implements ModelInterface {
 		if (employeeID == null) {
 			return null;
 		}
-		return null;
+		return allEmployeeData.get(employeeID);
 	}
 
 	@Override
@@ -94,6 +98,7 @@ public class Model implements ModelInterface {
 		if (employee == null) {
 			return;
 		}
+		allEmployeeData.put(employee.getId(), employee);
 
 	}
 
@@ -102,6 +107,7 @@ public class Model implements ModelInterface {
 		if (removeID == null) {
 			return;
 		}
+		allEmployeeData.remove(removeID);
 
 	}
 
