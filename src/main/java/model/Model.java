@@ -64,10 +64,16 @@ public class Model implements ModelInterface {
 		if (userID == null || date == null || shift == null) {
 			return false;
 		} else {
+			ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID);
+			ArrayList<Shift> modifiedschd = new ArrayList<>();
 
-			//SerializedDatabase.getInstance().getShifts().get(userID).set();
+			for (Shift s: shifts) {
+				if (s == shift) {
+					s.setDate(date);
+				}
+			}
+			return true;
 		}
-		return false;
 	}
 
 	@Override
