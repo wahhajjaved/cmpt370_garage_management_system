@@ -13,6 +13,7 @@ public class viewSchedule {
     public ListView<String> employeeSchedule;
 
     public void view(){
+        employeeName = new ComboBox<>();
     employeeName.getItems().addAll("Employee 1", "Employee 2", "Employee 3");
 
     }
