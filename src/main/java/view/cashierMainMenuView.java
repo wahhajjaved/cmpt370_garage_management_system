@@ -5,7 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.text.Font;
 
-public class employeeMainMenuView {
+public class cashierMainMenuView {
 
     public Button viewSchedule;
     public Button logOut;
