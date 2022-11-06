@@ -1,5 +1,7 @@
 package dataStructures;
 
+import java.util.Date;
+
 public class EmployeeData {
     String id;
     String firstName;
@@ -7,11 +9,11 @@ public class EmployeeData {
     String lastName;
     String phone;
     String email;
-    String dob;
+    Date dob;
     String sin;
     String employeeType;
 
-    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, String dob,
+    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, Date dob,
                         String sin, String employeeType) {
         this.id = id;
         this.firstName = firstName;
@@ -64,11 +66,11 @@ public class EmployeeData {
         this.email = email;
     }
 
-    public String getDob() {
+    public Date getDob() {
         return dob;
     }
 
-    public void setDob(String dob) {
+    public void setDob(Date dob) {
         this.dob = dob;
     }
 
