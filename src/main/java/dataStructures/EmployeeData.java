@@ -1,17 +1,19 @@
 package dataStructures;
 
-public class EmployeeData {
+import java.util.Date;
+
+public class EmployeeData implements Comparable{
     String id;
     String firstName;
     String midName;
     String lastName;
     String phone;
     String email;
-    String dob;
+    Date dob;
     String sin;
     String employeeType;
 
-    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, String dob,
+    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, Date dob,
                         String sin, String employeeType) {
         this.id = id;
         this.firstName = firstName;
@@ -22,6 +24,14 @@ public class EmployeeData {
         this.dob = dob;
         this.sin = sin;
         this.employeeType = employeeType;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getFirstName() {
@@ -64,11 +74,11 @@ public class EmployeeData {
         this.email = email;
     }
 
-    public String getDob() {
+    public Date getDob() {
         return dob;
     }
 
-    public void setDob(String dob) {
+    public void setDob(Date dob) {
         this.dob = dob;
     }
 
@@ -86,6 +96,28 @@ public class EmployeeData {
 
     public void setEmployeeType(String employeeType) {
         this.employeeType = employeeType;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+        if(o == null)
+            throw new NullPointerException();
+        if(!this.equals(o.getClass()))
+            throw new ClassCastException();
+
+        EmployeeData c = (EmployeeData) o;
+        if( this.id.equals(c.id)  &&
+            this.firstName.equals (c.firstName) &&
+            this.midName.equals( c.midName) &&
+            this.lastName.equals ( c.lastName ) &&
+            this.phone.equals (c.phone) &&
+            this.email.equals(c.email) &&
+            this.dob.equals(c.dob) &&
+            this.sin.equals(c.sin) &&
+            this.employeeType.equals(c.employeeType) )
+            return 0;
+        else
+            return -1;
     }
 }
 
