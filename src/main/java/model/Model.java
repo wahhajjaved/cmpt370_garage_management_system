@@ -43,23 +43,29 @@ public class Model implements ModelInterface {
 	public boolean addShifts(String userID, Shift shift) {
 		if (userID == null || shift == null) {
 			return false;
+		} else {
+			SerializedDatabase.getInstance().getShifts().get(userID).add(shift);
+			return true;
 		}
-		return false;
-
 	}
 
 	@Override
 	public boolean removeShift(String userID, Shift shift) {
 		if (userID == null || shift == null) {
 			return false;
+		} else {
+			SerializedDatabase.getInstance().getShifts().get(userID).remove(shift);
+			return true;
 		}
-		return false;
 	}
 
 	@Override
 	public boolean modifyShift(String userID, Date date, Shift shift) {
 		if (userID == null || date == null || shift == null) {
 			return false;
+		} else {
+
+			//SerializedDatabase.getInstance().getShifts().get(userID).set();
 		}
 		return false;
 	}
