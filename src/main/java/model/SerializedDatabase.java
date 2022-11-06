@@ -6,16 +6,18 @@ import interfaces.Database;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public final class SerializedDatabase implements Database, Serializable {
 
     private static SerializedDatabase instance;
-    private ArrayList<EmployeeData> employeeData;
-    private ArrayList<Shift> shifts;
+    private Map<String,EmployeeData> employeeData;
+    private Map<String, ArrayList<Shift>> shifts;
 
     private SerializedDatabase() {
-        employeeData = new ArrayList<>();
-        shifts = new ArrayList<>();
+        employeeData = new HashMap<>();
+        shifts = new HashMap<>();
         load();
     }
 
@@ -26,11 +28,11 @@ public final class SerializedDatabase implements Database, Serializable {
         return instance;
     }
 
-    public ArrayList<EmployeeData> getEmployeeData() {
+    public Map<String,EmployeeData> getEmployeeData() {
         return employeeData;
     }
 
-    public ArrayList<Shift> getShifts() {
+    public Map<String, ArrayList<Shift>> getShifts() {
         return shifts;
     }
 
