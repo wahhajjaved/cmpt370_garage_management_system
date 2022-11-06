@@ -13,6 +13,7 @@ import java.util.Map;
 
 //test commit
 public class Model implements ModelInterface {
+	ArrayList<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
 	Database dataBase;
 	@Override
@@ -114,7 +115,7 @@ public class Model implements ModelInterface {
 	@Override
 	public void addSales(Sale sale) {
 		if (sale == null) {
-			return;
+			return ;
 		}
 
 	}
