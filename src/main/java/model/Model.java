@@ -118,6 +118,8 @@ public class Model implements ModelInterface {
 			return ;
 		}
 
+
+
 	}
 
 	@Override
@@ -132,6 +134,11 @@ public class Model implements ModelInterface {
 	public Sale getSale(String invoice) {
 		if (invoice == null) {
 			return null;
+		}
+		for (Sale s : this.allSales) {
+			if (s.getInvoiceNumber().compareTo(invoice) == 1) { // find invoice
+				return s;
+			}
 		}
 		return null;
 	}
