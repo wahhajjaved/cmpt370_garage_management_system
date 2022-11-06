@@ -65,7 +65,6 @@ public class Model implements ModelInterface {
 			return false;
 		} else {
 			ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID);
-			ArrayList<Shift> modifiedschd = new ArrayList<>();
 
 			for (Shift s: shifts) {
 				if (s == shift) {
