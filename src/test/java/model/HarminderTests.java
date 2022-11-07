@@ -7,7 +7,7 @@ import dataStructures.Shift;
 import java.util.ArrayList;
 import java.util.Date;
 
-public class harrytests {
+public class HarminderTests {
 
     //data and input
 
