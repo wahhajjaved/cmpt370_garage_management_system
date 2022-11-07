@@ -96,7 +96,7 @@ public interface ModelInterface {
      *
      * @param sale the invoice to be added
      */
-    void addSales(Sale sale);
+    boolean addSales(Sale sale);
 
     /**
      * gets all sales between the specified start date and end date
