@@ -163,14 +163,13 @@ public class mainUI {
             @Override
             public void handle(ActionEvent actionEvent) {
                 viewSchedule.employeeName.getItems().add("Saeed");
-
                 viewSchedule.employeeName.getItems().add("Ivan");
                 viewSchedule.employeeName.getItems().add("Zadck");
                 viewSchedule.employeeName.getItems().add("Indder");
                 viewSchedule.employeeName.getItems().add("Zara");
 
                 int x = 0;
-                while (x < 4) {
+                while (x < viewSchedule.employeeName.getItems().size()) {
                     viewSchedule.employeeSchedule.getItems().add(viewSchedule.employeeName.getItems().get(x) + "--------> No Currect Schedule on File");
                     x++;
                 }
