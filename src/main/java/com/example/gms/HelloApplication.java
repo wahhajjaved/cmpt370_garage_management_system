@@ -13,7 +13,7 @@ public class HelloApplication extends Application {
         mainUI root = new mainUI();
         root.main();
 
-        Scene scene = new Scene(root.root, 900, 900);
+        Scene scene = new Scene(root.root, 800, 800);
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();

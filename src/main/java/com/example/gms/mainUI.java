@@ -186,12 +186,5 @@ public class mainUI {
                 root.getChildren().add(loginPage.loginGroup);
             }
         });
-
-
-
-
-
-
-
     }
 }
