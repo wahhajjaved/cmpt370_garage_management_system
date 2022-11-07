@@ -39,11 +39,7 @@ public class Shift {
 
 	@java.lang.Override
 	public java.lang.String toString() {
-		return "Shift{" +
-				"date=" + date +
-				", startTime=" + startTime +
-				", endTime=" + endTime +
-				'}';
+		return date +"," + startTime +	"," + endTime;
 	}
 
 }

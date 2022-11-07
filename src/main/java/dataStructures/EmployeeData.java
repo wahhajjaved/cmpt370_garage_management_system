@@ -2,7 +2,7 @@ package dataStructures;
 
 import java.util.Date;
 
-public class EmployeeData implements Comparable{
+public class EmployeeData implements Comparable<EmployeeData>{
     String id;
     String firstName;
     String midName;
@@ -99,25 +99,36 @@ public class EmployeeData implements Comparable{
     }
 
     @Override
-    public int compareTo(Object o) {
+    public int compareTo(EmployeeData o) {
         if(o == null)
             throw new NullPointerException();
-        if(!this.equals(o.getClass()))
-            throw new ClassCastException();
 
-        EmployeeData c = (EmployeeData) o;
-        if( this.id.equals(c.id)  &&
-            this.firstName.equals (c.firstName) &&
-            this.midName.equals( c.midName) &&
-            this.lastName.equals ( c.lastName ) &&
-            this.phone.equals (c.phone) &&
-            this.email.equals(c.email) &&
-            this.dob.equals(c.dob) &&
-            this.sin.equals(c.sin) &&
-            this.employeeType.equals(c.employeeType) )
+
+        if( this.id.equals(o.id)  &&
+            this.firstName.equals (o.firstName) &&
+            this.midName.equals( o.midName) &&
+            this.lastName.equals ( o.lastName ) &&
+            this.phone.equals (o.phone) &&
+            this.email.equals(o.email) &&
+            this.dob.equals(o.dob) &&
+            this.sin.equals(o.sin) &&
+            this.employeeType.equals(o.employeeType) )
             return 0;
         else
             return -1;
+    }
+
+    @Override
+    public String toString() {
+        return id + "," +
+                firstName + "," +
+                midName + "," +
+                lastName + "," +
+                phone + "," +
+                email + "," +
+                dob + "," +
+                sin + ",6" +
+                employeeType;
     }
 }
 

@@ -5,104 +5,159 @@ import dataStructures.Shift;
 import interfaces.Database;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public final class SerializedDatabase implements Database, Serializable {
 
-    private static SerializedDatabase instance;
-    private Map<String,EmployeeData> employeeData;
-    private Map<String, ArrayList<Shift>> shifts;
+	private static SerializedDatabase instance;
+	private static Map<String,EmployeeData> employeeData;
+	private  static Map<String, ArrayList<Shift>> shifts;
+	private  static String employeeDataPath = "src/test/resources/employeeData.txt";
+	private  static String shiftsPath = "src/test/resources/shifts.txt";
 
-    private SerializedDatabase() {
-        load();
-    }
 
-    public static SerializedDatabase getInstance(){
-        if(instance == null){
-            instance = new SerializedDatabase();
-        }
-        return instance;
-    }
+	private SerializedDatabase() {
+		load();
+	}
 
-    public Map<String,EmployeeData> getEmployeeData() {
-        return employeeData;
-    }
+	public static SerializedDatabase getInstance(){
+		if(instance == null){
+			instance = new SerializedDatabase();
+		}
+		return instance;
+	}
 
-    public Map<String, ArrayList<Shift>> getShifts() {
-        return shifts;
-    }
+	public Map<String,EmployeeData> getEmployeeData() {
+		return employeeData;
+	}
 
-    /**
-     * Loads data from disk
-     */
-    private boolean load(){
-        try{
-            FileInputStream ef = new FileInputStream("employeeData.txt");
-            ObjectInputStream i1 = new ObjectInputStream(ef);
+	public Map<String, ArrayList<Shift>> getShifts() {
+		return shifts;
+	}
 
-            employeeData = (Map<String, EmployeeData>) i1.readObject();
-            i1.close();
-            ef.close();
-        }
-        catch (FileNotFoundException e){
-            employeeData = new HashMap<>();
-            shifts = new HashMap<>();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-            return false;
-        }
+	/**
+	 * Loads data from disk
+	 */
+	private static boolean load() {
+		File f = new File(employeeDataPath);
+		if(f.exists()) {
+			try {
+				// load employee data
+				Scanner scanner = new Scanner(f);
+				while (scanner.hasNext()) {
+					String id;
+					String firstName;
+					String midName;
+					String lastName;
+					String phone;
+					String email;
+					String dob;
+					String sin;
+					String employeeType;
 
-        try{
-            FileInputStream sf = new FileInputStream("shifts.txt");
-            ObjectInputStream si = new ObjectInputStream(sf);
+					id = scanner.useDelimiter(":").next();
+					firstName = scanner.useDelimiter(",").next();
+					midName = scanner.useDelimiter(",").next();
+					lastName = scanner.useDelimiter(",").next();
+					phone = scanner.useDelimiter(",").next();
+					email = scanner.useDelimiter(",").next();
+					dob = scanner.useDelimiter(",").next();
+					sin = scanner.useDelimiter(",").next();
+					employeeType = scanner.useDelimiter("\n").next();
 
-            shifts = (Map<String, ArrayList<Shift>>) si.readObject();
-            si.close();
-            sf.close();
-        }
-        catch (FileNotFoundException e){
-            shifts = new HashMap<>();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-            return false;
-        }
-        return true;
-    }
+					employeeData.put(id, new EmployeeData(id, firstName, midName,
+							lastName, phone, email, new Date(dob), sin, employeeType));
+				}
+				scanner.close();
+			} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			}
+		}
+		else {
+			employeeData = new HashMap<>();
+		}
 
-    /**
-     * saves data to disk
-     */
-    public boolean save(){
-        try{
-            FileOutputStream ef = new FileOutputStream("employeeData.txt");
-            ObjectOutputStream eo = new ObjectOutputStream(ef);
-            FileOutputStream sf = new FileOutputStream("shifts.txt");
-            ObjectOutputStream so = new ObjectOutputStream(sf);
+		f = new File(shiftsPath) ;
+		if(f.exists()) {
+			//load shifts
+			try {
+				Scanner scanner = new Scanner(new File(shiftsPath));
 
-            eo.writeObject(employeeData);
-            so.writeObject(shifts);
+				while (scanner.hasNext()) {
+					String id;
+					String date;
+					String startTime;
+					String endTime;
 
-            eo.close();
-            ef.close();
-            sf.close();
-            so.close();
-            return true;
-        }
-        catch (FileNotFoundException e){
-            return false;
-        } catch (IOException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
+					Scanner lineScanner = new Scanner(scanner.nextLine());
+					while (lineScanner.hasNext()) {
+						id = lineScanner.useDelimiter(":").next();
+						date = lineScanner.useDelimiter(",").next();
+						startTime = lineScanner.useDelimiter(",").next();
+						endTime = lineScanner.useDelimiter(";").next();
 
-    /**
-     * for unit testing the load function.
-     */
-    public static void resetDB(){
-        instance = null;
-    }
+						if (!shifts.containsKey(id)) {
+							shifts.put(id, new ArrayList<>());
+						}
+						shifts.get(id).add(new Shift(new Date(date), new Date(startTime), new Date(endTime)));
+					}
+					lineScanner.close();
+				}
+				scanner.close();
+			}
+			catch(FileNotFoundException e){
+				e.printStackTrace();
+				return false;
+			}
+		}
+		else{
+			shifts = new HashMap<>();
+		}
+		return true;
+	}
+
+
+		/**
+	 * saves data to disk
+	 */
+	public static boolean save(){
+		try{
+			// save employee data
+			FileWriter fw = new FileWriter("src/test/resources/employeeData.txt");
+			PrintWriter pw = new PrintWriter(fw);
+			for(String k : employeeData.keySet()){
+				pw.printf("%s:%s\n", k, employeeData.get(k).toString());
+			}
+			pw.close();
+			fw.close();
+
+			//save shifts
+			fw = new FileWriter("src/test/resources/shifts.txt");
+			pw = new PrintWriter(fw);
+			for(String k : shifts.keySet()){
+				pw.printf("%s:", k);
+				for(Shift s : shifts.get(k)){
+					pw.printf("%s;",s);
+				}
+				pw.printf("\n");
+			}
+			pw.close();
+			fw.close();
+			return true;
+		}
+		catch (FileNotFoundException e){
+			return false;
+		} catch (IOException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/**
+	 * for unit testing the load function.
+	 */
+	public static void resetDB(){
+		instance = null;
+	}
 }
 
