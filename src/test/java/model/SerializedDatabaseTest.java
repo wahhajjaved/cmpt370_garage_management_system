@@ -18,16 +18,18 @@ import static org.junit.jupiter.api.Assertions.*;
 class SerializedDatabaseTest {
     private static Map<String,EmployeeData> employeeData = new HashMap<>();
     private static Map<String, ArrayList<Shift>> shifts = new HashMap<>();
+    private  static String employeeDataPath = "src/test/resources/employeeData.txt";
+    private  static String shiftsPath = "src/test/resources/shifts.txt";
 
-    static EmployeeData e1 = new EmployeeData("e1", "Employee", "", "One",
+    static EmployeeData e1 = new EmployeeData("e1", "Employee", "N", "One",
             "111-111-1111", "e1@gms.com",
             new Date(2000, 1, 1), "123", "Mechanic");
 
-    static EmployeeData e2 = new EmployeeData("e2", "Employee", "", "Two",
+    static EmployeeData e2 = new EmployeeData("e2", "Employee", "N", "Two",
             "222-222-2222", "e2@gms.com",
             new Date(2000, 2, 2), "456", "Cashier");
 
-    static EmployeeData e3 = new EmployeeData("e3", "Employee", "", "Three",
+    static EmployeeData e3 = new EmployeeData("e3", "Employee", "N", "Three",
             "333-333-3333", "e3@gms.com",
             new Date(2000, 3, 3), "789", "Manager");
 
@@ -48,9 +50,10 @@ class SerializedDatabaseTest {
 
     @BeforeAll
     static void beforeAll() {
-        File f = new File("employeeData.txt");
+        File f = new File(employeeDataPath);
         f.delete();
-        f = new File("shifts.txt");
+        f = new File(shiftsPath);
+        f.delete();
 
         employeeData.put("e1", e1);
         employeeData.put("e2", e2);
@@ -109,7 +112,9 @@ class SerializedDatabaseTest {
                 continue;
             }
             for(int i = 0; i < db.getShifts().get(k).size(); i++ ){
-                assertEquals(0, db.getShifts().get(k).get(i).equals(shifts.get(i)));
+                Shift cur = db.getShifts().get(k).get(i);
+                Shift expected = shifts.get(k).get(i);
+                assertEquals(0, cur.compareTo(expected));
             }
         }
 
