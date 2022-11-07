@@ -58,6 +58,7 @@ public final class SerializedDatabase implements Database, Serializable {
 					String employeeType;
 
 					id = scanner.useDelimiter(":").next();
+					scanner.useDelimiter(",").next();
 					firstName = scanner.useDelimiter(",").next();
 					midName = scanner.useDelimiter(",").next();
 					lastName = scanner.useDelimiter(",").next();
@@ -65,7 +66,9 @@ public final class SerializedDatabase implements Database, Serializable {
 					email = scanner.useDelimiter(",").next();
 					dob = scanner.useDelimiter(",").next();
 					sin = scanner.useDelimiter(",").next();
+					scanner.useDelimiter(".").next();
 					employeeType = scanner.useDelimiter("\n").next();
+					scanner.useDelimiter(".").next();
 
 					employeeData.put(id, new EmployeeData(id, firstName, midName,
 							lastName, phone, email, new Date(dob), sin, employeeType));
@@ -89,10 +92,13 @@ public final class SerializedDatabase implements Database, Serializable {
 					String endTime;
 
 					Scanner lineScanner = new Scanner(scanner.nextLine());
+					id = lineScanner.useDelimiter(":").next();
 					while (lineScanner.hasNext()) {
-						id = lineScanner.useDelimiter(":").next();
+						lineScanner.useDelimiter(".").next();
 						date = lineScanner.useDelimiter(",").next();
+						lineScanner.useDelimiter(".").next();
 						startTime = lineScanner.useDelimiter(",").next();
+						lineScanner.useDelimiter(".").next();
 						endTime = lineScanner.useDelimiter(";").next();
 
 						if (!shifts.containsKey(id)) {
