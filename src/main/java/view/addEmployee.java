@@ -1,12 +1,22 @@
 package view;
 
 
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
 public class addEmployee {
+    public String employeeFirstName;
+    public String employeeLastName;
+    public String employeeDateOfBirth;
+    public String employeeGender;
+    public String employeeType;
+    public String employeeSIN;
+
+    public Button addEmployee;
     public GridPane createAddEmployeeForm(){
 
         GridPane addEmployeeForm = new GridPane();
@@ -50,7 +60,7 @@ public class addEmployee {
         TextField employeeSinTF = new TextField();
 
         // Add Button.
-        Button addEmployee = new Button("Add Employee");
+        addEmployee = new Button("Add Employee");
 
         //Adding to grid.
         addEmployeeForm.add(employeeFNameLabel, 0, 0);
@@ -74,6 +84,18 @@ public class addEmployee {
         addEmployeeForm.add(employeeSinTF, 1, 5);
 
         addEmployeeForm.add(addEmployee, 0, 6);
+
+        addEmployee.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                employeeFirstName = employeeFNameTF.getText();
+                employeeLastName = employeeLNameTF.getText();
+                employeeDateOfBirth = employeeDOBTF.getText();
+                employeeGender = genderGroup.getSelectedToggle().toString();
+                employeeType = typeGroup.getSelectedToggle().toString();
+                employeeSIN = employeeSinTF.getText();
+            }
+        });
 
         return addEmployeeForm;
     }
