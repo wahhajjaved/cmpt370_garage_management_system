@@ -9,14 +9,13 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
 public class addEmployee {
-    public String employeeFirstName;
-    public String employeeLastName;
-    public String employeeDateOfBirth;
-    public String employeeGender;
-    public String employeeType;
-    public String employeeSIN;
-
+    public TextField employeeFNameTF;
+    public TextField employeeLNameTF;
+    public TextField employeeDOBTF;
     public Button addEmployee;
+    public ToggleGroup genderGroup;
+    public ToggleGroup typeGroup;
+    public TextField employeeSinTF;
     public GridPane createAddEmployeeForm(){
 
         GridPane addEmployeeForm = new GridPane();
@@ -28,20 +27,20 @@ public class addEmployee {
 
         // Employee First Name.
         Label employeeFNameLabel = new Label("First Name");
-        TextField employeeFNameTF = new TextField();
+        employeeFNameTF = new TextField();
 
         Label employeeLNameLabel = new Label("Last Name");
-        TextField employeeLNameTF = new TextField();
+        employeeLNameTF = new TextField();
 
 
 
         // Employee Date of Birth.
         Label employeeDOBLabel = new Label("Date Of Birth");
-        TextField employeeDOBTF = new TextField();
+        employeeDOBTF = new TextField();
 
         // Employee Gender.
         Label employeeGenderLabel = new Label("Gender");
-        ToggleGroup genderGroup = new ToggleGroup();
+        genderGroup = new ToggleGroup();
         RadioButton maleRB = new RadioButton("Male");
         maleRB.setToggleGroup(genderGroup);
         RadioButton femaleRB = new RadioButton("Female");
@@ -49,15 +48,15 @@ public class addEmployee {
 
         // Employee Type.
         Label employeeTypeLabel = new Label("Type");
-        ToggleGroup typeGroup = new ToggleGroup();
+        typeGroup = new ToggleGroup();
         RadioButton mechanicRB = new RadioButton("Mechanic");
-        mechanicRB.setToggleGroup(genderGroup);
+        mechanicRB.setToggleGroup(typeGroup);
         RadioButton cashierRB = new RadioButton("Cashier");
-        cashierRB.setToggleGroup(genderGroup);
+        cashierRB.setToggleGroup(typeGroup);
 
         // Employee SIN Number
         Label employeeSINLabel = new Label("SIN");
-        TextField employeeSinTF = new TextField();
+        employeeSinTF = new TextField();
 
         // Add Button.
         addEmployee = new Button("Add Employee");
@@ -84,18 +83,6 @@ public class addEmployee {
         addEmployeeForm.add(employeeSinTF, 1, 5);
 
         addEmployeeForm.add(addEmployee, 0, 6);
-
-        addEmployee.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                employeeFirstName = employeeFNameTF.getText();
-                employeeLastName = employeeLNameTF.getText();
-                employeeDateOfBirth = employeeDOBTF.getText();
-                employeeGender = genderGroup.getSelectedToggle().toString();
-                employeeType = typeGroup.getSelectedToggle().toString();
-                employeeSIN = employeeSinTF.getText();
-            }
-        });
 
         return addEmployeeForm;
     }
