@@ -13,6 +13,7 @@ import view.addEmployee;
 import view.removeEmployee;
 import view.viewSchedule;
 import view.mechanicMainMenuView;
+import view.createSchedule;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -60,6 +61,9 @@ public class mainUI {
         mechanicMainMenuView mechanicMainMenuView = new mechanicMainMenuView();
         mechanicMainMenuView.mainMenu();
 
+        createSchedule createSchedule = new createSchedule();
+
+
         root.getChildren().add(loginPage.loginGroup);
 
 
@@ -96,8 +100,8 @@ public class mainUI {
                 Date d = new Date();
                 root.getChildren().clear();
                 root.getChildren().add(addEmployeeGridPane);
-                dataEmployee = new EmployeeData("1",addEmployee.employeeFirstName, addEmployee.employeeFirstName, addEmployee.employeeLastName,"Phone #"
-                ,"Email", d,addEmployee.employeeSIN,"employee");
+                dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText(), "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
+                ,"Email", d,addEmployee.employeeSinTF.getText(),"employee");
                 addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(ActionEvent actionEvent) {
@@ -142,7 +146,44 @@ public class mainUI {
         managerMainMenu.createSchedule.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(createSchedule.cSchedule());
+                createSchedule.createScheduleButton.setOnAction(new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        root.getChildren().clear();
+                        root.getChildren().add(managerMainMenu.mainMenu);
+                    }
+                });
 
+            }
+        });
+
+        managerMainMenu.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                viewSchedule.employeeName.getItems().add("Saeed");
+
+                viewSchedule.employeeName.getItems().add("Ivan");
+                viewSchedule.employeeName.getItems().add("Zadck");
+                viewSchedule.employeeName.getItems().add("Indder");
+                viewSchedule.employeeName.getItems().add("Zara");
+
+                int x = 0;
+                while (x < 4) {
+                    viewSchedule.employeeSchedule.getItems().add(viewSchedule.employeeName.getItems().get(x) + "--------> No Currect Schedule on File");
+                    x++;
+                }
+                root.getChildren().clear();
+
+                root.getChildren().add(viewSchedule.viewSchedule);
+            }
+        });
+        managerMainMenu.logOut.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(loginPage.loginGroup);
             }
         });
 
