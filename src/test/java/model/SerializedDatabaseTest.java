@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class SerializedDatabaseTest {
     private static Map<String,EmployeeData> employeeData = new HashMap<>();
     private static Map<String, ArrayList<Shift>> shifts = new HashMap<>();
+    private  static String employeeDataPath = "src/test/resources/employeeData.txt";
+    private  static String shiftsPath = "src/test/resources/shifts.txt";
 
     static EmployeeData e1 = new EmployeeData("e1", "Employee", "", "One",
             "111-111-1111", "e1@gms.com",
@@ -48,9 +50,10 @@ class SerializedDatabaseTest {
 
     @BeforeAll
     static void beforeAll() {
-        File f = new File("employeeData.txt");
+        File f = new File(employeeDataPath);
         f.delete();
-        f = new File("shifts.txt");
+        f = new File(shiftsPath);
+        f.delete();
 
         employeeData.put("e1", e1);
         employeeData.put("e2", e2);

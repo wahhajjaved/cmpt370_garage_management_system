@@ -17,6 +17,8 @@ public final class SerializedDatabase implements Database, Serializable {
 
 
 	private SerializedDatabase() {
+		employeeData = new HashMap<>();
+		shifts = new HashMap<>();
 		load();
 	}
 
@@ -73,9 +75,6 @@ public final class SerializedDatabase implements Database, Serializable {
 				e.printStackTrace();
 			}
 		}
-		else {
-			employeeData = new HashMap<>();
-		}
 
 		f = new File(shiftsPath) ;
 		if(f.exists()) {
@@ -110,9 +109,7 @@ public final class SerializedDatabase implements Database, Serializable {
 				return false;
 			}
 		}
-		else{
-			shifts = new HashMap<>();
-		}
+
 		return true;
 	}
 
@@ -158,6 +155,7 @@ public final class SerializedDatabase implements Database, Serializable {
 	 */
 	public static void resetDB(){
 		instance = null;
+
 	}
 }
 

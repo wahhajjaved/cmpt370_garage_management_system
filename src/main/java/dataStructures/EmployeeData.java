@@ -127,7 +127,7 @@ public class EmployeeData implements Comparable<EmployeeData>{
                 phone + "," +
                 email + "," +
                 dob + "," +
-                sin + ",6" +
+                sin + "," +
                 employeeType;
     }
 }
