@@ -113,11 +113,12 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public void addSales(Sale sale) {
+	public boolean addSales(Sale sale) {
 		if (sale == null) {
-			return;
+			return false;
 		}
 		allSales.add(sale);
+		return true;
 	}
 
 	@Override
