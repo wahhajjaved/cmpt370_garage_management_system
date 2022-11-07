@@ -1,5 +1,6 @@
 package view;
 
+import dataStructures.EmployeeData;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -8,6 +9,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class removeEmployee {
+
+    public Button removeEmployee;
+    public ListView<EmployeeData> ListOfEmployees = new ListView<>();
+
+    public Button goBack;
+
 
     public VBox createRemoveEmployeeForm(){
         VBox removeEmployeeBox = new VBox();
@@ -21,12 +28,12 @@ public class removeEmployee {
         employeeNameBox.getChildren().addAll(employeeNameL, employeeNameTF);
 
         // List Of employees.
-        ListView ListOfEmployees = new ListView();
 
         // Button to remove.
-        Button removeEmployee = new Button("Remove");
+        removeEmployee = new Button("Remove");
 
-        removeEmployeeBox.getChildren().addAll(employeeNameBox, ListOfEmployees, removeEmployee);
+        goBack = new Button("go back");
+        removeEmployeeBox.getChildren().addAll(employeeNameBox, ListOfEmployees, goBack, removeEmployee);
         return removeEmployeeBox;
     }
 }
