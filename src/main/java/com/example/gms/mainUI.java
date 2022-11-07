@@ -1,5 +1,6 @@
 package com.example.gms;
 
+import dataStructures.EmployeeData;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Group;
@@ -14,6 +15,7 @@ import view.viewSchedule;
 import view.mechanicMainMenuView;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Objects;
 
 
@@ -22,6 +24,10 @@ public class mainUI {
 
     String userName = new String();
     String passwrod = new String();
+
+    public EmployeeData dataEmployee;
+
+    public ArrayList<EmployeeData> allEmployees = new ArrayList<>();
 
     ArrayList<String> userPass = new ArrayList<>();
 
@@ -87,9 +93,19 @@ public class mainUI {
         managerMainMenu.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
+                Date d = new Date();
                 root.getChildren().clear();
                 root.getChildren().add(addEmployeeGridPane);
-
+                dataEmployee = new EmployeeData("1",addEmployee.employeeFirstName, addEmployee.employeeFirstName, addEmployee.employeeLastName,"Phone #"
+                ,"Email", d,addEmployee.employeeSIN,"employee");
+                addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        allEmployees.add(dataEmployee);
+                        root.getChildren().clear();
+                        root.getChildren().add(managerMainMenu.mainMenu);
+                    }
+                });
             }
         });
 
@@ -97,9 +113,32 @@ public class mainUI {
             @Override
             public void handle(ActionEvent actionEvent) {
                 root.getChildren().clear();
+                int x = 0;
+                while (x < allEmployees.size()){
+                    removeEmployee.ListOfEmployees.getItems().add(allEmployees.get(x));
+                    x++;
+                }
                 root.getChildren().add(removeEmployeeVbox);
+                removeEmployee.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        removeEmployee.ListOfEmployees.getItems().remove(removeEmployee.ListOfEmployees.getSelectionModel().getSelectedIndex());
+                        root.getChildren().clear();
+                        root.getChildren().add(removeEmployeeVbox);
+                    }
+                });
+
             }
         });
+
+        removeEmployee.goBack.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(managerMainMenu.mainMenu);
+            }
+        });
+
 
 
 

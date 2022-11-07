@@ -98,6 +98,10 @@ public class EmployeeData implements Comparable{
         this.employeeType = employeeType;
     }
 
+    public String toString (){
+        return firstName+ lastName+" date of birth"+ "gender"+ employeeType + sin;
+    }
+
     @Override
     public int compareTo(Object o) {
         if(o == null)
