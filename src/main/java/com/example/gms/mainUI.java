@@ -170,7 +170,9 @@ public class mainUI {
 
                 int x = 0;
                 while (x < viewSchedule.employeeName.getItems().size()) {
-                    viewSchedule.employeeSchedule.getItems().add(viewSchedule.employeeName.getItems().get(x) + "--------> No Currect Schedule on File");
+                    viewSchedule.employeeSchedule.getItems().add(viewSchedule.
+                            employeeName.getItems().get(x) +
+                            "--------> No Currect Schedule on File");
                     x++;
                 }
                 root.getChildren().clear();
