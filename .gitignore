@@ -26,3 +26,4 @@
 /target/classes/dataStructures/Tool.class
 /target/classes/dataStructures/Vehicle.class
 /target/classes/view/viewSchedule.class
+*.class
