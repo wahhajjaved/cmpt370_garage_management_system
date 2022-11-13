@@ -9,6 +9,7 @@ import org.bson.BsonInt64;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -66,7 +67,25 @@ public class Database {
 	 */
 	private static MongoCollection<Document> passCollection;
 
+	/**
+	 * The server process
+	 */
+	private static Process server;
 
+	/**
+	 * dbpath for the server
+	 */
+	private static String dbPath = "--dbpath=src/main/resources/database";
+
+	/**
+	 * dbpath for the test server
+	 */
+	private static String testDBPath = "--dbpath=src/test/resources/database";
+
+	/**
+	 * mongod path
+	 */
+	private static String mongodPath = "MongoDB/Server/6.0/bin/mongod.exe";
 
 	private Database() {
 	}
@@ -74,9 +93,27 @@ public class Database {
 	/**
 	 * Constructs the instance of this class and sets up the connection to the database server.
 	 * This method must be called before any other method of this class is used.
+	 * @param mode 0 for normal mode, 1 for unit testing
 	 * @return true if everything was initialized. False if an error was encountered during initialization
 	 */
-	public static boolean init(){
+	public static boolean init(int mode){
+		if(mongoClient != null && database != null && edCollection != null &&
+				scheduleCollection != null && passCollection != null )
+			return true;
+
+		//start the server
+		try {
+			if(mode == 1)
+			server = server = new ProcessBuilder(mongodPath,
+					testDBPath).inheritIO().start();
+			else
+				server = server = new ProcessBuilder(mongodPath,
+						dbPath).inheritIO().start();
+
+		} catch (IOException e) {
+			return false;
+		}
+		System.out.println(server.isAlive());
 		//Initialize the fields
 		mongoClient = MongoClients.create(connectionString);
 		database = mongoClient.getDatabase(dbName);
@@ -93,8 +130,20 @@ public class Database {
 		catch (MongoException e){
 			return false;
 		}
-
 	}
+
+	/**
+	 * Shuts down the server. Call this method when the application exits.
+	 * Blocks until the server has shut down.
+	 */
+	public static void exit(){
+		server.destroy();
+		try {
+			server.waitFor();
+		} catch (InterruptedException e) {
+		}
+	}
+
 
 	/**
 	 * Gets employee information from the database
@@ -102,8 +151,7 @@ public class Database {
 	 * @return EmployeeData for employee
 	 */
 	public static EmployeeData getEmployees(String id){
-
-
+		return null;
 	}
 
 	/**
@@ -111,7 +159,7 @@ public class Database {
 	 * @return EmployeeData for all employees
 	 */
 	public static List<EmployeeData> getAllEmployees(){
-
+		return null;
 	}
 
 
