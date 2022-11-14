@@ -21,4 +21,11 @@ public class Vehicle {
 		this.vehicleStatus = vehicleStatus;
 	}
 
+	public java.lang.String toString() {
+		return "VEHICLE:\n" +
+				" Plate Number: " + this.plateNumber + "\n" +
+				" vehicleStatus: " + this.vehicleStatus + "\n";
+	}
+
+
 }

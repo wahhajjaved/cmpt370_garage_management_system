@@ -39,7 +39,9 @@ public class Shift implements Comparable<Shift> {
 
 	@java.lang.Override
 	public java.lang.String toString() {
-		return date +"," + startTime +	"," + endTime;
+		return "SHIFT:\n" +
+				" Date: " + date + "\n" +
+				"  Start: " + startTime +	"  End: " + endTime + "\n";
 	}
 
 	@Override

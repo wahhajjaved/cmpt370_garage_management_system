@@ -61,5 +61,16 @@ public class Sale {
 	public void setVehicleStatus(String vehicleStatus) {
 		this.vehicleStatus = vehicleStatus;
 	}
+
+	public String toString() {
+		return "SALE:\n"
+				+ " FirstName: " + this.firstName + "\n"
+				+ " LastName: " + this.lastName + "\n"
+				+ " InvoiceNumber: " + this.invoiceNumber + "\n"
+				+ " Price: " + this.price + "\n"
+				+ " PlateNumber: " + this.plateNumber+ "\n"
+				+ " VehicleStatus: " + this.vehicleStatus+ "\n"
+				+ " Date: " + this.date + "\n";
+	}
 }
 
