@@ -13,4 +13,9 @@
       <module name="gms" target="17" />
     </bytecodeTargetLevel>
   </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="gms" options="--add-modules java.base,java.xml" />
+    </option>
+  </component>
 </project>

@@ -103,7 +103,7 @@ public class Database {
 		try {
 			if(path != null)
 			server = new ProcessBuilder(mongodPath,
-					"--dbpath=src/"+path).inheritIO().start();
+					"--dbpath="+path).inheritIO().start();
 			else
 				server = new ProcessBuilder(mongodPath,
 						dbPath).inheritIO().start();
@@ -142,6 +142,11 @@ public class Database {
 			server.waitFor();
 		} catch (InterruptedException e) {
 		}
+		mongoClient = null;
+		database = null;
+		edCollection = null;
+		scheduleCollection = null;
+		passCollection = null;
 	}
 
 	/**
