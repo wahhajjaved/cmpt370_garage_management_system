@@ -4,6 +4,7 @@ import dataStructures.EmployeeData;
 import dataStructures.Sale;
 import dataStructures.Shift;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -47,9 +48,9 @@ public class HarminderTests {
     static Sale sale1 = new Sale();
     static Sale sale2 = new Sale();
     static Sale sale3 = new Sale();
-    static Date date1 = new Date(1);
+    static LocalDateTime date1 = new Date(1);
 
-    static Date date2 = new Date(2);
+    static LocalDateTime date2 = new Date(2);
     Model m = new Model();
 
     //test cases

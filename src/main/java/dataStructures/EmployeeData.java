@@ -1,6 +1,6 @@
 package dataStructures;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class EmployeeData implements Comparable<EmployeeData>{
     String id;
@@ -9,11 +9,11 @@ public class EmployeeData implements Comparable<EmployeeData>{
     String lastName;
     String phone;
     String email;
-    Date dob;
+    LocalDateTime dob;
     String sin;
     String employeeType;
 
-    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, Date dob,
+    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, LocalDateTime dob,
                         String sin, String employeeType) {
         this.id = id;
         this.firstName = firstName;
@@ -74,11 +74,11 @@ public class EmployeeData implements Comparable<EmployeeData>{
         this.email = email;
     }
 
-    public Date getDob() {
+    public LocalDateTime getDob() {
         return dob;
     }
 
-    public void setDob(Date dob) {
+    public void setDob(LocalDateTime dob) {
         this.dob = dob;
     }
 

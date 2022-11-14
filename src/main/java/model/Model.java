@@ -6,7 +6,7 @@ import dataStructures.Shift;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
-import java.lang.reflect.Array;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Map;
@@ -26,7 +26,7 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public ArrayList<Shift> getSchedule(String userID, Date startDate, Date endDate) {
+	public ArrayList<Shift> getSchedule(String userID, LocalDateTime startDate, LocalDateTime endDate) {
 		if (userID == null || startDate == null || endDate == null) {
 			return null;
 		}
@@ -62,7 +62,7 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public boolean modifyShift(String userID, Date date, Shift shift) {
+	public boolean modifyShift(String userID, LocalDateTime date, Shift shift) {
 		if (userID == null || date == null || shift == null) {
 			return false;
 		} else {
@@ -113,12 +113,11 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public boolean addSales(Sale sale) {
+	public void addSales(Sale sale) {
 		if (sale == null) {
-			return false;
+			return;
 		}
 		allSales.add(sale);
-		return true;
 	}
 
 	@Override

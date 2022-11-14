@@ -1,39 +1,39 @@
 package dataStructures;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class Shift implements Comparable<Shift> {
-	Date date;
-	Date startTime;
-	Date endTime;
+	LocalDateTime date;
+	LocalDateTime startTime;
+	LocalDateTime endTime;
 
-	public Shift(Date date, Date startTime, Date endTime) {
+	public Shift(LocalDateTime date, LocalDateTime startTime, LocalDateTime endTime) {
 		this.date = date;
 		this.startTime = startTime;
 		this.endTime = endTime;
 	}
 
-	public Date getDate() {
+	public LocalDateTime getDate() {
 		return date;
 	}
 
-	public void setDate(Date date) {
+	public void setDate(LocalDateTime date) {
 		this.date = date;
 	}
 
-	public Date getStartTime() {
+	public LocalDateTime getStartTime() {
 		return startTime;
 	}
 
-	public void setStartTime(Date startTime) {
+	public void setStartTime(LocalDateTime startTime) {
 		this.startTime = startTime;
 	}
 
-	public Date getEndTime() {
+	public LocalDateTime getEndTime() {
 		return endTime;
 	}
 
-	public void setEndTime(Date endTime) {
+	public void setEndTime(LocalDateTime endTime) {
 		this.endTime = endTime;
 	}
 
