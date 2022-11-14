@@ -44,9 +44,9 @@ public class DatabaseTest {
 				Date d = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 				EmployeeData employeeData = new EmployeeData(
 						element.getElementsByTagName("id").item(0).getTextContent(),
-						element.getElementsByTagName("first_name").item(0).getTextContent(),
-						element.getElementsByTagName("middle_name").item(0).getTextContent(),
-						element.getElementsByTagName("last_name").item(0).getTextContent(),
+						element.getElementsByTagName("firstName").item(0).getTextContent(),
+						element.getElementsByTagName("middleName").item(0).getTextContent(),
+						element.getElementsByTagName("lastName").item(0).getTextContent(),
 						element.getElementsByTagName("phone").item(0).getTextContent(),
 						element.getElementsByTagName("email").item(0).getTextContent(),
 						d,

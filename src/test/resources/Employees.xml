@@ -2,9 +2,9 @@
 <Employees>
     <record>
         <id>grouchy0</id>
-        <first_name>Charis</first_name>
-        <middle_name/>
-        <last_name>Rouchy</last_name>
+        <firstName>Charis</firstName>
+        <middleName/>
+        <lastName>Rouchy</lastName>
         <phone>887-751-2525</phone>
         <email>frouchy0@nhs.uk</email>
         <dob>2017-07-13T17:02:28</dob>
@@ -13,9 +13,9 @@
     </record>
     <record>
         <id>agudgion1</id>
-        <first_name>Avrit</first_name>
-        <middle_name>Aime</middle_name>
-        <last_name>Gudgion</last_name>
+        <firstName>Avrit</firstName>
+        <middleName>Aime</middleName>
+        <lastName>Gudgion</lastName>
         <phone>888-742-3012</phone>
         <email/>
         <dob>2018-07-25T16:23:33</dob>
@@ -24,9 +24,9 @@
     </record>
     <record>
         <id>rotimony2</id>
-        <first_name>Francyne</first_name>
-        <middle_name>Rollins</middle_name>
-        <last_name>O' Timony</last_name>
+        <firstName>Francyne</firstName>
+        <middleName>Rollins</middleName>
+        <lastName>O' Timony</lastName>
         <phone>123-863-7659</phone>
         <email/>
         <dob>2002-03-18T20:05:42</dob>
@@ -35,9 +35,9 @@
     </record>
     <record>
         <id>jfalkingham3</id>
-        <first_name>Clarabelle</first_name>
-        <middle_name/>
-        <last_name>Falkingham</last_name>
+        <firstName>Clarabelle</firstName>
+        <middleName/>
+        <lastName>Falkingham</lastName>
         <phone>617-776-4876</phone>
         <email>afalkingham3@prweb.com</email>
         <dob>2011-02-04T15:55:09</dob>
@@ -46,9 +46,9 @@
     </record>
     <record>
         <id>asolano4</id>
-        <first_name>Bel</first_name>
-        <middle_name>Antoine</middle_name>
-        <last_name>Solano</last_name>
+        <firstName>Bel</firstName>
+        <middleName>Antoine</middleName>
+        <lastName>Solano</lastName>
         <phone>301-738-9376</phone>
         <email>asolano4@oaic.gov.au</email>
         <dob>2010-02-05T00:57:13</dob>
@@ -57,9 +57,9 @@
     </record>
     <record>
         <id>dbasnett5</id>
-        <first_name>Jacquenetta</first_name>
-        <middle_name>Dian</middle_name>
-        <last_name>Basnett</last_name>
+        <firstName>Jacquenetta</firstName>
+        <middleName>Dian</middleName>
+        <lastName>Basnett</lastName>
         <phone>370-394-3682</phone>
         <email>dbasnett5@google.co.jp</email>
         <dob>2017-03-14T23:32:59</dob>
@@ -68,9 +68,9 @@
     </record>
     <record>
         <id>twhile6</id>
-        <first_name>Mirabel</first_name>
-        <middle_name>Tierney</middle_name>
-        <last_name>While</last_name>
+        <firstName>Mirabel</firstName>
+        <middleName>Tierney</middleName>
+        <lastName>While</lastName>
         <phone>915-119-3778</phone>
         <email>twhile6@webnode.com</email>
         <dob>2007-03-19T19:09:36</dob>
@@ -79,9 +79,9 @@
     </record>
     <record>
         <id>hfellows7</id>
-        <first_name>Eldin</first_name>
-        <middle_name/>
-        <last_name>Fellows</last_name>
+        <firstName>Eldin</firstName>
+        <middleName/>
+        <lastName>Fellows</lastName>
         <phone>354-791-1618</phone>
         <email>cfellows7@hostgator.com</email>
         <dob>2001-07-22T17:25:51</dob>
@@ -90,9 +90,9 @@
     </record>
     <record>
         <id>fhaddleton8</id>
-        <first_name>Hyacinth</first_name>
-        <middle_name>Federico</middle_name>
-        <last_name>Haddleton</last_name>
+        <firstName>Hyacinth</firstName>
+        <middleName>Federico</middleName>
+        <lastName>Haddleton</lastName>
         <phone>444-154-0565</phone>
         <email>fhaddleton8@edublogs.org</email>
         <dob>2007-10-24T18:59:51</dob>
@@ -101,9 +101,9 @@
     </record>
     <record>
         <id>mklimashevich9</id>
-        <first_name>Casi</first_name>
-        <middle_name/>
-        <last_name>Klimashevich</last_name>
+        <firstName>Casi</firstName>
+        <middleName/>
+        <lastName>Klimashevich</lastName>
         <phone>237-664-3742</phone>
         <email>eklimashevich9@is.gd</email>
         <dob>2014-11-16T14:05:28</dob>
