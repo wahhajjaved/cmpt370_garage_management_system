@@ -61,9 +61,8 @@ public class DatabaseTest {
 
 	}
 
-	@AfterAll
-	static void tearDown(){
-		Database.exit();
+	static void deleteDB(String db){
+
 		//reset testing database
 		try {
 			TimeUnit.SECONDS.sleep(3);
@@ -71,17 +70,17 @@ public class DatabaseTest {
 			e.printStackTrace();
 		}
 
-		for(File f : new File(testDBPath).listFiles()){
+		for(File f : new File(db).listFiles()){
 			f.delete();
 		}
-		File f = new File(testDBPath + "/diagnostic.data");
+
+		File f = new File(db + "/diagnostic.data");
 		for(File i : f.listFiles()){
 			i.delete();
 		}
 		f.delete();
 
-
-		f = new File(testDBPath + "/journal");
+		f = new File(db + "/journal");
 		for(File i : f.listFiles()){
 			i.delete();
 		}
@@ -112,6 +111,37 @@ public class DatabaseTest {
 
 	@Test
 	void updateEmployee() {
+		//employee to add and employee to update
+		Random gen = new Random();
+		Object[] emps = employees.values().toArray();
+		EmployeeData addEmployee = (EmployeeData) emps[gen.nextInt(emps.length)];
+
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.updateEmployee(addEmployee));
+
+		//set up the database
+		assertTrue(Database.init(updateEmployeeServer));
+
+		//2. null parameter
+		assertThrows(IllegalArgumentException.class, () -> Database.updateEmployee(null));
+
+		//3. add an employee to the database
+		assertTrue(Database.updateEmployee(addEmployee));
+		EmployeeData readValue = Database.readEmployee(addEmployee.getId());
+		assertEquals(0, addEmployee.compareTo(readValue));
+
+		//4. update an existing employee
+		addEmployee.setEmployeeType("Updated type");
+		addEmployee.setPhone("000-000-0000");
+		assertTrue(Database.updateEmployee(addEmployee));
+		readValue = Database.readEmployee(addEmployee.getId());
+		assertEquals(0, addEmployee.compareTo(readValue));
+
+		//teardown
+		Database.exit();
+		deleteDB(updateEmployeeServer);
+
+
 	}
 
 	@Test
