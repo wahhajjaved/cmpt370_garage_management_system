@@ -99,4 +99,16 @@ public class DatabaseTest {
 	@Test
 	void getAllEmployees() {
 	}
+
+	@Test
+	void updateEmployee() {
+	}
+
+	@Test
+	void readEmployee() {
+	}
+
+	@Test
+	void deleteID() {
+	}
 }

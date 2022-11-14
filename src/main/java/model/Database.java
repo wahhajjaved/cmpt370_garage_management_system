@@ -78,11 +78,6 @@ public class Database {
 	private static String dbPath = "--dbpath=src/main/resources/database";
 
 	/**
-	 * dbpath for the test server
-	 */
-	private static String testDBPath = "--dbpath=src/test/resources/database";
-
-	/**
 	 * mongod path
 	 */
 	private static String mongodPath = "MongoDB/Server/6.0/bin/mongod.exe";
@@ -91,29 +86,31 @@ public class Database {
 	}
 
 	/**
-	 * Constructs the instance of this class and sets up the connection to the database server.
+	 * Sets up the connection to the local database server.
 	 * This method must be called before any other method of this class is used.
-	 * @param mode 0 for normal mode, 1 for unit testing
+	 * @param path determines which database to connect to. A null value connects to the default database
+	 *             at src/main/resources/database
+	 * @precon path must point to an existing folder
+	 * @postcon the database server has been started on localhost
 	 * @return true if everything was initialized. False if an error was encountered during initialization
 	 */
-	public static boolean init(int mode){
+	public static boolean init(String path){
 		if(mongoClient != null && database != null && edCollection != null &&
 				scheduleCollection != null && passCollection != null )
 			return true;
 
 		//start the server
 		try {
-			if(mode == 1)
-			server = server = new ProcessBuilder(mongodPath,
-					testDBPath).inheritIO().start();
+			if(path != null)
+			server = new ProcessBuilder(mongodPath,
+					"--dbpath=src/"+path).inheritIO().start();
 			else
-				server = server = new ProcessBuilder(mongodPath,
+				server = new ProcessBuilder(mongodPath,
 						dbPath).inheritIO().start();
 
 		} catch (IOException e) {
 			return false;
 		}
-		System.out.println(server.isAlive());
 		//Initialize the fields
 		mongoClient = MongoClients.create(connectionString);
 		database = mongoClient.getDatabase(dbName);
@@ -144,14 +141,38 @@ public class Database {
 		}
 	}
 
+	/**
+	 * Stores an employee's information into the database. If the employee id already exists in the database
+	 * then this method will overwrite the stored data with the given data
+	 * @param employee employee information which will be stored in the database
+	 * @precon database has been initialized, parameters are not null
+	 * @postcon employee information has been stored in the database
+	 * @return false if an error was encountered. True otherwise
+	 */
+	public static boolean updateEmployee(EmployeeData employee){
+		return false;
+
+}
+	/**
+	 * Gets an employee's information from the database
+	 * @param id ID of employee whose data needs to be pulled
+	 * @precon database has been initialized, parameters are not null
+	 * @postcon employee data has been retrieved from the database and the database has not been modified
+	 * @return information associated with the id. If a given id was not found in the database, then null
+	 */
+	public static EmployeeData readEmployee(String id){
+		return null;
+	}
 
 	/**
-	 * Gets employee information from the database
-	 * @param id IDs of employees whose data needs to be pulled
-	 * @return EmployeeData for employee
+	 * Removes all information associated with the given id from the database. Should never need to use.
+	 * @param id id of the employee
+	 * @precon database has been initialized, id is not null or empty
+	 * @poscon Employee's personal information and past and future schedule have been removed from the database
+	 * @return false if an error was encountered, true otherwise
 	 */
-	public static EmployeeData getEmployees(String id){
-		return null;
+	public static boolean deleteID(String id){
+		return false;
 	}
 
 	/**

@@ -5,6 +5,6 @@ module com.example.gms {
 	requires java.xml;
 
 
-    opens com.example.gms to javafx.fxml;
+	opens com.example.gms to javafx.fxml;
     exports com.example.gms;
 }
