@@ -146,6 +146,7 @@ public class DatabaseTest {
 
 	@Test
 	void readEmployee() {
+
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
@@ -163,10 +164,12 @@ public class DatabaseTest {
 		assertNull(Database.readEmployee("anshfb"));
 
 		//4. id in database
-		String id = "jfalkingham3";
-		EmployeeData e = Database.readEmployee(id);
-		EmployeeData expected = employees.get(id);
-		assertEquals(0, e.compareTo(expected));
+		Random gen = new Random();
+		Object[] emps = employees.values().toArray();
+		EmployeeData expectedEmployee = (EmployeeData) emps[gen.nextInt(emps.length)];
+
+		EmployeeData e = Database.readEmployee(expectedEmployee.getId());
+		assertEquals(0, e.compareTo(expectedEmployee));
 
 		//teardown
 		Database.exit();
