@@ -121,15 +121,15 @@ public class EmployeeData implements Comparable<EmployeeData>{
 
     @Override
     public String toString() {
-        return id + "," +
-                firstName + "," +
-                midName + "," +
-                lastName + "," +
-                phone + "," +
-                email + "," +
-                dob + "," +
-                sin + "," +
-                employeeType;
+        return "EMPLOYEE DATA:\n"
+                + " FirstName: " + this.firstName + "\n"
+                + " LastName: " + this.lastName + "\n"
+                + " PhoneNumber: " + this.phone + "\n"
+                + " Email: " + this.email + "\n"
+                + " Date Of Birth: " + this.dob+ "\n"
+                + " Social Insurance Number: " + this.sin+ "\n"
+                + " Employee Type: " + this.employeeType + "\n";
     }
+
 }
 

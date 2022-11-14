@@ -19,4 +19,10 @@ public class Tool {
 	public void setToolStatus(String toolStatus) {
 		this.toolStatus = toolStatus;
 	}
+
+	public java.lang.String toString() {
+		return "TOOL:\n" +
+				" ToolName: " + this.toolName + "\n" +
+				" ToolStatus: " + this.toolStatus + "\n";
+	}
 }

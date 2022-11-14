@@ -19,4 +19,10 @@ public class status {
 	public void setVehicle(Vehicle vehicle) {
 		this.vehicle = vehicle;
 	}
+
+	public String toString() {
+		return "STATUS:\n" +
+				" Tools: " + this.tools.toString() + "\n" +
+				" Vehicle: " + this.vehicle.toString() + "\n";
+	}
 }
