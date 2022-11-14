@@ -3,13 +3,10 @@ package model;
 import dataStructures.EmployeeData;
 import org.junit.jupiter.api.*;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+import java.lang.IllegalStateException;
 
 import java.io.*;
 import java.util.concurrent.TimeUnit;
@@ -19,11 +16,16 @@ import javax.xml.parsers.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class DatabaseTest {
 	static String employeeTestData = "src/test/resources/Employees.xml";
-	static List<EmployeeData> employees = new ArrayList<>();
-	static String testDBPath = "src/test/resources/database";
+	static Map<String, EmployeeData> employees= new HashMap<>();
+
+	//test servers
+	static String readEmployeeServer = "src/test/resources/readEmployeeServer";
+	static String updateEmployeeServer = "src/test/resources/updateEmployeeServer";
+	static String deleteEmployeeServer = "src/test/resources/deleteEmployeeServer";
 
 	@BeforeAll
 	static void setUp() {
@@ -50,7 +52,7 @@ public class DatabaseTest {
 						d,
 						element.getElementsByTagName("sin").item(0).getTextContent(),
 						element.getElementsByTagName("type").item(0).getTextContent());
-				employees.add(employeeData);
+				employees.put(employeeData.getId(), employeeData);
 			}
 
 		} catch (Exception e) {
@@ -89,16 +91,24 @@ public class DatabaseTest {
 	@Test
 	@Order(1)
 	void init(){
-		assertTrue(Database.init(1));
+		//test initialization of getEmployees server
+		assertTrue(Database.init(readEmployeeServer));
+		Database.exit();
+
+		//test initialization of updateEmployees server
+		assertTrue(Database.init(updateEmployeeServer));
+		Database.exit();
+
+		//test initialization of deleteEmployees server
+		assertTrue(Database.init(deleteEmployeeServer));
+		Database.exit();
+
+		//test initialization of non-existent server
+		assertFalse(Database.init("wrong path"));
+		assertThrows(IllegalStateException.class, () -> Database.exit());
+
 	}
 
-	@Test
-	void getEmployees() {
-	}
-
-	@Test
-	void getAllEmployees() {
-	}
 
 	@Test
 	void updateEmployee() {
@@ -106,6 +116,30 @@ public class DatabaseTest {
 
 	@Test
 	void readEmployee() {
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+
+		//set up the test
+		assertTrue(Database.init(readEmployeeServer));
+
+		//2. null parameter
+		assertThrows(IllegalArgumentException.class, () -> Database.readEmployee(null));
+
+		//3. empty string parameter
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee(""));
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("  "));
+
+		//3. id not in database
+		assertNull(Database.readEmployee("anshfb"));
+
+		//4. id in database
+		String id = "jfalkingham3";
+		EmployeeData e = Database.readEmployee(id);
+		EmployeeData expected = employees.get(id);
+		assertEquals(0, e.compareTo(expected));
+
+		//teardown
+		Database.exit();
 	}
 
 	@Test

@@ -132,6 +132,9 @@ public class Database {
 	/**
 	 * Shuts down the server. Call this method when the application exits.
 	 * Blocks until the server has shut down.
+	 * @precon server is running
+	 * @postcon server process has terminated
+	 * @throws IllegalStateException if called before the server has been started	 *
 	 */
 	public static void exit(){
 		server.destroy();
@@ -148,6 +151,8 @@ public class Database {
 	 * @precon database has been initialized, parameters are not null
 	 * @postcon employee information has been stored in the database
 	 * @return false if an error was encountered. True otherwise
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null
 	 */
 	public static boolean updateEmployee(EmployeeData employee){
 		return false;
@@ -159,6 +164,8 @@ public class Database {
 	 * @precon database has been initialized, parameters are not null
 	 * @postcon employee data has been retrieved from the database and the database has not been modified
 	 * @return information associated with the id. If a given id was not found in the database, then null
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null or empty string
 	 */
 	public static EmployeeData readEmployee(String id){
 		return null;
@@ -170,6 +177,8 @@ public class Database {
 	 * @precon database has been initialized, id is not null or empty
 	 * @poscon Employee's personal information and past and future schedule have been removed from the database
 	 * @return false if an error was encountered, true otherwise
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null or empty string
 	 */
 	public static boolean deleteID(String id){
 		return false;
