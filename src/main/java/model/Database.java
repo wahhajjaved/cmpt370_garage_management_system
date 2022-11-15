@@ -3,6 +3,7 @@ package model;
 import com.mongodb.MongoException;
 import com.mongodb.client.*;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.UpdateOptions;
 import dataStructures.EmployeeData;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
@@ -13,7 +14,9 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.mongodb.client.model.Filters.eq;
 
@@ -88,6 +91,22 @@ public class Database {
 	private static String mongodPath = "MongoDB/Server/6.0/bin/mongod.exe";
 
 	private Database() {
+	}
+
+
+	private static Map<String, Object> toMap(EmployeeData employeeData){
+		Map<String, Object> map = new HashMap<>();
+		map.put("id", employeeData.getId());
+		map.put("firstName", employeeData.getFirstName() );
+		map.put("midName", employeeData.getMidName() );
+		map.put("lastName", employeeData.getLastName() );
+		map.put("phone", employeeData.getPhone() );
+		map.put("email", employeeData.getEmail() );
+		map.put("dob", employeeData.getDob().toString() );
+		map.put("sin", employeeData.getSin() );
+		map.put("employeeType", employeeData.getEmployeeType() );
+		return map;
+
 	}
 
 	/**
@@ -166,7 +185,26 @@ public class Database {
 	 * @throws IllegalArgumentException if parameter is null
 	 */
 	public static boolean updateEmployee(EmployeeData employee){
-		return false;
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(employee == null)
+			throw new IllegalArgumentException("Employee null");
+
+		//upsert the document
+		Document filter = new Document();
+		filter.append("id", employee.getId());
+		Document updates = (Document)(toMap(employee));
+
+		Document document = new Document(toMap(employee));
+		System.out.println(Database.edCollection.updateOne(eq("id",
+						employee.getId()),document ,
+						new UpdateOptions().upsert(true)));
+		return true;
+
+
 
 }
 	/**
@@ -186,22 +224,6 @@ public class Database {
 			throw new IllegalStateException("Call Database.init() before calling this method");
 		if(id == null || id.trim().isEmpty())
 			throw new IllegalArgumentException("id invalid");
-
-		MongoIterable<String> dbs = Database.mongoClient.listDatabaseNames();
-		System.out.println("\n Database names \n");
-		for (String db : dbs) {
-			System.out.println(db);
-		}
-
-		MongoIterable<String> cols = Database.database.listCollectionNames();
-		System.out.println("\n Collection names \n");
-		for (String col : cols) {
-			System.out.println(col);
-		}
-		System.out.println("");
-		System.out.println("Now printing documents");
-
-		System.out.println(Database.edCollection.countDocuments());
 
 		//query database
 		Document document  = Database.database.getCollection("Employees").find(eq("id", id)).first();

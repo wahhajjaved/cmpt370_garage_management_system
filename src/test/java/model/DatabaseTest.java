@@ -3,6 +3,9 @@ package model;
 import dataStructures.EmployeeData;
 import org.junit.jupiter.api.*;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.*;
@@ -10,6 +13,7 @@ import java.lang.IllegalStateException;
 
 import java.io.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 import org.w3c.dom.*;
 import javax.xml.parsers.*;
@@ -26,6 +30,15 @@ public class DatabaseTest {
 	static String readEmployeecfg = "src/test/resources/readEmployeeServer.cfg";
 	static String updateEmployeecfg = "src/test/resources/updateEmployeeServer.cfg";
 	static String deleteEmployeecfg = "src/test/resources/deleteEmployeeServer.cfg";
+
+	//dbpath found in the respective config files
+	static String readEmployeeDBPath = "src/test/resources/readEmployeeServer";
+	static String updateEmployeeDBPath = "src/test/resources/updateEmployeeServer";
+	static String deleteEmployeecfgDBPath = "src/test/resources/deleteEmployeeServer";
+	//dbpath of backups.
+	static String readEmployeeDBPathBackup = "src/test/resources/readEmployeeServerBackup";
+	static String updateEmployeeDBPathBackup = "src/test/resources/updateEmployeeServerBackup";
+	static String deleteEmployeecfgDBPathBackup = "src/test/resources/deleteEmployeeServerBackup";
 
 	@BeforeAll
 	static void setUp() {
@@ -67,15 +80,22 @@ public class DatabaseTest {
 	}
 
 	static void deleteDB(String db){
-
+		Path path = Path.of(db);
+		try {
+			Files.walk(path).sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(File::delete);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		assertFalse(Files.exists(path));
 		//reset testing database
+/*
 		try {
 			TimeUnit.SECONDS.sleep(3);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
-		}
+		}*/
 
-		for(File f : new File(db).listFiles()){
+		/*for(File f : new File(db).listFiles()){
 			f.delete();
 		}
 
@@ -89,9 +109,30 @@ public class DatabaseTest {
 		for(File i : f.listFiles()){
 			i.delete();
 		}
-		f.delete();
+		f.delete();*/
 
 	}
+	/**
+	 * copies files from src to dst
+	 * @param src path of the source folder
+	 * @param dst path of the destination folder
+	 * @return true if dst matches src
+	 */
+	private void restoreBackup(String src, String dst) {
+		try( Stream<Path> pathStream = Files.walk(Paths.get(src)) ) {
+			pathStream.forEach(source -> {
+				Path destination = Paths.get(dst, source.toString().substring(src.length()));
+				try {
+					Files.copy(source, destination);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			});
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
 	@Test
 	@Order(1)
 	void init(){
@@ -113,9 +154,14 @@ public class DatabaseTest {
 
 	}
 
-
-	//@Test
+	@Test
 	void updateEmployee() {
+		//setup the test database
+		deleteDB(updateEmployeeDBPath);
+
+		//restore from backup copy
+		restoreBackup(updateEmployeeDBPathBackup, updateEmployeeDBPath);
+
 		//employee to add and employee to update
 		Random gen = new Random();
 		Object[] emps = employees.values().toArray();
@@ -124,7 +170,7 @@ public class DatabaseTest {
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.updateEmployee(addEmployee));
 
-		//set up the database
+		//start the database
 		assertTrue(Database.init(updateEmployeecfg));
 
 		//2. null parameter
