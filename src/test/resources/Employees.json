@@ -2,111 +2,111 @@
   {
     "id": "grouchy0",
     "firstName": "Charis",
-    "middleName": "",
+    "midName": "",
     "lastName": "Rouchy",
     "phone": "887-751-2525",
     "email": "frouchy0@nhs.uk",
     "dob": "2017-07-13T17:02:28",
     "sin": "360-29-9039",
-    "type": "Business Systems Development Analyst"
+    "employeeType": "Business Systems Development Analyst"
   },
   {
     "id": "agudgion1",
     "firstName": "Avrit",
-    "middleName": "Aime",
+    "midName": "Aime",
     "lastName": "Gudgion",
     "phone": "888-742-3012",
     "email": "",
     "dob": "2018-07-25T16:23:33",
     "sin": "576-56-1786",
-    "type": "Product Engineer"
+    "employeeType": "Product Engineer"
   },
   {
     "id": "rotimony2",
     "firstName": "Francyne",
-    "middleName": "Rollins",
+    "midName": "Rollins",
     "lastName": "O' Timony",
     "phone": "123-863-7659",
     "email": "",
     "dob": "2002-03-18T20:05:42",
     "sin": "420-97-6421",
-    "type": "Electrical Engineer"
+    "employeeType": "Electrical Engineer"
   },
   {
     "id": "jfalkingham3",
     "firstName": "Clarabelle",
-    "middleName": "",
+    "midName": "",
     "lastName": "Falkingham",
     "phone": "617-776-4876",
     "email": "afalkingham3@prweb.com",
     "dob": "2011-02-04T15:55:09",
     "sin": "331-83-3173",
-    "type": "Analyst Programmer"
+    "employeeType": "Analyst Programmer"
   },
   {
     "id": "asolano4",
     "firstName": "Bel",
-    "middleName": "Antoine",
+    "midName": "Antoine",
     "lastName": "Solano",
     "phone": "301-738-9376",
     "email": "asolano4@oaic.gov.au",
     "dob": "2010-02-05T00:57:13",
     "sin": "817-65-9746",
-    "type": "Senior Quality Engineer"
+    "employeeType": "Senior Quality Engineer"
   },
   {
     "id": "dbasnett5",
     "firstName": "Jacquenetta",
-    "middleName": "Dian",
+    "midName": "Dian",
     "lastName": "Basnett",
     "phone": "370-394-3682",
     "email": "dbasnett5@google.co.jp",
     "dob": "2017-03-14T23:32:59",
     "sin": "154-19-4877",
-    "type": "Business Systems Development Analyst"
+    "employeeType": "Business Systems Development Analyst"
   },
   {
     "id": "twhile6",
     "firstName": "Mirabel",
-    "middleName": "Tierney",
+    "midName": "Tierney",
     "lastName": "While",
     "phone": "915-119-3778",
     "email": "twhile6@webnode.com",
     "dob": "2007-03-19T19:09:36",
     "sin": "194-81-6941",
-    "type": "Physical Therapy Assistant"
+    "employeeType": "Physical Therapy Assistant"
   },
   {
     "id": "hfellows7",
     "firstName": "Eldin",
-    "middleName": "",
+    "midName": "",
     "lastName": "Fellows",
     "phone": "354-791-1618",
     "email": "cfellows7@hostgator.com",
     "dob": "2001-07-22T17:25:51",
     "sin": "605-22-2479",
-    "type": "Programmer IV"
+    "employeeType": "Programmer IV"
   },
   {
     "id": "fhaddleton8",
     "firstName": "Hyacinth",
-    "middleName": "Federico",
+    "midName": "Federico",
     "lastName": "Haddleton",
     "phone": "444-154-0565",
     "email": "fhaddleton8@edublogs.org",
     "dob": "2007-10-24T18:59:51",
     "sin": "147-92-3558",
-    "type": "Financial Advisor"
+    "employeeType": "Financial Advisor"
   },
   {
     "id": "mklimashevich9",
     "firstName": "Casi",
-    "middleName": "",
+    "midName": "",
     "lastName": "Klimashevich",
     "phone": "237-664-3742",
     "email": "eklimashevich9@is.gd",
     "dob": "2014-11-16T14:05:28",
     "sin": "658-74-3541",
-    "type": "Senior Quality Engineer"
+    "employeeType": "Senior Quality Engineer"
   }
 ]

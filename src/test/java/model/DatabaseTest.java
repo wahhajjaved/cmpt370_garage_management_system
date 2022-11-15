@@ -23,9 +23,9 @@ public class DatabaseTest {
 	static Map<String, EmployeeData> employees= new HashMap<>();
 
 	//test servers
-	static String readEmployeeServer = "src/test/resources/readEmployeeServer";
-	static String updateEmployeeServer = "src/test/resources/updateEmployeeServer";
-	static String deleteEmployeeServer = "src/test/resources/deleteEmployeeServer";
+	static String readEmployeecfg = "src/test/resources/readEmployeeServer.cfg";
+	static String updateEmployeecfg = "src/test/resources/updateEmployeeServer.cfg";
+	static String deleteEmployeecfg = "src/test/resources/deleteEmployeeServer.cfg";
 
 	@BeforeAll
 	static void setUp() {
@@ -61,6 +61,11 @@ public class DatabaseTest {
 
 	}
 
+	@AfterEach
+	void tearDown(){
+		Database.exit();
+	}
+
 	static void deleteDB(String db){
 
 		//reset testing database
@@ -91,15 +96,15 @@ public class DatabaseTest {
 	@Order(1)
 	void init(){
 		//test initialization of getEmployees server
-		assertTrue(Database.init(readEmployeeServer));
+		assertTrue(Database.init(readEmployeecfg));
 		Database.exit();
 
 		//test initialization of updateEmployees server
-		assertTrue(Database.init(updateEmployeeServer));
+		assertTrue(Database.init(updateEmployeecfg));
 		Database.exit();
 
 		//test initialization of deleteEmployees server
-		assertTrue(Database.init(deleteEmployeeServer));
+		assertTrue(Database.init(deleteEmployeecfg));
 		Database.exit();
 
 		//test initialization of non-existent server
@@ -120,7 +125,7 @@ public class DatabaseTest {
 		assertThrows(IllegalStateException.class, () -> Database.updateEmployee(addEmployee));
 
 		//set up the database
-		assertTrue(Database.init(updateEmployeeServer));
+		assertTrue(Database.init(updateEmployeecfg));
 
 		//2. null parameter
 		assertThrows(IllegalArgumentException.class, () -> Database.updateEmployee(null));
@@ -139,26 +144,26 @@ public class DatabaseTest {
 
 		//teardown
 		Database.exit();
-		deleteDB(updateEmployeeServer);
+		deleteDB(updateEmployeecfg);
 
 
 	}
 
-	//@Test
+	@Test
 	void readEmployee() {
 
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
-		assertTrue(Database.init(readEmployeeServer));
+		assertTrue(Database.init(readEmployeecfg));
 
 		//2. null parameter
 		assertThrows(IllegalArgumentException.class, () -> Database.readEmployee(null));
 
 		//3. empty string parameter
-		assertThrows(IllegalStateException.class, () -> Database.readEmployee(""));
-		assertThrows(IllegalStateException.class, () -> Database.readEmployee("  "));
+		assertThrows(IllegalArgumentException.class, () -> Database.readEmployee(""));
+		assertThrows(IllegalArgumentException.class, () -> Database.readEmployee("  "));
 
 		//3. id not in database
 		assertNull(Database.readEmployee("anshfb"));
@@ -170,9 +175,6 @@ public class DatabaseTest {
 
 		EmployeeData e = Database.readEmployee(expectedEmployee.getId());
 		assertEquals(0, e.compareTo(expectedEmployee));
-
-		//teardown
-		Database.exit();
 	}
 
 	//@Test

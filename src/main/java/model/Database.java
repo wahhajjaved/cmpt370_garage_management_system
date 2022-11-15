@@ -10,7 +10,12 @@ import org.bson.Document;
 import org.bson.conversions.Bson;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
+
+import static com.mongodb.client.model.Filters.eq;
 
 /**
  * This class is the interface between the model and the MongoDB database. It handles all communication
@@ -30,7 +35,7 @@ public class Database {
 	/**
 	 * Name of the collection which stores employee personal data
 	 */
-	private static String edString = "Employee Data";
+	private static String edString = "Employees";
 
 	/**
 	 * Name of the collection which stores user passwords
@@ -40,7 +45,7 @@ public class Database {
 	/**
 	 * Name of collection which stores the schedules
 	 */
-	private static String scheduleString = "Schedule";
+	private static String scheduleString = "Schedules";
 
 	/**
 	 * A mongo client which connects to the server
@@ -73,9 +78,9 @@ public class Database {
 	private static Process server;
 
 	/**
-	 * dbpath for the server
+	 * Config file for the server
 	 */
-	private static String dbPath = "--dbpath=src/main/resources/database";
+	private static String dbConfigPath = "src/main/resources/dbConfig.cfg";
 
 	/**
 	 * mongod path
@@ -88,11 +93,12 @@ public class Database {
 	/**
 	 * Sets up the connection to the local database server.
 	 * This method must be called before any other method of this class is used.
-	 * @param path determines which database to connect to. A null value connects to the default database
-	 *             at src/main/resources/database
-	 * @precon path must point to an existing folder
-	 * @postcon the database server has been started on localhost
-	 * @return true if everything was initialized. False if an error was encountered during initialization
+	 * @param path the path to the mongod config file. A null value connects to the default
+	 *             config file src/main/resources/dbConfig.cfg
+	 * @precon  the mongod config file is valid
+	 * @postcon the database server has been started using the settings in the given config file
+	 * @return true if everything was initialized and the database ping was successful.
+	 * 		   False if an error was encountered during initialization
 	 */
 	public static boolean init(String path){
 		if(mongoClient != null && database != null && edCollection != null &&
@@ -103,10 +109,10 @@ public class Database {
 		try {
 			if(path != null)
 			server = new ProcessBuilder(mongodPath,
-					"--dbpath="+path).inheritIO().start();
+					"-f", path).inheritIO().start();
 			else
 				server = new ProcessBuilder(mongodPath,
-						dbPath).inheritIO().start();
+						"-f", dbConfigPath).inheritIO().start();
 
 		} catch (IOException e) {
 			return false;
@@ -134,7 +140,7 @@ public class Database {
 	 * Blocks until the server has shut down.
 	 * @precon server is running
 	 * @postcon server process has terminated
-	 * @throws IllegalStateException if called before the server has been started	 *
+	 * @throws IllegalStateException if called before the server has been started
 	 */
 	public static void exit(){
 		server.destroy();
@@ -166,14 +172,57 @@ public class Database {
 	/**
 	 * Gets an employee's information from the database
 	 * @param id ID of employee whose data needs to be pulled
-	 * @precon database has been initialized, parameters are not null
+	 * @precon database has been initialized, id is not null, id is not empty
 	 * @postcon employee data has been retrieved from the database and the database has not been modified
 	 * @return information associated with the id. If a given id was not found in the database, then null
 	 * @throws IllegalStateException if called before the server has been started
 	 * @throws IllegalArgumentException if parameter is null or empty string
 	 */
 	public static EmployeeData readEmployee(String id){
-		return null;
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(id == null || id.trim().isEmpty())
+			throw new IllegalArgumentException("id invalid");
+
+		MongoIterable<String> dbs = Database.mongoClient.listDatabaseNames();
+		System.out.println("\n Database names \n");
+		for (String db : dbs) {
+			System.out.println(db);
+		}
+
+		MongoIterable<String> cols = Database.database.listCollectionNames();
+		System.out.println("\n Collection names \n");
+		for (String col : cols) {
+			System.out.println(col);
+		}
+		System.out.println("");
+		System.out.println("Now printing documents");
+
+		System.out.println(Database.edCollection.countDocuments());
+
+		//query database
+		Document document  = Database.database.getCollection("Employees").find(eq("id", id)).first();
+		if(document == null)
+			return null;
+
+		LocalDateTime date = LocalDateTime.parse(document.get("dob", String.class));
+		Date d = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
+		EmployeeData ed = new EmployeeData(
+				document.get("id", String.class),
+				document.get("firstName", String.class),
+				document.get("midName", String.class) == null ? "" : document.get("midName", String.class),
+				document.get("lastName", String.class),
+				document.get("phone", String.class),
+				document.get("email", String.class) == null ? "" : document.get("email", String.class),
+				//document.get("dob", LocalDateTime.class),
+				d,
+				document.get("sin", String.class),
+				document.get("employeeType", String.class));
+		return ed;
+
 	}
 
 	/**
