@@ -1,5 +1,8 @@
 package model;
 
+import Codecs.EmployeeDataCodec;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoException;
 import com.mongodb.client.*;
 import com.mongodb.client.MongoDatabase;
@@ -8,6 +11,9 @@ import dataStructures.EmployeeData;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
 import org.bson.Document;
+import org.bson.codecs.configuration.CodecRegistries;
+import org.bson.codecs.configuration.CodecRegistry;
+import org.bson.codecs.pojo.PojoCodecProvider;
 import org.bson.conversions.Bson;
 
 import java.io.IOException;
@@ -19,6 +25,8 @@ import java.util.List;
 import java.util.Map;
 
 import static com.mongodb.client.model.Filters.eq;
+import static org.bson.codecs.configuration.CodecRegistries.fromProviders;
+import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
 
 /**
  * This class is the interface between the model and the MongoDB database. It handles all communication
@@ -28,7 +36,8 @@ public class Database {
 	/**
 	 * The connection string for the database
 	 */
-	private static String connectionString = "mongodb://localhost:27017";
+	private static ConnectionString connectionString = new ConnectionString("mongodb://localhost:27017");
+	//private static String connectionString = "mongodb://localhost:27017";
 
 	/**
 	 * Name of the database for this application
@@ -63,7 +72,7 @@ public class Database {
 	/**
 	 * The employee data collection
 	 */
-	private static MongoCollection<Document> edCollection;
+	private static MongoCollection<EmployeeData> edCollection;
 
 	/**
 	 * The schedule collection
@@ -136,10 +145,13 @@ public class Database {
 		} catch (IOException e) {
 			return false;
 		}
-		//Initialize the fields
+
 		mongoClient = MongoClients.create(connectionString);
+
+		//Initialize the fields
 		database = mongoClient.getDatabase(dbName);
-		edCollection = database.getCollection(edString);
+		edCollection = database.getCollection(edString, EmployeeData.class)
+				.withCodecRegistry(CodecRegistries.fromCodecs(new EmployeeDataCodec()));
 		scheduleCollection = database.getCollection(scheduleString);
 		passCollection = database.getCollection(passString);
 
@@ -230,8 +242,6 @@ public class Database {
 		if(document == null)
 			return null;
 
-		LocalDateTime date = LocalDateTime.parse(document.get("dob", String.class));
-		Date d = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 		EmployeeData ed = new EmployeeData(
 				document.get("id", String.class),
 				document.get("firstName", String.class),
@@ -239,8 +249,7 @@ public class Database {
 				document.get("lastName", String.class),
 				document.get("phone", String.class),
 				document.get("email", String.class) == null ? "" : document.get("email", String.class),
-				//document.get("dob", LocalDateTime.class),
-				d,
+				document.get("dob", String.class),
 				document.get("sin", String.class),
 				document.get("employeeType", String.class));
 		return ed;

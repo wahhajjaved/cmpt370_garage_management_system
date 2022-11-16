@@ -3,16 +3,14 @@ package model;
 import dataStructures.EmployeeData;
 import org.junit.jupiter.api.*;
 
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.*;
 import java.lang.IllegalStateException;
 
 import java.io.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 import org.w3c.dom.*;
@@ -48,13 +46,13 @@ public class DatabaseTest {
 			DocumentBuilder builder = dbf.newDocumentBuilder();
 			Document doc = builder.parse(new File(employeeTestData));
 			doc.getDocumentElement().normalize();
+			System.out.println("Root Element : " + doc.getDocumentElement().getNodeName());
+			System.out.println("------");
 
 			//create employee objects
 			NodeList nodeList = doc.getElementsByTagName("record");
 			for(int i = 0; i < nodeList.getLength(); i++ ){
 				Element element = (Element) nodeList.item(i);
-				LocalDateTime date = LocalDateTime.parse(element.getElementsByTagName("dob").item(0).getTextContent());
-				Date d = Date.from(date.atZone(ZoneId.systemDefault()).toInstant());
 				EmployeeData employeeData = new EmployeeData(
 						element.getElementsByTagName("id").item(0).getTextContent(),
 						element.getElementsByTagName("firstName").item(0).getTextContent(),
@@ -62,7 +60,7 @@ public class DatabaseTest {
 						element.getElementsByTagName("lastName").item(0).getTextContent(),
 						element.getElementsByTagName("phone").item(0).getTextContent(),
 						element.getElementsByTagName("email").item(0).getTextContent(),
-						d,
+						element.getElementsByTagName("dob").item(0).getTextContent(),
 						element.getElementsByTagName("sin").item(0).getTextContent(),
 						element.getElementsByTagName("type").item(0).getTextContent());
 				employees.put(employeeData.getId(), employeeData);
@@ -87,31 +85,8 @@ public class DatabaseTest {
 			e.printStackTrace();
 		}
 		assertFalse(Files.exists(path));
-		//reset testing database
-/*
-		try {
-			TimeUnit.SECONDS.sleep(3);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}*/
-
-		/*for(File f : new File(db).listFiles()){
-			f.delete();
-		}
-
-		File f = new File(db + "/diagnostic.data");
-		for(File i : f.listFiles()){
-			i.delete();
-		}
-		f.delete();
-
-		f = new File(db + "/journal");
-		for(File i : f.listFiles()){
-			i.delete();
-		}
-		f.delete();*/
-
 	}
+
 	/**
 	 * copies files from src to dst
 	 * @param src path of the source folder
@@ -154,7 +129,7 @@ public class DatabaseTest {
 
 	}
 
-	@Test
+	//@Test
 	void updateEmployee() {
 		//setup the test database
 		deleteDB(updateEmployeeDBPath);

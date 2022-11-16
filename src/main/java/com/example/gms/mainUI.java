@@ -100,8 +100,8 @@ public class mainUI {
                 Date d = new Date();
                 root.getChildren().clear();
                 root.getChildren().add(addEmployeeGridPane);
-                dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText(), "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
-                ,"Email", d,addEmployee.employeeSinTF.getText(),"employee");
+                //dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText(), "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
+               // ,"Email", d,addEmployee.employeeSinTF.getText(),"employee");
                 addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(ActionEvent actionEvent) {

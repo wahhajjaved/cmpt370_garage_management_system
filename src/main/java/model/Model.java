@@ -33,11 +33,11 @@ public class Model implements ModelInterface {
 
 		ArrayList<Shift> modifiedschd = new ArrayList<>(); // filtered dates
 		ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID); // retrieve employees schedule
-		for (Shift s : shifts) {
-			if (s.getDate().after(startDate) && s.getDate().before(endDate)) { // check condition
+		/*for (Shift s : shifts) {
+			//if (s.getDate().after(startDate) && s.getDate().before(endDate)) { // check condition
 				modifiedschd.add(s);
 			}
-		}
+		}*/
 		return modifiedschd;
 	}
 
@@ -70,7 +70,7 @@ public class Model implements ModelInterface {
 
 			for (Shift s: shifts) {
 				if (s == shift) {
-					s.setDate(date);
+					//s.setDate(date);
 				}
 			}
 			return true;
@@ -128,9 +128,9 @@ public class Model implements ModelInterface {
 		}
 		ArrayList<Sale> history = new ArrayList<>();
 		for (Sale s : this.allSales) {
-			if (s.getDate().after(startDate) && s.getDate().before(endDate)) {
+			/*if (s.getDate().after(startDate) && s.getDate().before(endDate)) {
 				history.add(s);
-			}
+			}*/
 		}
 		return history;
 	}

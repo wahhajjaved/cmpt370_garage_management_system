@@ -6,7 +6,7 @@
     "lastName": "Rouchy",
     "phone": "887-751-2525",
     "email": "frouchy0@nhs.uk",
-    "dob": "2017-07-13T17:02:28",
+    "dob": "2017-07-13",
     "sin": "360-29-9039",
     "employeeType": "Business Systems Development Analyst"
   },
@@ -17,7 +17,7 @@
     "lastName": "Gudgion",
     "phone": "888-742-3012",
     "email": "",
-    "dob": "2018-07-25T16:23:33",
+    "dob": "2018-07-25",
     "sin": "576-56-1786",
     "employeeType": "Product Engineer"
   },
@@ -28,7 +28,7 @@
     "lastName": "O' Timony",
     "phone": "123-863-7659",
     "email": "",
-    "dob": "2002-03-18T20:05:42",
+    "dob": "2002-03-18",
     "sin": "420-97-6421",
     "employeeType": "Electrical Engineer"
   },
@@ -39,7 +39,7 @@
     "lastName": "Falkingham",
     "phone": "617-776-4876",
     "email": "afalkingham3@prweb.com",
-    "dob": "2011-02-04T15:55:09",
+    "dob": "2011-02-04",
     "sin": "331-83-3173",
     "employeeType": "Analyst Programmer"
   },
@@ -50,7 +50,7 @@
     "lastName": "Solano",
     "phone": "301-738-9376",
     "email": "asolano4@oaic.gov.au",
-    "dob": "2010-02-05T00:57:13",
+    "dob": "2010-02-05",
     "sin": "817-65-9746",
     "employeeType": "Senior Quality Engineer"
   },
@@ -61,7 +61,7 @@
     "lastName": "Basnett",
     "phone": "370-394-3682",
     "email": "dbasnett5@google.co.jp",
-    "dob": "2017-03-14T23:32:59",
+    "dob": "2017-03-14",
     "sin": "154-19-4877",
     "employeeType": "Business Systems Development Analyst"
   },
@@ -72,7 +72,7 @@
     "lastName": "While",
     "phone": "915-119-3778",
     "email": "twhile6@webnode.com",
-    "dob": "2007-03-19T19:09:36",
+    "dob": "2007-03-19",
     "sin": "194-81-6941",
     "employeeType": "Physical Therapy Assistant"
   },
@@ -83,7 +83,7 @@
     "lastName": "Fellows",
     "phone": "354-791-1618",
     "email": "cfellows7@hostgator.com",
-    "dob": "2001-07-22T17:25:51",
+    "dob": "2001-07-22",
     "sin": "605-22-2479",
     "employeeType": "Programmer IV"
   },
@@ -94,7 +94,7 @@
     "lastName": "Haddleton",
     "phone": "444-154-0565",
     "email": "fhaddleton8@edublogs.org",
-    "dob": "2007-10-24T18:59:51",
+    "dob": "2007-10-24",
     "sin": "147-92-3558",
     "employeeType": "Financial Advisor"
   },
@@ -105,7 +105,7 @@
     "lastName": "Klimashevich",
     "phone": "237-664-3742",
     "email": "eklimashevich9@is.gd",
-    "dob": "2014-11-16T14:05:28",
+    "dob": "2014-11-16",
     "sin": "658-74-3541",
     "employeeType": "Senior Quality Engineer"
   }
