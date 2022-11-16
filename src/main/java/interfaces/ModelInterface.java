@@ -106,7 +106,7 @@ public interface ModelInterface {
      * @param endDate   the ending date of the range
      * @return All sales between thd specified dates
      */
-    ArrayList<Sale> getSalesHistory(Date startDate, Date endDate);
+    ArrayList<Sale> getSalesHistory(LocalDateTime startDate, LocalDateTime endDate);
 
     /**
      * returns a specific sale

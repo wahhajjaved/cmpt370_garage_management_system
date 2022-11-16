@@ -3,6 +3,7 @@ package model;
 import dataStructures.EmployeeData;
 import dataStructures.Sale;
 import dataStructures.Shift;
+import dataStructures.Tool;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
@@ -15,6 +16,8 @@ import java.util.Map;
 public class Model implements ModelInterface {
 	ArrayList<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
+
+	Map<String,Tool> repairQueue;
 	Database dataBase;
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
@@ -34,7 +37,7 @@ public class Model implements ModelInterface {
 		ArrayList<Shift> modifiedschd = new ArrayList<>(); // filtered dates
 		ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID); // retrieve employees schedule
 		for (Shift s : shifts) {
-			if (s.getDate().after(startDate) && s.getDate().before(endDate)) { // check condition
+			if (s.getDate().isAfter(startDate) && s.getDate().isBefore(endDate)) { // check condition
 				modifiedschd.add(s);
 			}
 		}
@@ -121,13 +124,13 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public ArrayList<Sale> getSalesHistory(Date startDate, Date endDate) {
+	public ArrayList<Sale> getSalesHistory(LocalDateTime startDate, LocalDateTime endDate) {
 		if (startDate == null || endDate == null) {
 			return null;
 		}
 		ArrayList<Sale> history = new ArrayList<>();
 		for (Sale s : this.allSales) {
-			if (s.getDate().after(startDate) && s.getDate().before(endDate)) {
+			if (s.getDate().isAfter(startDate) && s.getDate().isBefore(endDate)) {
 				history.add(s);
 			}
 		}
@@ -145,5 +148,76 @@ public class Model implements ModelInterface {
 			}
 		}
 		return null;
+	}
+
+	public void addRepair(Tool newRepair, String firstinvoiceId) {
+		if (newRepair == null) {
+			return;
+		}
+		newRepair.setInvoiceHistoryInstance(firstinvoiceId, newRepair.toString());
+		repairQueue.put(newRepair.getToolId(), newRepair);
+
+	}
+
+	public Tool getRepair(String toolId) {
+		if (toolId == null) {
+			return null;
+		}
+		return repairQueue.get(toolId);
+
+	}
+
+	public int removeRepair(String toolId, String statusUpdate) {
+		if (toolId == null) {
+			return -1;
+		}
+
+		if (statusUpdate != null) { //if there is a status update added, this is not always required
+			repairQueue.get(toolId).setToolStatus(statusUpdate);
+		}
+
+		repairQueue.remove(toolId);
+
+		if (repairQueue.containsKey(toolId)) {
+			return -1;
+		}
+		else {
+			return 1;
+		}
+	}
+
+	public void updateRepairStatus(String toolId, String status, String newInvoiceId) {
+		if (toolId == null) {
+			return;
+		}
+		if (status == null) {
+			return;
+		}
+
+		repairQueue.get(toolId).setToolStatus(status);
+		repairQueue.get(toolId).setInvoiceHistoryInstance(newInvoiceId, repairQueue.get(toolId).toString());
+	}
+
+	public void updateRepairDescription(String toolId, String description, String newInvoiceId) { //new invoice instance
+		if (toolId == null) {
+			return;
+		}
+		if (description == null) {
+			return;
+		}
+		repairQueue.get(toolId).setRepairDescription(description);
+		repairQueue.get(toolId).setInvoiceHistoryInstance(newInvoiceId, repairQueue.get(toolId).toString());
+	}
+
+	public String getPreviousRepairInvoice(String toolId, String invoiceId) { //new invoice instance
+		if (invoiceId == null) {
+			return null;
+		}
+
+		if (toolId == null) {
+			return null;
+		}
+
+		return repairQueue.get(toolId).getInvoiceHistoryInstance(invoiceId);
 	}
 }
