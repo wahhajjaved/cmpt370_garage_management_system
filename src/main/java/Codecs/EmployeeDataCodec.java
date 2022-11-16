@@ -7,33 +7,29 @@ import org.bson.BsonWriter;
 import org.bson.codecs.Codec;
 import org.bson.codecs.DecoderContext;
 import org.bson.codecs.EncoderContext;
+import org.bson.codecs.configuration.CodecRegistry;
 
 import java.time.LocalDate;
 
 public class EmployeeDataCodec implements Codec<EmployeeData> {
+
+
 	@Override
 	public EmployeeData decode(BsonReader bsonReader, DecoderContext decoderContext) {
-		String id;
-		String firstName;
-		String midName;
-		String lastName;
-		String phone;
-		String email;
-		String dob;
-		String sin;
-		String employeeType;
-
 		bsonReader.readStartDocument();
-		id = nullToStr( bsonReader.readString("id") );
-		firstName = nullToStr( bsonReader.readString("firstName") );
-		midName = nullToStr( bsonReader.readString("midName") );
-		lastName = nullToStr( bsonReader.readString("lastName") );
-		phone = nullToStr( bsonReader.readString("phone") );
-		email = nullToStr( bsonReader.readString("email") );
-		dob = nullToStr( bsonReader.readString("dob") );
-		sin = nullToStr( bsonReader.readString("sin") );
-		employeeType = nullToStr( bsonReader.readString("employeeType") );
 
+		bsonReader.readObjectId();
+		String id = nullToStr( bsonReader.readString("id") );
+		String firstName = nullToStr( bsonReader.readString("firstName") );
+		String midName = nullToStr( bsonReader.readString("midName") );
+		String lastName = nullToStr( bsonReader.readString("lastName") );
+		String phone = nullToStr( bsonReader.readString("phone") );
+		String email = nullToStr( bsonReader.readString("email") );
+		String dob = nullToStr( bsonReader.readString("dob") );
+		String sin = nullToStr( bsonReader.readString("sin") );
+		String employeeType = nullToStr( bsonReader.readString("employeeType") );
+
+		bsonReader.readEndDocument();
 		return new EmployeeData(id, firstName, midName, lastName, phone, email, dob,
 				sin, employeeType);
 	}

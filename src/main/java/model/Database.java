@@ -1,5 +1,6 @@
 package model;
 
+import Codecs.DatabaseCodecProvider;
 import Codecs.EmployeeDataCodec;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -19,14 +20,10 @@ import org.bson.conversions.Bson;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.mongodb.client.model.Filters.eq;
-import static org.bson.codecs.configuration.CodecRegistries.fromProviders;
-import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
+import static org.bson.codecs.configuration.CodecRegistries.*;
 
 /**
  * This class is the interface between the model and the MongoDB database. It handles all communication
@@ -148,10 +145,14 @@ public class Database {
 
 		mongoClient = MongoClients.create(connectionString);
 
+		CodecRegistry codecRegistry = CodecRegistries.fromRegistries(
+				CodecRegistries.fromProviders(new DatabaseCodecProvider()),
+				MongoClientSettings.getDefaultCodecRegistry() );
+
 		//Initialize the fields
 		database = mongoClient.getDatabase(dbName);
 		edCollection = database.getCollection(edString, EmployeeData.class)
-				.withCodecRegistry(CodecRegistries.fromCodecs(new EmployeeDataCodec()));
+				.withCodecRegistry(codecRegistry);
 		scheduleCollection = database.getCollection(scheduleString);
 		passCollection = database.getCollection(passString);
 
@@ -237,23 +238,9 @@ public class Database {
 		if(id == null || id.trim().isEmpty())
 			throw new IllegalArgumentException("id invalid");
 
-		//query database
-		Document document  = Database.database.getCollection("Employees").find(eq("id", id)).first();
-		if(document == null)
-			return null;
+		EmployeeData ed = edCollection.find(eq("id", id)).first();
 
-		EmployeeData ed = new EmployeeData(
-				document.get("id", String.class),
-				document.get("firstName", String.class),
-				document.get("midName", String.class) == null ? "" : document.get("midName", String.class),
-				document.get("lastName", String.class),
-				document.get("phone", String.class),
-				document.get("email", String.class) == null ? "" : document.get("email", String.class),
-				document.get("dob", String.class),
-				document.get("sin", String.class),
-				document.get("employeeType", String.class));
 		return ed;
-
 	}
 
 	/**
