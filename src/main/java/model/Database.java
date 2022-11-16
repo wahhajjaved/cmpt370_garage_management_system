@@ -7,8 +7,13 @@ import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoException;
 import com.mongodb.client.*;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.model.UpdateOptions;
+import com.mongodb.client.model.Updates;
+import com.mongodb.client.result.UpdateResult;
 import dataStructures.EmployeeData;
+import javafx.scene.chart.PieChart;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
 import org.bson.Document;
@@ -207,18 +212,11 @@ public class Database {
 			throw new IllegalArgumentException("Employee null");
 
 		//upsert the document
-		Document filter = new Document();
-		filter.append("id", employee.getId());
-		Document updates = (Document)(toMap(employee));
-
-		Document document = new Document(toMap(employee));
-		System.out.println(Database.edCollection.updateOne(eq("id",
-						employee.getId()),document ,
-						new UpdateOptions().upsert(true)));
+		Bson filter = Filters.eq("id", employee.getId());
+		ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+		UpdateResult result = Database.edCollection.replaceOne(filter,employee,replaceOptions);
+		System.out.println("\n\n" + result + "\n\n");
 		return true;
-
-
-
 }
 	/**
 	 * Gets an employee's information from the database

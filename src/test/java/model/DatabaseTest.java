@@ -129,7 +129,7 @@ public class DatabaseTest {
 
 	}
 
-	//@Test
+	@Test
 	void updateEmployee() {
 		//setup the test database
 		deleteDB(updateEmployeeDBPath);
