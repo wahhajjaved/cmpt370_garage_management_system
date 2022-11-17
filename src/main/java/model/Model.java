@@ -1,9 +1,6 @@
 package model;
 
-import dataStructures.EmployeeData;
-import dataStructures.Sale;
-import dataStructures.Shift;
-import dataStructures.Tool;
+import dataStructures.*;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
@@ -18,16 +15,39 @@ import java.util.Map;
 public class Model implements ModelInterface {
 	ArrayList<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
+	Map<EmployeeData, User> allUsers;
 
 	Map<String,Tool> repairQueue;
 	Database dataBase;
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
 		if (userName == null || password == null) {
-			return null;
+			return false;
 		}
 
-		return null;
+		for (Map.Entry<EmployeeData, User> entry : allUsers.entrySet()) {
+			if (entry.getValue().getPassword() == password && entry.getValue().getUsername() == userName) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public void addUser(EmployeeData employee, String userName, String password) {
+		User user = new User();
+		user.setAssociatedEmployee(employee);
+		user.setAssociatedEmployee(employee);
+		user.setEmployeeType();
+		user.setUsername(userName);
+		user.setPassword(password);
+
+		this.allUsers.put(employee,user);
+
+	}
+
+	public User getUser(EmployeeData employee) {
+		return this.allUsers.get(employee);
 	}
 
 	@Deprecated
