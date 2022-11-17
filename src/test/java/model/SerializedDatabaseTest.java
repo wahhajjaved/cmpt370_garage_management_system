@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,30 +25,30 @@ class SerializedDatabaseTest {
 
     static EmployeeData e1 = new EmployeeData("e1", "Employee", "N", "One",
             "111-111-1111", "e1@gms.com",
-            new Date(2000, 1, 1), "123", "Mechanic");
+            LocalDate.of(2000, 1, 1), "123", "Mechanic");
 
     static EmployeeData e2 = new EmployeeData("e2", "Employee", "N", "Two",
             "222-222-2222", "e2@gms.com",
-            new Date(2000, 2, 2), "456", "Cashier");
+            LocalDate.of(2000, 2, 2), "456", "Cashier");
 
     static EmployeeData e3 = new EmployeeData("e3", "Employee", "N", "Three",
             "333-333-3333", "e3@gms.com",
-            new Date(2000, 3, 3), "789", "Manager");
+            LocalDate.of(2000, 3, 3), "789", "Manager");
 
-    static Shift s1 = new Shift(new Date(2022, 1, 1), new Date(2022, 1, 1, 8, 0),
-            new Date(2022, 1, 1, 16, 30));
-    static Shift s2 = new Shift(new Date(2022, 1, 2), new Date(2022, 1, 2, 8, 0),
-            new Date(2022, 1, 1, 16, 30));
+    static Shift s1 = new Shift(LocalDate.of(2022, 1, 1), LocalDateTime.of(2022, 1, 1, 8, 0),
+            LocalDateTime.of(2022, 1, 1, 16, 30));
+    static Shift s2 = new Shift(LocalDate.of(2022, 1, 2), LocalDateTime.of(2022, 1, 2, 8, 0),
+            LocalDateTime.of(2022, 1, 1, 16, 30));
 
-    static Shift s3 = new Shift(new Date(2022, 1, 2), new Date(2022, 1, 2, 10, 0),
-            new Date(2022, 1, 1, 16, 0));
-    static Shift s4 = new Shift(new Date(2022, 1, 5), new Date(2022, 1, 5, 2, 0),
-            new Date(2022, 1, 1, 20, 30));
+    static Shift s3 = new Shift(LocalDate.of(2022, 1, 2), LocalDateTime.of(2022, 1, 2, 10, 0),
+            LocalDateTime.of(2022, 1, 1, 16, 0));
+    static Shift s4 = new Shift(LocalDate.of(2022, 1, 5), LocalDateTime.of(2022, 1, 5, 2, 0),
+            LocalDateTime.of(2022, 1, 1, 20, 30));
 
-    static Shift s5 = new Shift(new Date(2022, 1, 3), new Date(2022, 1, 3, 7, 0),
-            new Date(2022, 1, 3, 15, 30));
-    static Shift s6 = new Shift(new Date(2022, 1, 10), new Date(2022, 1, 10, 11, 0),
-            new Date(2022, 1, 1, 16, 0));
+    static Shift s5 = new Shift(LocalDate.of(2022, 1, 3), LocalDateTime.of(2022, 1, 3, 7, 0),
+            LocalDateTime.of(2022, 1, 3, 15, 30));
+    static Shift s6 = new Shift(LocalDate.of(2022, 1, 10), LocalDateTime.of(2022, 1, 10, 11, 0),
+            LocalDateTime.of(2022, 1, 1, 16, 0));
 
     @BeforeAll
     static void beforeAll() {

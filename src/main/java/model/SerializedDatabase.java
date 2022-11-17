@@ -5,6 +5,8 @@ import dataStructures.Shift;
 import interfaces.Database;
 
 import java.io.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 public final class SerializedDatabase implements Database, Serializable {
@@ -71,7 +73,7 @@ public final class SerializedDatabase implements Database, Serializable {
 					scanner.useDelimiter(".").next();
 
 					employeeData.put(id, new EmployeeData(id, firstName, midName,
-							lastName, phone, email, new Date(dob), sin, employeeType));
+							lastName, phone, email, dob, sin, employeeType));
 				}
 				scanner.close();
 			} catch (FileNotFoundException e) {
@@ -104,7 +106,8 @@ public final class SerializedDatabase implements Database, Serializable {
 						if (!shifts.containsKey(id)) {
 							shifts.put(id, new ArrayList<>());
 						}
-						shifts.get(id).add(new Shift(new Date(date), new Date(startTime), new Date(endTime)));
+						shifts.get(id).add(new Shift(LocalDate.parse(date), LocalDateTime.parse(startTime),
+								LocalDateTime.parse(endTime)));
 					}
 					lineScanner.close();
 				}
