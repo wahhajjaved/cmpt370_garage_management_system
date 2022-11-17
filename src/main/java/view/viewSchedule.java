@@ -15,13 +15,15 @@ public class viewSchedule {
     public void view(){
 
         viewSchedule = new Group();
-        goBack = new Button();
+        goBack = new Button(" Go Back");
         quit = new Button();
         employeeName = new ComboBox<>();
         employeeSchedule = new ListView<>();
         employeeName.setLayoutX(400);
         employeeName.setLayoutY(400);
         employeeName.getItems().addAll("Employee 1", "Employee 2", "Employee 3");
+        goBack.setLayoutX(500);
+        goBack.setLayoutY(500);
         viewSchedule.getChildren().addAll(employeeName,goBack, quit, employeeSchedule);
     }
 }

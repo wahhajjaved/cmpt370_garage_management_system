@@ -15,6 +15,8 @@ public class mechanicMainMenuView {
 
     public String name;
 
+    public Button machineStatus;
+
     public void mainMenu() {
         mainMenu = new Group();
 
@@ -34,8 +36,12 @@ public class mechanicMainMenuView {
         logOut.setLayoutX(400);
         logOut.setLayoutY(350);
 
+        machineStatus = new Button("View Machines Status");
+        machineStatus.setLayoutY(500);
+        machineStatus.setLayoutX(500);
 
-        mainMenu.getChildren().addAll(greeting, viewSchedule, logOut);
+
+        mainMenu.getChildren().addAll(greeting, machineStatus, viewSchedule, logOut);
 
 
     }

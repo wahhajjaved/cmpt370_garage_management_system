@@ -4,8 +4,10 @@ import dataStructures.EmployeeData;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Group;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import view.LoginView;
 import view.managerMainMenuView;
 import view.cashierMainMenuView;
@@ -87,9 +89,6 @@ public class mainUI {
                     root.getChildren().clear();
                     root.getChildren().add(mechanicMainMenuView.mainMenu);
                 }
-
-
-
             }
         });
 
@@ -100,7 +99,8 @@ public class mainUI {
                 Date d = new Date();
                 root.getChildren().clear();
                 root.getChildren().add(addEmployeeGridPane);
-                dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText(), "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
+                dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText()
+                        , "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
                 ,"Email", d,addEmployee.employeeSinTF.getText(),"employee");
                 addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
                     @Override
@@ -126,12 +126,12 @@ public class mainUI {
                 removeEmployee.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(ActionEvent actionEvent) {
-                        removeEmployee.ListOfEmployees.getItems().remove(removeEmployee.ListOfEmployees.getSelectionModel().getSelectedIndex());
+                        removeEmployee.ListOfEmployees.getItems().remove(removeEmployee.ListOfEmployees
+                                .getSelectionModel().getSelectedIndex());
                         root.getChildren().clear();
                         root.getChildren().add(removeEmployeeVbox);
                     }
                 });
-
             }
         });
 
@@ -155,7 +155,6 @@ public class mainUI {
                         root.getChildren().add(managerMainMenu.mainMenu);
                     }
                 });
-
             }
         });
 
@@ -187,5 +186,68 @@ public class mainUI {
                 root.getChildren().add(loginPage.loginGroup);
             }
         });
+
+        viewSchedule.goBack.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(managerMainMenu.mainMenu);
+            }
+        });
+
+        cashierMainMenuView.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(viewSchedule.viewSchedule);
+            }
+        });
+
+        cashierMainMenuView.logOut.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(loginPage.loginGroup);
+            }
+        });
+
+        cashierMainMenuView.totalSales.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                Label sale = new Label(" No reported sales");
+                sale.setFont(Font.font(25));
+                root.getChildren().add(sale);
+            }
+        });
+
+        cashierMainMenuView.timeOff.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                Label timeOff = new Label(" Time Off Accepted");
+                timeOff.setFont(Font.font(25));
+                root.getChildren().add(timeOff);
+            }
+        });
+
+        mechanicMainMenuView.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(viewSchedule.viewSchedule);
+            }
+        });
+
+        mechanicMainMenuView.machineStatus.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                Label status = new Label("Status for the machines");
+                status.setFont(Font.font(25));
+                root.getChildren().add(status);
+            }
+        });
+
     }
 }
