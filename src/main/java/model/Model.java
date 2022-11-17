@@ -6,12 +6,12 @@ import dataStructures.Shift;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
-import java.lang.reflect.Array;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
-//test commit
 public class Model implements ModelInterface {
 	ArrayList<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
@@ -75,6 +75,36 @@ public class Model implements ModelInterface {
 			}
 			return true;
 		}
+	}
+
+	@Override
+	public Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate) {
+		return null;
+	}
+
+	@Override
+	public Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+		return null;
+	}
+
+	@Override
+	public boolean addShifts(List<Shift> shifts) {
+		return false;
+	}
+
+	@Override
+	public boolean addShift(List<Shift> shift) {
+		return false;
+	}
+
+	@Override
+	public boolean deleteShifts(LocalDate start, LocalDate end) {
+		return false;
+	}
+
+	@Override
+	public boolean deleteShifts(String id, LocalDate start, LocalDate end) {
+		return false;
 	}
 
 	@Override

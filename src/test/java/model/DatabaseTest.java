@@ -120,8 +120,8 @@ public class DatabaseTest {
 		Database.exit();
 
 		//test initialization of deleteEmployees server
-		assertTrue(Database.init(deleteEmployeecfg));
-		Database.exit();
+		//assertTrue(Database.init(deleteEmployeecfg));
+		//Database.exit();
 
 		//test initialization of non-existent server
 		assertFalse(Database.init("wrong path"));

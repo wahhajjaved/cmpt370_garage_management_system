@@ -1,34 +1,32 @@
 package model;
 
 import Codecs.DatabaseCodecProvider;
-import Codecs.EmployeeDataCodec;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoException;
-import com.mongodb.client.*;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
-import com.mongodb.client.model.UpdateOptions;
-import com.mongodb.client.model.Updates;
 import com.mongodb.client.result.UpdateResult;
 import dataStructures.EmployeeData;
-import javafx.scene.chart.PieChart;
+import dataStructures.Shift;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
 import org.bson.Document;
 import org.bson.codecs.configuration.CodecRegistries;
 import org.bson.codecs.configuration.CodecRegistry;
-import org.bson.codecs.pojo.PojoCodecProvider;
 import org.bson.conversions.Bson;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.*;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static com.mongodb.client.model.Filters.eq;
-import static org.bson.codecs.configuration.CodecRegistries.*;
 
 /**
  * This class is the interface between the model and the MongoDB database. It handles all communication
@@ -227,6 +225,8 @@ public class Database {
 	 * @throws IllegalStateException if called before the server has been started
 	 * @throws IllegalArgumentException if parameter is null or empty string
 	 */
+	//TODO change to get information about multiple employees at once
+	// public static Map<String id, List<EmployeeData> readEmployee(List<String id>, List<String> fields)
 	public static EmployeeData readEmployee(String id){
 		//precons
 		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
@@ -240,6 +240,95 @@ public class Database {
 
 		return ed;
 	}
+
+	/**
+	 * Gets all the scheduled shifts between the given time frame.
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param start start date of the query range
+	 * @param end end date of the query range
+	 * @precon database has been initialized.
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return a map where the key is a date, and the value is a list
+	 * 			of all shifts scheduled for that day
+	 */
+	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
+		return null;
+	}
+
+	/**
+	 * Gets the shifts for employees
+	 * null id gets shifts for all employees
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param id the id of the employee
+	 * @param start the start date of the query range
+	 * @param end the end date of the query range
+	 * @precon database has been initialized
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return shifts of the employee
+	 */
+	public static List<Shift> getShifts(List<String> id, LocalDate start, LocalDate end){
+		return null;
+	}
+
+	/**
+	 * Adds shifts to the database
+	 * @param shifts shifts to add into the database.
+	 * @precon database has been initialized, shifts is not null,
+	 * 			shifts has at least one key
+	 * @postcon the new shifts have been upserted in to the database.
+	 * 		For a particular date, If the list of shifts is null
+	 * 		then no change is made in the database for that date.
+	 * 		If for a date, shifts is empty, then all shifts for that date
+	 * 		are deleted from the database
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return true if the data was inserted
+	 */
+	public static boolean updateShifts(List<Shift> shifts){
+		return false;
+	}
+
+
+	/**
+	 * deletes all shifts for a particular employee for the specified dates
+	 * @param id the id of the employee
+	 * @param start start date of the query
+	 * @param end end date of the query
+	 * @precon database has been initialized, id is not null,
+	 * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
+	 * 		valid start and null end will delete shift only on the start date
+	 * 		null start and null end deletes all shifts for the current week
+	 * 		null start and valid end deletes all shifts from the current date upto end
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return
+	 */
+	public static boolean deleteShifts(String id, LocalDate start, LocalDate end){
+		return false;
+	}
+
+	/**
+	 * deletes all shifts between the specified dates inclusively
+	 * @param start start date of the query
+	 * @param end end date of the query
+	 * @precon database has been initialized, id is not null,
+	 * @postcon shifts for all employees between the start and end dates, inclusive,
+	 * 		have been deleted
+	 * 		valid start and null end will delete shifts only on the start date
+	 * 		null start and null end deletes all shifts for the current week
+	 * 		null start and valid end deletes all shifts from the current date upto end
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return
+	 */
+	public static boolean deleteShifts(LocalDate start, LocalDate end){
+		return false;
+	}
+
 
 	/**
 	 * Removes all information associated with the given id from the database. Should never need to use.
