@@ -32,11 +32,12 @@ public class DatabaseTest {
 	//dbpath found in the respective config files
 	static String readEmployeeDBPath = "src/test/resources/readEmployeeServer";
 	static String updateEmployeeDBPath = "src/test/resources/updateEmployeeServer";
-	static String deleteEmployeecfgDBPath = "src/test/resources/deleteEmployeeServer";
+	static String deleteEmployeeDBPath = "src/test/resources/deleteEmployeeServer";
+
 	//dbpath of backups.
 	static String readEmployeeDBPathBackup = "src/test/resources/readEmployeeServerBackup";
 	static String updateEmployeeDBPathBackup = "src/test/resources/updateEmployeeServerBackup";
-	static String deleteEmployeecfgDBPathBackup = "src/test/resources/deleteEmployeeServerBackup";
+	static String deleteEmployeeDBPathBackup = "src/test/resources/deleteEmployeeServerBackup";
 
 	@BeforeAll
 	static void setUp() {
@@ -46,8 +47,6 @@ public class DatabaseTest {
 			DocumentBuilder builder = dbf.newDocumentBuilder();
 			Document doc = builder.parse(new File(employeeTestData));
 			doc.getDocumentElement().normalize();
-			System.out.println("Root Element : " + doc.getDocumentElement().getNodeName());
-			System.out.println("------");
 
 			//create employee objects
 			NodeList nodeList = doc.getElementsByTagName("record");
@@ -79,12 +78,16 @@ public class DatabaseTest {
 
 	static void deleteDB(String db){
 		Path path = Path.of(db);
+		Path gitignore = Path.of(db, ".gitignore");
 		try {
-			Files.walk(path).sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(File::delete);
+			Files.walk(path).sorted(Comparator.reverseOrder())
+					.filter(p -> !(p.equals(path) || p.equals(gitignore)))
+					.map(Path::toFile)
+					.forEach(File::delete);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		assertFalse(Files.exists(path));
+		//assertFalse(Files.exists(path));
 	}
 
 	/**
@@ -94,11 +97,13 @@ public class DatabaseTest {
 	 * @return true if dst matches src
 	 */
 	private void restoreBackup(String src, String dst) {
-		try( Stream<Path> pathStream = Files.walk(Paths.get(src)) ) {
+		try( Stream<Path> pathStream = Files.walk(Paths.get(src))) {
 			pathStream.forEach(source -> {
 				Path destination = Paths.get(dst, source.toString().substring(src.length()));
 				try {
-					Files.copy(source, destination);
+					if(!(source.equals(Paths.get(src)) && destination.equals(Paths.get(dst)))
+					|| source.getFileName().equals(".gitignore"))
+						Files.copy(source, destination);
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
@@ -135,7 +140,7 @@ public class DatabaseTest {
 		deleteDB(updateEmployeeDBPath);
 
 		//restore from backup copy
-		restoreBackup(updateEmployeeDBPathBackup, updateEmployeeDBPath);
+		//restoreBackup(updateEmployeeDBPathBackup, updateEmployeeDBPath);
 
 		//employee to add and employee to update
 		Random gen = new Random();
