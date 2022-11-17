@@ -207,6 +207,8 @@ public class DatabaseTest {
 
 		//set up the test
 		assertTrue(Database.init(readEmployeecfg));
+
+
 	}
 
 	@Test
