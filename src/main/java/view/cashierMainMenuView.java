@@ -14,6 +14,10 @@ public class cashierMainMenuView {
 
     public String name;
 
+    public Button totalSales;
+
+    public Button timeOff;
+
     public void mainMenu() {
         mainMenu = new Group();
 
@@ -33,8 +37,16 @@ public class cashierMainMenuView {
         logOut.setLayoutX(400);
         logOut.setLayoutY(350);
 
+        timeOff = new Button("Time Off");
+        totalSales = new Button("Total Sales");
 
-        mainMenu.getChildren().addAll(greeting, viewSchedule, logOut);
+        timeOff.setLayoutX(500);
+        timeOff.setLayoutY(500);
+
+        totalSales.setLayoutY(500);
+        totalSales.setLayoutX(600);
+
+        mainMenu.getChildren().addAll(greeting, timeOff, totalSales, viewSchedule, logOut);
 
 
     }
