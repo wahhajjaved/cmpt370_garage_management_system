@@ -170,9 +170,6 @@ public class DatabaseTest {
 
 		//teardown
 		Database.exit();
-		deleteDB(updateEmployeecfg);
-
-
 	}
 
 	@Test
@@ -203,7 +200,5 @@ public class DatabaseTest {
 		assertEquals(0, e.compareTo(expectedEmployee));
 	}
 
-	//@Test
-	void deleteID() {
-	}
+
 }
