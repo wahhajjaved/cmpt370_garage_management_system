@@ -27,17 +27,21 @@ public interface ModelInterface {
      */
     Boolean verifyLogin(String userName, String password);
 
-    /**
-     * Gets the schedule for all employees between the specified dates.
-     *
-     * @param startDate start of the requested range, inclusive
-     * @param EndDate   end of the requested range, inclusive
-     * @return A schedule object for each day requested
-     */
-    ArrayList<Shift> getSchedule(String userID, LocalDateTime startDate, LocalDateTime EndDate);
+
+
+
     /**************************************************************************
-     *                  SCHEDULE METHODS
+     *                  Deprecated METHODS
      *************************************************************************/
+                        /**
+                         * Gets the schedule for all employees between the specified dates.
+                         *
+                         * @param startDate start of the requested range, inclusive
+                         * @param EndDate   end of the requested range, inclusive
+                         * @return A schedule object for each day requested
+                         */
+                        @Deprecated
+                        ArrayList<Shift> getSchedule(String userID, LocalDateTime startDate, LocalDateTime EndDate);
 
                         /**
                          * Gets the schedule for all employees between the specified dates.
@@ -69,15 +73,17 @@ public interface ModelInterface {
                         @Deprecated
                         boolean removeShift(String userID, Shift shift);
 
-    /**
-     * Modifies an employee's scheduled shift
-     *
-     * @param userID employee whose shift has to be removed
-     * @param shift  the shift to remove
-     * @param date   the date of the shift to modify
-     * @return true if the shift was successfully, false if there was an error
-     */
-    boolean modifyShift(String userID, LocalDateTime date, Shift shift);
+                        /**
+                         * Modifies an employee's scheduled shift
+                         *
+                         * @param userID employee whose shift has to be removed
+                         * @param shift  the shift to remove
+                         * @param date   the date of the shift to modify
+                         * @return true if the shift was successfully, false if there was an error
+                         */
+                        @Deprecated
+                        boolean modifyShift(String userID, LocalDateTime date, Shift shift);
+
                         /**
                          * Modifies an employee's scheduled shift
                          *
@@ -139,32 +145,28 @@ public interface ModelInterface {
      * deletes all shifts between the specified dates inclusively
      * @param start start date of the query
      * @param end end date of the query
-     * @precon database has been initialized, id is not null,
      * @postcon shifts for all employees between the start and end dates, inclusive,
      * 		have been deleted
      * 		valid start and null end will delete shifts only on the start date
+     * 	    equal start and end will do the same
      * 		null start and null end deletes all shifts for the current week
      * 		null start and valid end deletes all shifts from the current date upto end
-     * @throws IllegalStateException if called before the server has been started
-     * @throws IllegalArgumentException if shifts is null
-     * @return
+     * @return false if an error was encountered. True otherwise
      */
     public boolean deleteShifts(LocalDate start, LocalDate end);
 
 
     /**
-     * deletes all shifts for a particular employee for the specified dates
+     * deletes all shifts for a particular employee between the specified dates
      * @param id the id of the employee
      * @param start start date of the query
      * @param end end date of the query
-     * @precon database has been initialized, id is not null,
+     * @precon id is not null,
      * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
      * 		valid start and null end will delete shift only on the start date
      * 		null start and null end deletes all shifts for the current week
      * 		null start and valid end deletes all shifts from the current date upto end
-     * @throws IllegalStateException if called before the server has been started
-     * @throws IllegalArgumentException if shifts is null
-     * @return
+     * @return false if there was an error
      */
     public boolean deleteShifts(String id, LocalDate start, LocalDate end);
 
@@ -199,6 +201,7 @@ public interface ModelInterface {
     /**
      * Remove an employee from the database
      * @param removeID the id of the employee to remove
+     * @throws IllegalArgumentException if employee is null
      */
     void removeEmployee(String removeID);
 
