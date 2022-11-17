@@ -1,0 +1,355 @@
+package model;
+
+import Codecs.DatabaseCodecProvider;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.MongoException;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.result.UpdateResult;
+import dataStructures.EmployeeData;
+import dataStructures.Shift;
+import org.bson.BsonDocument;
+import org.bson.BsonInt64;
+import org.bson.Document;
+import org.bson.codecs.configuration.CodecRegistries;
+import org.bson.codecs.configuration.CodecRegistry;
+import org.bson.conversions.Bson;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.mongodb.client.model.Filters.eq;
+
+/**
+ * This class is the interface between the model and the MongoDB database. It handles all communication
+ * between the database and the application.
+ */
+public class Database {
+	/**
+	 * The connection string for the database
+	 */
+	private static ConnectionString connectionString = new ConnectionString("mongodb://localhost:27017");
+	//private static String connectionString = "mongodb://localhost:27017";
+
+	/**
+	 * Name of the database for this application
+	 */
+	private static String dbName = "gmsDB";
+
+	/**
+	 * Name of the collection which stores employee personal data
+	 */
+	private static String edString = "Employees";
+
+	/**
+	 * Name of the collection which stores user passwords
+	 */
+	private static String passString = "Passwords";
+
+	/**
+	 * Name of collection which stores the schedules
+	 */
+	private static String scheduleString = "Schedules";
+
+	/**
+	 * A mongo client which connects to the server
+	 */
+	private static MongoClient mongoClient;
+
+	/**
+	 * Connection to a database inside the mongo server
+	 */
+	private static MongoDatabase database;
+
+	/**
+	 * The employee data collection
+	 */
+	private static MongoCollection<EmployeeData> edCollection;
+
+	/**
+	 * The schedule collection
+	 */
+	private static MongoCollection<Document> scheduleCollection;
+
+	/**
+	 * The password collection
+	 */
+	private static MongoCollection<Document> passCollection;
+
+	/**
+	 * The server process
+	 */
+	private static Process server;
+
+	/**
+	 * Config file for the server
+	 */
+	private static String dbConfigPath = "src/main/resources/dbConfig.cfg";
+
+	/**
+	 * mongod path
+	 */
+	private static String mongodPath = "MongoDB/Server/6.0/bin/mongod.exe";
+
+	private Database() {
+	}
+
+
+	private static Map<String, Object> toMap(EmployeeData employeeData){
+		Map<String, Object> map = new HashMap<>();
+		map.put("id", employeeData.getId());
+		map.put("firstName", employeeData.getFirstName() );
+		map.put("midName", employeeData.getMidName() );
+		map.put("lastName", employeeData.getLastName() );
+		map.put("phone", employeeData.getPhone() );
+		map.put("email", employeeData.getEmail() );
+		map.put("dob", employeeData.getDob().toString() );
+		map.put("sin", employeeData.getSin() );
+		map.put("employeeType", employeeData.getEmployeeType() );
+		return map;
+
+	}
+
+	/**
+	 * Sets up the connection to the local database server.
+	 * This method must be called before any other method of this class is used.
+	 * @param path the path to the mongod config file. A null value connects to the default
+	 *             config file src/main/resources/dbConfig.cfg
+	 * @precon  the mongod config file is valid
+	 * @postcon the database server has been started using the settings in the given config file
+	 * @return true if everything was initialized and the database ping was successful.
+	 * 		   False if an error was encountered during initialization
+	 */
+	public static boolean init(String path){
+		if(mongoClient != null && database != null && edCollection != null &&
+				scheduleCollection != null && passCollection != null )
+			return true;
+
+		//start the server
+		try {
+			if(path != null)
+			server = new ProcessBuilder(mongodPath,
+					"-f", path).inheritIO().start();
+			else
+				server = new ProcessBuilder(mongodPath,
+						"-f", dbConfigPath).inheritIO().start();
+
+		} catch (IOException e) {
+			return false;
+		}
+
+		mongoClient = MongoClients.create(connectionString);
+
+		CodecRegistry codecRegistry = CodecRegistries.fromRegistries(
+				CodecRegistries.fromProviders(new DatabaseCodecProvider()),
+				MongoClientSettings.getDefaultCodecRegistry() );
+
+		//Initialize the fields
+		database = mongoClient.getDatabase(dbName);
+		edCollection = database.getCollection(edString, EmployeeData.class)
+				.withCodecRegistry(codecRegistry);
+		scheduleCollection = database.getCollection(scheduleString);
+		passCollection = database.getCollection(passString);
+
+		//Test the connection and check that all the collections exist
+		try{
+			Bson command = new BsonDocument("ping", new BsonInt64(1));
+			Document commandResult = database.runCommand(command);
+			return true;
+		}
+		catch (MongoException e){
+			return false;
+		}
+	}
+
+	/**
+	 * Shuts down the server. Call this method when the application exits.
+	 * Blocks until the server has shut down.
+	 * @precon server is running
+	 * @postcon server process has terminated
+	 * @throws IllegalStateException if called before the server has been started
+	 */
+	public static void exit(){
+		server.destroy();
+		try {
+			server.waitFor();
+		} catch (InterruptedException e) {
+		}
+		mongoClient = null;
+		database = null;
+		edCollection = null;
+		scheduleCollection = null;
+		passCollection = null;
+	}
+
+	/**
+	 * Stores an employee's information into the database. If the employee id already exists in the database
+	 * then this method will overwrite the stored data with the given data
+	 * @param employee employee information which will be stored in the database
+	 * @precon database has been initialized, parameters are not null
+	 * @postcon employee information has been stored in the database
+	 * @return false if an error was encountered. True otherwise
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null
+	 */
+	public static boolean updateEmployee(EmployeeData employee){
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(employee == null)
+			throw new IllegalArgumentException("Employee null");
+
+		//upsert the document
+		Bson filter = Filters.eq("id", employee.getId());
+		ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+		UpdateResult result = Database.edCollection.replaceOne(filter,employee,replaceOptions);
+		System.out.println("\n\n" + result + "\n\n");
+		return true;
+}
+	/**
+	 * Gets an employee's information from the database
+	 * @param id ID of employee whose data needs to be pulled
+	 * @precon database has been initialized, id is not null, id is not empty
+	 * @postcon employee data has been retrieved from the database and the database has not been modified
+	 * @return information associated with the id. If a given id was not found in the database, then null
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null or empty string
+	 */
+	//TODO change to get information about multiple employees at once
+	// public static Map<String id, List<EmployeeData> readEmployee(List<String id>, List<String> fields)
+	public static EmployeeData readEmployee(String id){
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(id == null || id.trim().isEmpty())
+			throw new IllegalArgumentException("id invalid");
+
+		EmployeeData ed = edCollection.find(eq("id", id)).first();
+
+		return ed;
+	}
+
+	/**
+	 * Gets all the scheduled shifts between the given time frame.
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param start start date of the query range
+	 * @param end end date of the query range
+	 * @precon database has been initialized.
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return a map where the key is a date, and the value is a list
+	 * 			of all shifts scheduled for that day
+	 */
+	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
+		return null;
+	}
+
+	/**
+	 * Gets the shifts for employees
+	 * null id gets shifts for all employees
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param id the id of the employee
+	 * @param start the start date of the query range
+	 * @param end the end date of the query range
+	 * @precon database has been initialized
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return shifts of the employee
+	 */
+	public static List<Shift> getShifts(List<String> id, LocalDate start, LocalDate end){
+		return null;
+	}
+
+	/**
+	 * Adds shifts to the database
+	 * @param shifts shifts to add into the database.
+	 * @precon database has been initialized, shifts is not null,
+	 * 			shifts has at least one key
+	 * @postcon the new shifts have been upserted in to the database.
+	 * 		For a particular date, If the list of shifts is null
+	 * 		then no change is made in the database for that date.
+	 * 		If for a date, shifts is empty, then all shifts for that date
+	 * 		are deleted from the database
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return true if the data was inserted
+	 */
+	public static boolean updateShifts(List<Shift> shifts){
+		return false;
+	}
+
+
+	/**
+	 * deletes all shifts for a particular employee for the specified dates
+	 * @param id the id of the employee
+	 * @param start start date of the query
+	 * @param end end date of the query
+	 * @precon database has been initialized, id is not null,
+	 * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
+	 * 		valid start and null end will delete shift only on the start date
+	 * 		null start and null end deletes all shifts for the current week
+	 * 		null start and valid end deletes all shifts from the current date upto end
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return
+	 */
+	public static boolean deleteShifts(String id, LocalDate start, LocalDate end){
+		return false;
+	}
+
+	/**
+	 * deletes all shifts between the specified dates inclusively
+	 * @param start start date of the query
+	 * @param end end date of the query
+	 * @precon database has been initialized, id is not null,
+	 * @postcon shifts for all employees between the start and end dates, inclusive,
+	 * 		have been deleted
+	 * 		valid start and null end will delete shifts only on the start date
+	 * 		null start and null end deletes all shifts for the current week
+	 * 		null start and valid end deletes all shifts from the current date upto end
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if shifts is null
+	 * @return
+	 */
+	public static boolean deleteShifts(LocalDate start, LocalDate end){
+		return false;
+	}
+
+
+	/**
+	 * Removes all information associated with the given id from the database. Should never need to use.
+	 * @param id id of the employee
+	 * @precon database has been initialized, id is not null or empty
+	 * @poscon Employee's personal information and past and future schedule have been removed from the database
+	 * @return false if an error was encountered, true otherwise
+	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if parameter is null or empty string
+	 */
+	public static boolean deleteID(String id){
+		return false;
+	}
+
+	/**
+	 * Gets all the employees stored in the database
+	 * @return EmployeeData for all employees
+	 */
+	public static List<EmployeeData> getAllEmployees(){
+		return null;
+	}
+
+
+}

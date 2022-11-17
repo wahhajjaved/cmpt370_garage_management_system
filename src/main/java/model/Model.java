@@ -7,12 +7,14 @@ import dataStructures.Tool;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.chrono.ChronoLocalDate;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
-//test commit
 public class Model implements ModelInterface {
 	ArrayList<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
@@ -28,6 +30,7 @@ public class Model implements ModelInterface {
 		return null;
 	}
 
+	@Deprecated
 	@Override
 	public ArrayList<Shift> getSchedule(String userID, LocalDateTime startDate, LocalDateTime endDate) {
 		if (userID == null || startDate == null || endDate == null) {
@@ -37,13 +40,20 @@ public class Model implements ModelInterface {
 		ArrayList<Shift> modifiedschd = new ArrayList<>(); // filtered dates
 		ArrayList<Shift> shifts = SerializedDatabase.getInstance().getShifts().get(userID); // retrieve employees schedule
 		for (Shift s : shifts) {
-			if (s.getDate().isAfter(startDate) && s.getDate().isBefore(endDate)) { // check condition
+			if (s.getDate().isAfter(ChronoLocalDate.from(startDate)) && s.getDate().isBefore(ChronoLocalDate.from(endDate))) { // check condition
 				modifiedschd.add(s);
 			}
 		}
 		return modifiedschd;
 	}
 
+	@Deprecated
+	@Override
+	public ArrayList<Shift> getSchedule(String userID, Date startDate, Date EndDate) {
+		return null;
+	}
+
+	@Deprecated
 	@Override
 	public boolean addShifts(String userID, Shift shift) {
 		if (userID == null || shift == null) {
@@ -54,6 +64,7 @@ public class Model implements ModelInterface {
 		}
 	}
 
+	@Deprecated
 	@Override
 	public boolean removeShift(String userID, Shift shift) {
 		if (userID == null || shift == null) {
@@ -64,6 +75,7 @@ public class Model implements ModelInterface {
 		}
 	}
 
+	@Deprecated
 	@Override
 	public boolean modifyShift(String userID, LocalDateTime date, Shift shift) {
 		if (userID == null || date == null || shift == null) {
@@ -73,11 +85,47 @@ public class Model implements ModelInterface {
 
 			for (Shift s: shifts) {
 				if (s == shift) {
-					s.setDate(date);
+					s.setDate(LocalDate.from(date));
 				}
 			}
 			return true;
 		}
+	}
+
+	@Deprecated
+	@Override
+	public boolean modifyShift(String userID, Date date, Shift shift) {
+		return false;
+	}
+
+	@Override
+	public Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate) {
+		return null;
+	}
+
+	@Override
+	public Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+		return null;
+	}
+
+	@Override
+	public boolean addShifts(List<Shift> shifts) {
+		return false;
+	}
+
+	@Override
+	public boolean addShift(List<Shift> shift) {
+		return false;
+	}
+
+	@Override
+	public boolean deleteShifts(LocalDate start, LocalDate end) {
+		return false;
+	}
+
+	@Override
+	public boolean deleteShifts(String id, LocalDate start, LocalDate end) {
+		return false;
 	}
 
 	@Override

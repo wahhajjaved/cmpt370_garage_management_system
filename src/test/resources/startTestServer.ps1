@@ -1,0 +1,1 @@
+..\..\..\MongoDB\Server\6.0\bin\mongod.exe --dbpath=..\..\..\MongoDB\testDB

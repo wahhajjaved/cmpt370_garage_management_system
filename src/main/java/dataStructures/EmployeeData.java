@@ -1,5 +1,6 @@
 package dataStructures;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class EmployeeData implements Comparable<EmployeeData>{
@@ -9,12 +10,12 @@ public class EmployeeData implements Comparable<EmployeeData>{
     String lastName;
     String phone;
     String email;
-    LocalDateTime dob;
+    LocalDate dob;
     String sin;
     String employeeType;
 
-    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email, LocalDateTime dob,
-                        String sin, String employeeType) {
+    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email,
+                        LocalDate dob, String sin, String employeeType) {
         this.id = id;
         this.firstName = firstName;
         this.midName = midName;
@@ -24,6 +25,14 @@ public class EmployeeData implements Comparable<EmployeeData>{
         this.dob = dob;
         this.sin = sin;
         this.employeeType = employeeType;
+    }
+
+
+    public EmployeeData(String id, String firstName, String midName, String lastName, String phone, String email,
+                        String dob, String sin, String employeeType) {
+
+         this(id, firstName, midName, lastName, phone, email,
+                LocalDate.parse(dob), sin, employeeType);
     }
 
     public String getId() {
@@ -74,11 +83,11 @@ public class EmployeeData implements Comparable<EmployeeData>{
         this.email = email;
     }
 
-    public LocalDateTime getDob() {
+    public LocalDate getDob() {
         return dob;
     }
 
-    public void setDob(LocalDateTime dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 
@@ -131,5 +140,17 @@ public class EmployeeData implements Comparable<EmployeeData>{
                 + " Employee Type: " + this.employeeType + "\n";
     }
 
+    public String tocsv(){
+        return "EMPLOYEE DATA:\n"
+                + " FirstName: " + this.firstName + "\n"
+                + " LastName: " + this.lastName + "\n"
+                + " PhoneNumber: " + this.phone + "\n"
+                + " Email: " + this.email + "\n"
+                + " Date Of Birth: " + this.dob+ "\n"
+                + " Social Insurance Number: " + this.sin+ "\n"
+                + " Employee Type: " + this.employeeType + "\n";
+    }
+
 }
+
 
