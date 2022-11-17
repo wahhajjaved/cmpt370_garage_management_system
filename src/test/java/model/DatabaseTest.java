@@ -1,12 +1,16 @@
 package model;
 
 import dataStructures.EmployeeData;
+import dataStructures.Shift;
+import dataStructures.Shiftv2;
 import org.junit.jupiter.api.*;
 
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.lang.IllegalStateException;
 
@@ -14,6 +18,8 @@ import java.io.*;
 import java.util.stream.Stream;
 
 import org.w3c.dom.*;
+import org.xml.sax.SAXException;
+
 import javax.xml.parsers.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,7 +28,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class DatabaseTest {
 	static String employeeTestData = "src/test/resources/Employees.xml";
+	static String shiftTestData = "src/test/resources/Shifts.xml";
+	static LocalDate shiftTestDataStartDate = LocalDate.parse("2022-10-04");
+	static LocalDate shiftTestDataEndDate = LocalDate.parse("2022-10-20");
 	static Map<String, EmployeeData> employees= new HashMap<>();
+	static Map<String, List<Shiftv2>> shifts = new TreeMap<>();
 
 	//test servers
 	static String readEmployeecfg = "src/test/resources/readEmployeeServer.cfg";
@@ -65,10 +75,40 @@ public class DatabaseTest {
 				employees.put(employeeData.getId(), employeeData);
 			}
 
+			//create shifts
+			//create arraylist for the map for the date range in the test data
+			LocalDate date = shiftTestDataStartDate;
+			while(!date.isAfter(shiftTestDataEndDate)){
+				shifts.put(date.toString(), new ArrayList<>());
+				date = date.plusDays(1);
+			}
+			DocumentBuilderFactory dbf2 = DocumentBuilderFactory.newInstance();
+			DocumentBuilder builder2 = dbf2.newDocumentBuilder();
+			Document doc2 = builder2.parse(new File(shiftTestData));
+			NodeList nodeList2 = doc2.getElementsByTagName("record");
+
+			//parse the document
+			for(int i = 0; i < nodeList2.getLength(); i++ ) {
+				Element element = (Element) nodeList2.item(i);
+				Shiftv2 shiftv2 = new Shiftv2(
+					element.getElementsByTagName("id").item(0).getTextContent(),
+					LocalDateTime.parse(element.getElementsByTagName("startTime").item(0).getTextContent()),
+					LocalDateTime.parse(element.getElementsByTagName("endTime").item(0).getTextContent())
+				);
+				List<LocalDateTime> punches = new ArrayList<>();
+				NodeList ps = element.getElementsByTagName("punches");
+				for (int j = 0; j < ps.getLength(); j++) {
+					punches.add(LocalDateTime.parse(ps.item(j).getTextContent()));
+				}
+				shiftv2.setPunches(punches);
+
+				//add this shift to the map
+				shifts.get(shiftv2.getStartTime().toLocalDate().toString()).add(shiftv2);
+			}
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-
 	}
 
 	@AfterEach
