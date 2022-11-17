@@ -94,7 +94,6 @@ public class DatabaseTest {
 	 * copies files from src to dst
 	 * @param src path of the source folder
 	 * @param dst path of the destination folder
-	 * @return true if dst matches src
 	 */
 	private void restoreBackup(String src, String dst) {
 		try( Stream<Path> pathStream = Files.walk(Paths.get(src))) {
@@ -198,6 +197,34 @@ public class DatabaseTest {
 
 		EmployeeData e = Database.readEmployee(expectedEmployee.getId());
 		assertEquals(0, e.compareTo(expectedEmployee));
+	}
+
+
+	@Test
+	void getAllShifts() {
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+
+		//set up the test
+		assertTrue(Database.init(readEmployeecfg));
+	}
+
+	@Test
+	void getShifts() {
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+
+		//set up the test
+		assertTrue(Database.init(readEmployeecfg));
+	}
+
+	@Test
+	void updateShifts() {
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+
+		//set up the test
+		assertTrue(Database.init(updateEmployeecfg));
 	}
 
 
