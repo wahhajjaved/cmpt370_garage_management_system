@@ -1,9 +1,6 @@
 package model;
 
-import dataStructures.EmployeeData;
-import dataStructures.Sale;
-import dataStructures.Shift;
-import dataStructures.Tool;
+import dataStructures.*;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
@@ -99,22 +96,22 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate) {
+	public Map<LocalDate, ArrayList<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
 		return null;
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+	public Map<LocalDate, ArrayList<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
 		return null;
 	}
 
 	@Override
-	public boolean addShifts(List<Shift> shifts) {
+	public boolean addShifts(List<Shiftv2> shifts) {
 		return false;
 	}
 
 	@Override
-	public boolean addShift(List<Shift> shift) {
+	public boolean addShift(Shiftv2 shift) {
 		return false;
 	}
 

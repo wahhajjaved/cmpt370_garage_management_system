@@ -14,6 +14,7 @@ import java.util.Map;
 import dataStructures.EmployeeData;
 import dataStructures.Sale;
 import dataStructures.Shift;
+import dataStructures.Shiftv2;
 
 
 public interface ModelInterface {
@@ -104,7 +105,7 @@ public interface ModelInterface {
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, ArrayList<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate);
 
     /**
      * Gets the schedule for a particular employees between the specified dates.
@@ -116,7 +117,7 @@ public interface ModelInterface {
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, ArrayList<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
 
 
     /**
@@ -127,7 +128,7 @@ public interface ModelInterface {
      *  if user id and date match
      * @return true if shift was added, false if an error was encountered
      */
-    boolean addShifts(List<Shift> shifts);
+    boolean addShifts(List<Shiftv2> shifts);
 
 
     /**
@@ -138,7 +139,7 @@ public interface ModelInterface {
      *  if user id and date match
      * @return true if shift was added, false if an error was encountered
      */
-    boolean addShift(List<Shift> shift);
+    boolean addShift(Shiftv2 shift);
 
 
     /**

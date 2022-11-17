@@ -13,6 +13,7 @@ import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.result.UpdateResult;
 import dataStructures.EmployeeData;
 import dataStructures.Shift;
+import dataStructures.Shiftv2;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
 import org.bson.Document;
@@ -242,22 +243,6 @@ public class Database {
 	}
 
 	/**
-	 * Gets all the scheduled shifts between the given time frame.
-	 * null values for start and end will get shifts for the current week.
-	 * valid start and null end get shifts between start and start + 1 week inclusive
-	 * null start and valid end gets all shifts between today and end inclusive
-	 * @param start start date of the query range
-	 * @param end end date of the query range
-	 * @precon database has been initialized.
-	 * @throws IllegalStateException if called before the server has been started
-	 * @return a map where the key is a date, and the value is a list
-	 * 			of all shifts scheduled for that day
-	 */
-	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
-		return null;
-	}
-
-	/**
 	 * Gets the shifts for employees
 	 * null id gets shifts for all employees
 	 * null values for start and end will get shifts for the current week.
@@ -270,7 +255,7 @@ public class Database {
 	 * @throws IllegalStateException if called before the server has been started
 	 * @return shifts of the employee
 	 */
-	public static List<Shift> getShifts(List<String> id, LocalDate start, LocalDate end){
+	public static List<Shiftv2> getShifts(List<String> id, LocalDate start, LocalDate end){
 		return null;
 	}
 
@@ -278,38 +263,39 @@ public class Database {
 	 * Adds shifts to the database
 	 * @param shifts shifts to add into the database.
 	 * @precon database has been initialized, shifts is not null,
-	 * 			shifts has at least one key
+	 * 			shifts has at least one key and value
 	 * @postcon the new shifts have been upserted in to the database.
-	 * 		For a particular date, If the list of shifts is null
-	 * 		then no change is made in the database for that date.
-	 * 		If for a date, shifts is empty, then all shifts for that date
-	 * 		are deleted from the database
 	 * @throws IllegalStateException if called before the server has been started
-	 * @throws IllegalArgumentException if shifts is null
+	 * @throws IllegalArgumentException if shifts is null or empty
 	 * @return true if the data was inserted
 	 */
-	public static boolean updateShifts(List<Shift> shifts){
+	public static boolean updateShifts(List<Shiftv2> shifts){
 		return false;
 	}
 
 
 	/**
-	 * deletes all shifts for a particular employee for the specified dates
-	 * @param id the id of the employee
+	 * deletes all shifts for particular employees for the specified dates
+	 * @param id the ids of the employees
 	 * @param start start date of the query
 	 * @param end end date of the query
 	 * @precon database has been initialized, id is not null,
 	 * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
+	 * 		null id will delete all shifts between the date range
 	 * 		valid start and null end will delete shift only on the start date
 	 * 		null start and null end deletes all shifts for the current week
 	 * 		null start and valid end deletes all shifts from the current date upto end
 	 * @throws IllegalStateException if called before the server has been started
-	 * @throws IllegalArgumentException if shifts is null
 	 * @return
 	 */
 	public static boolean deleteShifts(String id, LocalDate start, LocalDate end){
 		return false;
 	}
+
+
+	/*******************************************************************************************
+	 * 			LEFT OVER METHODS. UNLIKELY TO BE IMPLEMENTED
+	 ******************************************************************************************/
 
 	/**
 	 * deletes all shifts between the specified dates inclusively
@@ -348,6 +334,22 @@ public class Database {
 	 * @return EmployeeData for all employees
 	 */
 	public static List<EmployeeData> getAllEmployees(){
+		return null;
+	}
+
+	/**
+	 * Gets all the scheduled shifts between the given time frame.
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param start start date of the query range
+	 * @param end end date of the query range
+	 * @precon database has been initialized.
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return a map where the key is a date, and the value is a list
+	 * 			of all shifts scheduled for that day
+	 */
+	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
 		return null;
 	}
 

@@ -241,23 +241,17 @@ public class DatabaseTest {
 
 
 	@Test
-	void getAllShifts() {
-		//1. called before server initialized
-		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
-
-		//set up the test
-		assertTrue(Database.init(readEmployeecfg));
-
-
-	}
-
-	@Test
 	void getShifts() {
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
 		assertTrue(Database.init(readEmployeecfg));
+
+		//null id gets shifts for all employees
+	 	//null values for start and end will get shifts for the current week.
+		//valid start and null end get shifts between start and start + 1 week inclusive
+		 //null start and valid end gets all shifts between today and end inclusive
 	}
 
 	@Test
@@ -267,6 +261,27 @@ public class DatabaseTest {
 
 		//set up the test
 		assertTrue(Database.init(updateEmployeecfg));
+
+		//IllegalArgumentException if shifts is null or empty
+
+		//test shift insert
+
+		//test update
+
+	}
+
+	@Test
+	void deleteShifts(){
+		//1. called before server initialized
+		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+
+		//set up the test
+		assertTrue(Database.init(updateEmployeecfg));
+
+		//null id will delete all shifts between the date range
+		//valid start and null end will delete shift only on the start date
+		//null start and null end deletes all shifts for the current week
+		//null start and valid end deletes all shifts from the current date upto end
 	}
 
 
