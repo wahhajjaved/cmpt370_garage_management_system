@@ -1,6 +1,6 @@
 package dataStructures;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class Sale {
 	String firstName;
@@ -9,11 +9,11 @@ public class Sale {
 	String price;
 	String plateNumber;
 	String vehicleStatus;
-	Date date;
+	LocalDateTime date;
 
-	public Date getDate() {return date;}
+	public LocalDateTime getDate() {return date;}
 
-	public void setDate(Date date) {this.date = date;}
+	public void setDate(LocalDateTime date) {this.date = date;}
 	public String getFirstName() {
 		return firstName;
 	}
@@ -60,6 +60,17 @@ public class Sale {
 
 	public void setVehicleStatus(String vehicleStatus) {
 		this.vehicleStatus = vehicleStatus;
+	}
+
+	public String toString() {
+		return "SALE:\n"
+				+ " FirstName: " + this.firstName + "\n"
+				+ " LastName: " + this.lastName + "\n"
+				+ " InvoiceNumber: " + this.invoiceNumber + "\n"
+				+ " Price: " + this.price + "\n"
+				+ " PlateNumber: " + this.plateNumber+ "\n"
+				+ " VehicleStatus: " + this.vehicleStatus+ "\n"
+				+ " Date: " + this.date + "\n";
 	}
 }
 

@@ -4,6 +4,7 @@
 package interfaces;
 
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -30,7 +31,7 @@ public interface ModelInterface {
      * @param EndDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    ArrayList<Shift> getSchedule(String userID, Date startDate, Date EndDate);
+    ArrayList<Shift> getSchedule(String userID, LocalDateTime startDate, LocalDateTime EndDate);
 
 
 
@@ -60,7 +61,7 @@ public interface ModelInterface {
      * @param date   the date of the shift to modify
      * @return true if the shift was successfully, false if there was an error
      */
-    boolean modifyShift(String userID, Date date, Shift shift);
+    boolean modifyShift(String userID, LocalDateTime date, Shift shift);
 
     /**
      * Gets the employee information for all employees in the database
@@ -96,7 +97,7 @@ public interface ModelInterface {
      *
      * @param sale the invoice to be added
      */
-    boolean addSales(Sale sale);
+    void addSales(Sale sale);
 
     /**
      * gets all sales between the specified start date and end date
@@ -105,7 +106,7 @@ public interface ModelInterface {
      * @param endDate   the ending date of the range
      * @return All sales between thd specified dates
      */
-    ArrayList<Sale> getSalesHistory(Date startDate, Date endDate);
+    ArrayList<Sale> getSalesHistory(LocalDateTime startDate, LocalDateTime endDate);
 
     /**
      * returns a specific sale
