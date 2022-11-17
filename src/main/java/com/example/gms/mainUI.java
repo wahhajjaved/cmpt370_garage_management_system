@@ -17,6 +17,7 @@ import view.viewSchedule;
 import view.mechanicMainMenuView;
 import view.createSchedule;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Objects;
@@ -96,7 +97,13 @@ public class mainUI {
         managerMainMenu.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                Date d = new Date();
+                //TODO the date is the date of birth of the employee
+                //but the code below initializes date to the current date
+                //Date d = new Date();
+
+                //changed to LocalDate object so the code compiles
+                LocalDate d = LocalDate.now();
+
                 root.getChildren().clear();
                 root.getChildren().add(addEmployeeGridPane);
                 dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText()
