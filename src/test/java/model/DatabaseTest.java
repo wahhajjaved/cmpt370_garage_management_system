@@ -339,6 +339,19 @@ public class DatabaseTest {
 		result = Database.getShifts(ids, start, end);
 		assertEquals(0, result.size());
 
+		//query shifts of one employee for one day
+		ids.clear();
+		Random gen = new Random();
+		Object[] days = shifts.keySet().toArray();
+		expectedResult = shifts.get( days[gen.nextInt(days.length)] );
+		Shiftv2 randomShift = expectedResult.get(gen.nextInt(expectedResult.size()));
+
+		ids.add(randomShift.getId());
+		result = Database.getShifts(ids, randomShift.getStartTime().toLocalDate(),
+				randomShift.getStartTime().toLocalDate());
+
+		assertTrue(result.contains(randomShift));
+
 		//query shifts of some employees within a date range
 		ids.clear();
 		ids.add("grouchy0");
