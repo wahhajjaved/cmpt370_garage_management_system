@@ -9,8 +9,11 @@ import org.junit.jupiter.api.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.lang.IllegalStateException;
 
@@ -32,7 +35,7 @@ public class DatabaseTest {
 	static LocalDate shiftTestDataStartDate = LocalDate.parse("2022-10-04");
 	static LocalDate shiftTestDataEndDate = LocalDate.parse("2022-10-20");
 	static Map<String, EmployeeData> employees= new HashMap<>();
-	static Map<String, List<Shiftv2>> shifts = new TreeMap<>();
+	static Map<LocalDate, List<Shiftv2>> shifts = new TreeMap<>();
 
 	//test servers
 	static String readEmployeecfg = "src/test/resources/readEmployeeServer.cfg";
@@ -79,7 +82,7 @@ public class DatabaseTest {
 			//create arraylist for the map for the date range in the test data
 			LocalDate date = shiftTestDataStartDate;
 			while(!date.isAfter(shiftTestDataEndDate)){
-				shifts.put(date.toString(), new ArrayList<>());
+				shifts.put(date, new ArrayList<>());
 				date = date.plusDays(1);
 			}
 			DocumentBuilderFactory dbf2 = DocumentBuilderFactory.newInstance();
@@ -103,7 +106,7 @@ public class DatabaseTest {
 				shiftv2.setPunches(punches);
 
 				//add this shift to the map
-				shifts.get(shiftv2.getStartTime().toLocalDate().toString()).add(shiftv2);
+				shifts.get(shiftv2.getStartTime().toLocalDate()).add(shiftv2);
 			}
 
 		} catch (Exception e) {
@@ -239,18 +242,107 @@ public class DatabaseTest {
 		assertEquals(0, e.compareTo(expectedEmployee));
 	}
 
+	private Map<LocalDate, List<Shiftv2>> shiftListToMap(LocalDate start, LocalDate end, List<Shiftv2> result){
+		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
+
+		//create an empty map between the given dates
+		LocalDate date = start;
+		while(!date.isAfter(end)){
+			resultMap.put(date, new ArrayList<>());
+			date = date.plusDays(1);
+		}
+
+		//put the shift in the corresponding spot in the map
+		for(Shiftv2 s : result){
+			resultMap.get( s.getStartTime().toLocalDate() ).add(s);
+		}
+
+		return resultMap;
+	}
+
+	private Map<LocalDate, List<Shiftv2>> expectedResultMap(LocalDate start, LocalDate end){
+		Map<LocalDate, List<Shiftv2>> expectedResult = new TreeMap<>();
+		//make expected result from test data in shifts
+		LocalDate date = start;
+		while(!date.isAfter(end)){
+			expectedResult.put(date, new ArrayList<>());
+			date = date.plusDays(1);
+		}
+
+		for(LocalDate day : expectedResult.keySet()){
+			if(shifts.get(day) != null)
+				Collections.copy(shifts.get(day), expectedResult.get(day));
+		}
+		return expectedResult;
+
+	}
+
+	private Map<LocalDate, List<Shiftv2>> expectedResultMapFiltered(List<String> ids, Map<LocalDate, List<Shiftv2>> expectedResultMap ){
+
+		for(LocalDate day : expectedResultMap.keySet()){
+
+		}
+		return null;
+
+	}
 
 	@Test
 	void getShifts() {
+		LocalDate start = shiftTestDataStartDate.minusDays(3);
+		LocalDate end = shiftTestDataEndDate.plusDays(3);
+		List<Shiftv2> result;
+		Map<LocalDate, List<Shiftv2>> resultMap;
+		Map<LocalDate, List<Shiftv2>> expectedResultMap;
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
 		assertTrue(Database.init(readEmployeecfg));
 
+
 		//null id gets shifts for all employees
+		result = Database.getShifts(null, start, end);
+
+		resultMap = shiftListToMap(start,end,result);
+		expectedResultMap = expectedResultMap(start, end);
+		assertTrue(resultMap.equals(expectedResultMap));
+
+
+		//null for id gets shifts for all employees
 	 	//null values for start and end will get shifts for the current week.
+		start = start.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+		end = end.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+
+		result = Database.getShifts(null, null, null);
+
+		resultMap = shiftListToMap(start,end,result);
+		expectedResultMap = expectedResultMap(start, end);
+		assertTrue(resultMap.equals(expectedResultMap));
+
+		//null values for start and end will get shifts for the current week
+		//for a specific employee
+		start = start.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+		end = end.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		//get a random id
+		List<String> employeeIDs = new ArrayList<>(employees.keySet());
+		Random r = new Random();
+		String employeeID1 = employees.get(employeeIDs.get(r.nextInt(employeeIDs.size()))).getId();
+		String employeeID2 = employees.get(employeeIDs.get(r.nextInt(employeeIDs.size()))).getId();
+		List<String> ids = new ArrayList<>();
+		ids.add(employeeID1);
+		ids.add(employeeID2);
+
+		result = Database.getShifts(ids, null, null);
+
+		resultMap = shiftListToMap(start,end,result);
+		expectedResultMap = expectedResultMap(start, end);
+		assertTrue(resultMap.equals(expectedResultMap));
+
 		//valid start and null end get shifts between start and start + 1 week inclusive
+
+
+
+
 		 //null start and valid end gets all shifts between today and end inclusive
 	}
 

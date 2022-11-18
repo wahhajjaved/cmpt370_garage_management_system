@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class models a shift. It is the updated version of Shift
@@ -87,6 +88,21 @@ public class Shiftv2 implements Comparable{
 				", endTime=" + endTime +
 				", punches=" + punches +
 				'}';
+	}
+
+	@Override
+	public boolean equals(Object o) {
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Shiftv2 shiftv2 = (Shiftv2) o;
+		if(		this.id.equals(shiftv2.id)
+				&& this.startTime.equals(shiftv2.startTime)
+				&& this.endTime.equals(shiftv2.endTime)
+				&& this.punches.equals(shiftv2.punches)
+		)
+			return true;
+		return false;
 	}
 
 
