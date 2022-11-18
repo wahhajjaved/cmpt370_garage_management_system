@@ -245,14 +245,12 @@ public class Database {
 	/**
 	 * Gets the shifts for employees
 	 * null id gets shifts for all employees
-	 * null values for start and end will get shifts for the current week.
-	 * valid start and null end get shifts between start and start + 1 week inclusive
-	 * null start and valid end gets all shifts between today and end inclusive
 	 * @param id the id of the employee
 	 * @param start the start date of the query range
 	 * @param end the end date of the query range
-	 * @precon database has been initialized
+	 * @precon database has been initialized, start and end are not null
 	 * @throws IllegalStateException if called before the server has been started
+	 * @throws IllegalArgumentException if start or end are null
 	 * @return shifts of the employee
 	 */
 	public static List<Shiftv2> getShifts(List<String> id, LocalDate start, LocalDate end){
