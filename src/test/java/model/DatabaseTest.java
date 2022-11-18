@@ -286,64 +286,77 @@ public class DatabaseTest {
 
 	}
 
+	private List<Shiftv2> convertShiftToExpectedResultList(List<String> ids, LocalDate start, LocalDate end){
+		//first get all elements inside Map:shifts between the start and end dates
+		//and put them in a list
+		List<Shiftv2> ret = new ArrayList<>();
+		while(!start.isAfter(end)){
+			List<Shiftv2> currentDaysShifts = shifts.get(start);
+			if(currentDaysShifts != null)
+				ret.addAll(currentDaysShifts);
+		}
+		//filter the list and remove any shifts that don't match an id in ids
+		Iterator<Shiftv2> iter = ret.iterator();
+		while(iter.hasNext()){
+			Shiftv2 s = iter.next();
+			if(!ids.contains(s.getId()))
+				iter.remove();
+		}
+		return ret;
+	}
+
 	@Test
 	void getShifts() {
+		//test parameters
 		LocalDate start = shiftTestDataStartDate.minusDays(3);
 		LocalDate end = shiftTestDataEndDate.plusDays(3);
+		List<String> ids;
+
+		//result variables
 		List<Shiftv2> result;
+		List<Shiftv2> expectedResult;
 		Map<LocalDate, List<Shiftv2>> resultMap;
 		Map<LocalDate, List<Shiftv2>> expectedResultMap;
+
 		//1. called before server initialized
-		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
+		assertThrows(IllegalStateException.class, () ->
+				Database.getShifts(null, LocalDate.now(), LocalDate.now()));
 
 		//set up the test
 		assertTrue(Database.init(readEmployeecfg));
 
+		//check for null parameters
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.getShifts(null, LocalDate.now(), LocalDate.now()));
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.getShifts(new ArrayList<>(), null, LocalDate.now()));
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.getShifts(new ArrayList<>(), LocalDate.now(), null));
 
-		//null id gets shifts for all employees
-		result = Database.getShifts(null, start, end);
+		//query shifts with id not in database
+		ids = new ArrayList<>();
+		ids.add("This id not in database");
+		result = Database.getShifts(ids, start, end);
+		assertEquals(0, result.size());
 
-		resultMap = shiftListToMap(start,end,result);
-		expectedResultMap = expectedResultMap(start, end);
-		assertTrue(resultMap.equals(expectedResultMap));
+		//query shifts of some employees within a date range
+		ids.clear();
+		ids.add("grouchy0");
+		ids.add("agudgion1");
+		ids.add("rotimony2");
 
+		expectedResult = convertShiftToExpectedResultList(ids, start, start.plusDays(7));
+		result = Database.getShifts(ids, start, start.plusDays(7));
 
-		//null for id gets shifts for all employees
-	 	//null values for start and end will get shifts for the current week.
-		start = start.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
-		end = end.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		assertEquals(result, expectedResult);
 
-		result = Database.getShifts(null, null, null);
+		//query all shifts
+		ids.clear();
 
-		resultMap = shiftListToMap(start,end,result);
-		expectedResultMap = expectedResultMap(start, end);
-		assertTrue(resultMap.equals(expectedResultMap));
+		expectedResult = convertShiftToExpectedResultList(ids, start, end);
+		result = Database.getShifts(ids, start, end);
 
-		//null values for start and end will get shifts for the current week
-		//for a specific employee
-		start = start.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
-		end = end.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
-		//get a random id
-		List<String> employeeIDs = new ArrayList<>(employees.keySet());
-		Random r = new Random();
-		String employeeID1 = employees.get(employeeIDs.get(r.nextInt(employeeIDs.size()))).getId();
-		String employeeID2 = employees.get(employeeIDs.get(r.nextInt(employeeIDs.size()))).getId();
-		List<String> ids = new ArrayList<>();
-		ids.add(employeeID1);
-		ids.add(employeeID2);
-
-		result = Database.getShifts(ids, null, null);
-
-		resultMap = shiftListToMap(start,end,result);
-		expectedResultMap = expectedResultMap(start, end);
-		assertTrue(resultMap.equals(expectedResultMap));
-
-		//valid start and null end get shifts between start and start + 1 week inclusive
-
-
-
-
-		 //null start and valid end gets all shifts between today and end inclusive
+		assertEquals(result, expectedResult);
 	}
 
 	@Test

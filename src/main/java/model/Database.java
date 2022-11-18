@@ -244,16 +244,16 @@ public class Database {
 
 	/**
 	 * Gets the shifts for employees
-	 * null id gets shifts for all employees
-	 * @param id the id of the employee
+	 * empty id list gets shifts for all employees
+	 * @param ids the id of the employees
 	 * @param start the start date of the query range
 	 * @param end the end date of the query range
 	 * @precon database has been initialized, start and end are not null
 	 * @throws IllegalStateException if called before the server has been started
-	 * @throws IllegalArgumentException if start or end are null
-	 * @return shifts of the employee
+	 * @throws IllegalArgumentException if any parameters are null
+	 * @return a list of shifts that for the requested employees
 	 */
-	public static List<Shiftv2> getShifts(List<String> id, LocalDate start, LocalDate end){
+	public static List<Shiftv2> getShifts(List<String> ids, LocalDate start, LocalDate end){
 		return null;
 	}
 
