@@ -1,0 +1,69 @@
+package Codecs;
+
+import dataStructures.Shiftv2;
+import org.bson.BsonReader;
+import org.bson.BsonWriter;
+import org.bson.codecs.Codec;
+import org.bson.codecs.DecoderContext;
+import org.bson.codecs.EncoderContext;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Shiftv2Codec implements Codec<Shiftv2> {
+	@Override
+	public Shiftv2 decode(BsonReader bsonReader, DecoderContext decoderContext) {
+		bsonReader.readStartDocument();
+
+		bsonReader.readObjectId();
+		String id = nullToStr(bsonReader.readString("id"));
+		String startTime = nullToStr(bsonReader.readString("startTime"));
+		String endTime = nullToStr(bsonReader.readString("endTime"));
+
+		List<String> punched = new ArrayList<>();
+
+
+
+		bsonReader.readEndDocument();
+		return new Shiftv2(id, startTime, endTime, punches);
+	}
+
+	@Override
+	public void encode(BsonWriter bsonWriter, Shiftv2 shiftv2, EncoderContext encoderContext) {
+		bsonWriter.writeStartDocument();
+
+		bsonWriter.writeName("id");
+		bsonWriter.writeString(shiftv2.getId());
+
+		bsonWriter.writeName("startTime");
+		bsonWriter.writeString(shiftv2.getStartTime().toString());
+
+		bsonWriter.writeName("endTime");
+		bsonWriter.writeString(shiftv2.getEndTime().toString());
+
+		bsonWriter.writeName("punches");
+		bsonWriter.writeStartDocument();
+		bsonWriter.writeStartArray();
+		for(LocalDateTime punch : shiftv2.getPunches()){
+			bsonWriter.writeString(punch.toString());
+		}
+		bsonWriter.writeEndArray();
+		bsonWriter.writeEndDocument();
+
+		bsonWriter.writeEndDocument();
+
+	}
+
+	@Override
+	public Class<Shiftv2> getEncoderClass() {
+		return Shiftv2.class;
+	}
+
+	private String nullToStr(String s){
+		if(s == null)
+			return "";
+		return s;
+	}
+}

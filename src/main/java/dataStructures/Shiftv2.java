@@ -46,6 +46,16 @@ public class Shiftv2 implements Comparable{
 		this.punches = new ArrayList<>();
 	}
 
+	public Shiftv2(String id, String startTime, String endTime, List<String> punches){
+		this.id = id;
+		this.startTime = LocalDateTime.parse(startTime);
+		this.endTime = LocalDateTime.parse(endTime);
+		this.punches = new ArrayList<>();
+		for(String p : punches){
+			this.punches.add(LocalDateTime.parse(p));
+		}
+	}
+
 	public String getId() {
 		return id;
 	}
