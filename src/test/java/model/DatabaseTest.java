@@ -290,6 +290,7 @@ public class DatabaseTest {
 			if(currentDaysShifts != null)
 				ret.addAll(currentDaysShifts);
 		}
+		if(ids == null) return ret;
 		//filter the list and remove any shifts that don't match an id in ids
 		Iterator<Shiftv2> iter = ret.iterator();
 		while(iter.hasNext()){
@@ -338,13 +339,14 @@ public class DatabaseTest {
 		ids.clear();
 		Random gen = new Random();
 		Object[] days = shifts.keySet().toArray();
-		expectedResult = shifts.get( days[gen.nextInt(days.length)] );
+		expectedResult = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
 		Shiftv2 randomShift = expectedResult.get(gen.nextInt(expectedResult.size()));
 
 		ids.add(randomShift.getId());
 		result = Database.readShifts(ids, randomShift.getStartTime().toLocalDate(),
 				randomShift.getStartTime().toLocalDate());
 
+		assert result != null;
 		assertTrue(result.contains(randomShift));
 
 		//query shifts of some employees within a date range
@@ -355,8 +357,9 @@ public class DatabaseTest {
 
 		expectedResult = convertShiftToExpectedResultList(ids, start, start.plusDays(7));
 		result = Database.readShifts(ids, start, start.plusDays(7));
-		expectedResult.sort(Comparator.comparing(x -> x.getId()));
-		result.sort(Comparator.comparing(x -> x.getId()));
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
+		assert result != null;
+		result.sort(Comparator.comparing(Shiftv2::getId));
 
 		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
@@ -367,8 +370,9 @@ public class DatabaseTest {
 		expectedResult = convertShiftToExpectedResultList(ids, start, end);
 		result = Database.readShifts(ids, start, end);
 
-		expectedResult.sort(Comparator.comparing(x -> x.getId()));
-		result.sort(Comparator.comparing(x -> x.getId()));
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
+		assert result != null;
+		result.sort(Comparator.comparing(Shiftv2::getId));
 		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
 	}
@@ -415,10 +419,11 @@ public class DatabaseTest {
 		Set<Shiftv2> set = new HashSet<>(expectedResult); //remove any duplicates
 		expectedResult.clear();
 		expectedResult.addAll(set);
-		expectedResult.sort(Comparator.comparing(x -> x.getId()));
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
 
 		result = Database.readShifts(new ArrayList<String>(), start, end);
-		result.sort(Comparator.comparing(x -> x.getId()));
+		assert result != null;
+		result.sort(Comparator.comparing(Shiftv2::getId));
 		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
 
@@ -439,10 +444,10 @@ public class DatabaseTest {
 						);
 
 		assertTrue(Database.updateShifts(shiftv2List));
-
-		expectedResult.sort(Comparator.comparing(x -> x.getId()));
-		result.sort(Comparator.comparing(x -> x.getId()));
 		result = Database.readShifts(new ArrayList<String>(), start, end);
+
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
+		result.sort(Comparator.comparing(Shiftv2::getId));
 		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
 
@@ -453,13 +458,13 @@ public class DatabaseTest {
 	@Test
 	void deleteShifts(){
 		//test parameters
-		LocalDate start = shiftTestDataStartDate.minusDays(3);
+		LocalDate start = shiftTestDataStartDate.plusDays(7);
 		LocalDate end = shiftTestDataEndDate.plusDays(3);
 		List<Shiftv2> shiftv2List = new ArrayList<>();
 
 		//result variables
 		List<Shiftv2> result = new ArrayList<>();
-		List<Shiftv2> expectedResult = new ArrayList<>();
+		List<Shiftv2> expectedResult = convertShiftToExpectedResultList(null, start, start.plusDays(7));
 
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
@@ -475,10 +480,44 @@ public class DatabaseTest {
 		assertThrows(IllegalArgumentException.class, () ->
 				Database.deleteShifts(new ArrayList<>(), LocalDate.now(), null));
 
-		//null id will delete all shifts between the date range
-		//valid start and null end will delete shift only on the start date
-		//null start and null end deletes all shifts for the current week
-		//null start and valid end deletes all shifts from the current date upto end
+		//delete a particular shift from the list
+		Random gen = new Random();
+		Object[] days = shifts.keySet().toArray();
+		List<Shiftv2> randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		Shiftv2 randomShift = randomShifts.get(gen.nextInt(randomShifts.size()));
+
+		List<String> ids = new ArrayList<>();
+		ids.add(randomShift.getId());
+		expectedResult.remove(randomShift); //used at the end to check the final state of the database
+
+		assertTrue(Database.deleteShifts(ids, randomShift.getStartTime().toLocalDate(),
+				randomShift.getStartTime().toLocalDate()));
+
+		result = Database.readShifts(new ArrayList<String>(), start, end);
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
+		assert result != null;
+		result.sort(Comparator.comparing(Shiftv2::getId));
+		assertEquals(result.size(), expectedResult.size());
+		assertEquals(result, expectedResult);
+
+		//delete multiple shifts
+		ids.clear();
+		Iterator<Shiftv2> iter = expectedResult.iterator();
+		while(iter.hasNext()){
+			Shiftv2 s = iter.next();
+			if(! (s.getStartTime().toLocalDate().isBefore(start) ||
+					s.getStartTime().toLocalDate().isAfter(end)))
+				iter.remove();
+		}
+
+		assertTrue(Database.deleteShifts(ids, start, end));
+
+		result = Database.readShifts(new ArrayList<String>(), start, end);
+		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
+		assert result != null;
+		result.sort(Comparator.comparing(Shiftv2::getId));
+		assertEquals(result.size(), expectedResult.size());
+		assertEquals(result, expectedResult);
 	}
 
 
