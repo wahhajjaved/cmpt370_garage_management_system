@@ -3,9 +3,11 @@ package com.example.gms;
 import dataStructures.EmployeeData;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import view.LoginView;
@@ -19,12 +21,12 @@ import view.createSchedule;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Objects;
 
 
 public class mainUI {
-    public Group root = new Group();
+    //public Group root = new Group();
+    public StackPane root = new StackPane();
 
     String userName = new String();
     String passwrod = new String();
@@ -36,6 +38,8 @@ public class mainUI {
     ArrayList<String> userPass = new ArrayList<>();
 
     public void main (){
+        root.setAlignment(Pos.CENTER);
+
         userPass.add("manager");
         userPass.add("cashier");
         userPass.add("mechanic");
