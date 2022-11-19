@@ -7,16 +7,13 @@ import interfaces.ModelInterface;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.chrono.ChronoLocalDate;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Model implements ModelInterface {
-	ArrayList<Sale> allSales;
+	List<Sale> allSales;
 	Map<String,EmployeeData> allEmployeeData;
 	Map<EmployeeData, User> allUsers;
-
+	List<Vehicle> allVehicles;
 	Map<String,Tool> repairQueue;
 	Database dataBase;
 	@Override
@@ -288,4 +285,78 @@ public class Model implements ModelInterface {
 
 		return repairQueue.get(toolId).getInvoiceHistoryInstance(invoiceId);
 	}
+
+
+
+
+	////////////////////////////////////////////////
+	/**
+	 * Gets specified Vehicle from the database
+	 * @param platenumber plate number of vehicle
+	 * @return Vehicle Object
+	 */
+	public Vehicle getVehicle(String platenumber) {
+		if (platenumber == null) { return null; }
+		Vehicle target = null;
+		for (Vehicle vehicles : this.allVehicles) {
+			if (Objects.equals(vehicles.getPlateNumber(), platenumber)) {
+				target = vehicles;
+			}
+		}
+		return target;
+	}
+	public String viewAllVehicles() {
+		String allInGarage = "All Vehicles, (StallNumber of -1 indicates vehicle is not in any stall):" + "\n";
+		for (Vehicle vehicle: this.allVehicles) {
+			allInGarage += allInGarage + vehicle.toString();
+		}
+
+		return allInGarage;
+	}
+	public void addVehicle (Vehicle vehicle, String plateNumber) {
+		if (vehicle == null) { return; }
+		if (plateNumber == null) { return ;}
+		this.allVehicles.add(vehicle);
+	}
+	public void removeVehicle(String plateNumber) {
+		Vehicle target = this.getVehicle(plateNumber);
+		this.allVehicles.remove(target);
+	}
+
+
+	public String getVehicleStatus(String platenumber) {
+		return this.getVehicle(platenumber).getVehicleStatus();
+	}
+
+	public void updateVehicleStatus(String platenumber, String status) {
+		this.getVehicle(platenumber).setVehicleStatus(status);
+	}
+
+
+	public void moveVehicleToStall (String platenumber, String newStallNumber) {
+		if (platenumber == null) { return; }
+		if (newStallNumber == null) { return ;}
+		Vehicle target = this.getVehicle(platenumber);
+		if (target == null) { return;}
+
+		target.setStallNumber(newStallNumber);
+	}
+	public void removeVehicleFromStall (String platenumber) {
+		if (platenumber == null) { return; }
+		Vehicle target = this.getVehicle(platenumber);
+		if (target == null) { return; }
+		target.setStallNumber("-1"); //-1 means out of the garage
+		this.allVehicles.remove(target);
+
+	}
+
+/*	public void RemoveVehicleFromStall (String stallNumber) {
+		if (Integer.parseInt(stallNumber) <= 0) {
+			return ;
+		}
+		Vehicle removedVehicle = this.allVehicles.remove(Integer.parseInt(stallNumber));
+		removedVehicle.setStallNumber("-1");
+	}*/
+
+
 }
