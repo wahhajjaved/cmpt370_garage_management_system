@@ -392,6 +392,7 @@ public class DatabaseTest {
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
+		deleteDB(updateEmployeeDBPath);
 		assertTrue(Database.init(updateEmployeecfg));
 
 		//IllegalArgumentException if shifts is null or empty
@@ -470,6 +471,8 @@ public class DatabaseTest {
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
+		deleteDB(deleteEmployeeDBPath);
+		restoreBackup(deleteEmployeeDBPathBackup, deleteEmployeeDBPath);
 		assertTrue(Database.init(updateEmployeecfg));
 
 		//check for null parameters
