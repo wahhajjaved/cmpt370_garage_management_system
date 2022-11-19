@@ -1,6 +1,12 @@
 .root {
     -fx-font-family: "Serif Regular";
     -fx-font-size: 17px;
-    -fx-font-weight: bold;
-    -fx-background-color: rgb(211, 220, 235);
+    -fx-background-color: #dbf3f5;
+}
+.Login {
+    -fx-background-color: rgba(24,84,89, 0.1);
+    -fx-background-radius: 10;
+}
+.button {
+    -fx-background-color: #58c9d4;
 }
