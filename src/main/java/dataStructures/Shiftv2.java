@@ -3,6 +3,7 @@ package dataStructures;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -42,6 +43,7 @@ public class Shiftv2 implements Comparable{
 		this.id = id;
 		this.startTime = startTime;
 		this.endTime = endTime;
+		this.punches = new ArrayList<>();
 	}
 
 	public String getId() {

@@ -1,7 +1,6 @@
 package model;
 
 import dataStructures.EmployeeData;
-import dataStructures.Shift;
 import dataStructures.Shiftv2;
 import org.junit.jupiter.api.*;
 
@@ -9,11 +8,8 @@ import org.junit.jupiter.api.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.temporal.TemporalAdjuster;
-import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.lang.IllegalStateException;
 
@@ -21,7 +17,6 @@ import java.io.*;
 import java.util.stream.Stream;
 
 import org.w3c.dom.*;
-import org.xml.sax.SAXException;
 
 import javax.xml.parsers.*;
 
@@ -306,7 +301,7 @@ public class DatabaseTest {
 	}
 
 	@Test
-	void getShifts() {
+	void readShifts() {
 		//test parameters
 		LocalDate start = shiftTestDataStartDate.minusDays(3);
 		LocalDate end = shiftTestDataEndDate.plusDays(3);
@@ -320,23 +315,23 @@ public class DatabaseTest {
 
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () ->
-				Database.getShifts(null, LocalDate.now(), LocalDate.now()));
+				Database.readShifts(null, LocalDate.now(), LocalDate.now()));
 
 		//set up the test
 		assertTrue(Database.init(readEmployeecfg));
 
 		//check for null parameters
 		assertThrows(IllegalArgumentException.class, () ->
-				Database.getShifts(null, LocalDate.now(), LocalDate.now()));
+				Database.readShifts(null, LocalDate.now(), LocalDate.now()));
 		assertThrows(IllegalArgumentException.class, () ->
-				Database.getShifts(new ArrayList<>(), null, LocalDate.now()));
+				Database.readShifts(new ArrayList<>(), null, LocalDate.now()));
 		assertThrows(IllegalArgumentException.class, () ->
-				Database.getShifts(new ArrayList<>(), LocalDate.now(), null));
+				Database.readShifts(new ArrayList<>(), LocalDate.now(), null));
 
 		//query shifts with id not in database
 		ids = new ArrayList<>();
 		ids.add("This id not in database");
-		result = Database.getShifts(ids, start, end);
+		result = Database.readShifts(ids, start, end);
 		assertEquals(0, result.size());
 
 		//query shifts of one employee for one day
@@ -347,7 +342,7 @@ public class DatabaseTest {
 		Shiftv2 randomShift = expectedResult.get(gen.nextInt(expectedResult.size()));
 
 		ids.add(randomShift.getId());
-		result = Database.getShifts(ids, randomShift.getStartTime().toLocalDate(),
+		result = Database.readShifts(ids, randomShift.getStartTime().toLocalDate(),
 				randomShift.getStartTime().toLocalDate());
 
 		assertTrue(result.contains(randomShift));
@@ -359,21 +354,36 @@ public class DatabaseTest {
 		ids.add("rotimony2");
 
 		expectedResult = convertShiftToExpectedResultList(ids, start, start.plusDays(7));
-		result = Database.getShifts(ids, start, start.plusDays(7));
+		result = Database.readShifts(ids, start, start.plusDays(7));
+		expectedResult.sort(Comparator.comparing(x -> x.getId()));
+		result.sort(Comparator.comparing(x -> x.getId()));
 
+		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
 
 		//query all shifts
 		ids.clear();
 
 		expectedResult = convertShiftToExpectedResultList(ids, start, end);
-		result = Database.getShifts(ids, start, end);
+		result = Database.readShifts(ids, start, end);
 
+		expectedResult.sort(Comparator.comparing(x -> x.getId()));
+		result.sort(Comparator.comparing(x -> x.getId()));
+		assertEquals(result.size(), expectedResult.size());
 		assertEquals(result, expectedResult);
 	}
 
 	@Test
 	void updateShifts() {
+		//test parameters
+		LocalDate start = shiftTestDataStartDate.minusDays(3);
+		LocalDate end = shiftTestDataEndDate.plusDays(3);
+		List<Shiftv2> shiftv2List = new ArrayList<>();
+
+		//result variables
+		List<Shiftv2> result = new ArrayList<>();
+		List<Shiftv2> expectedResult = new ArrayList<>();
+
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
@@ -381,20 +391,89 @@ public class DatabaseTest {
 		assertTrue(Database.init(updateEmployeecfg));
 
 		//IllegalArgumentException if shifts is null or empty
+		assertThrows(IllegalArgumentException.class, () -> Database.updateShifts(null));
+		assertThrows(IllegalArgumentException.class, () -> Database.updateShifts(new ArrayList<>()));
 
-		//test shift insert
+		//insert one shift to list
+		Random gen = new Random();
+		Object[] days = shifts.keySet().toArray();
+		List<Shiftv2> randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		Shiftv2 randomShift = randomShifts.get(gen.nextInt(randomShifts.size()));
 
-		//test update
+		shiftv2List.add(randomShift);
+		expectedResult.add(randomShift); //used at the end to check the final state of the database
+		assertTrue(Database.updateShifts(shiftv2List));
+
+		//insert multiple shifts
+		shiftv2List = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		shiftv2List.addAll(shifts.get( (LocalDate) days[gen.nextInt(days.length)] ));
+		expectedResult.addAll(shiftv2List);
+
+		assertTrue(Database.updateShifts(shiftv2List));
+
+		//get current state of database and match it to expected
+		Set<Shiftv2> set = new HashSet<>(expectedResult); //remove any duplicates
+		expectedResult.clear();
+		expectedResult.addAll(set);
+		expectedResult.sort(Comparator.comparing(x -> x.getId()));
+
+		result = Database.readShifts(new ArrayList<String>(), start, end);
+		result.sort(Comparator.comparing(x -> x.getId()));
+		assertEquals(result.size(), expectedResult.size());
+		assertEquals(result, expectedResult);
+
+		//update existing shifts
+		expectedResult.get(0).setStartTime(LocalDateTime.now());
+		expectedResult.get(0).setEndTime(LocalDateTime.now());
+		expectedResult.get(1).setStartTime(LocalDateTime.now());
+		expectedResult.get(1).setEndTime(LocalDateTime.now());
+
+		shiftv2List.clear();
+		shiftv2List.add( new Shiftv2(	expectedResult.get(0).getId(),
+										expectedResult.get(0).getStartTime(),
+										expectedResult.get(0).getEndTime())
+						);
+		shiftv2List.add( new Shiftv2(	expectedResult.get(1).getId(),
+										expectedResult.get(1).getStartTime(),
+										expectedResult.get(1).getEndTime())
+						);
+
+		assertTrue(Database.updateShifts(shiftv2List));
+
+		expectedResult.sort(Comparator.comparing(x -> x.getId()));
+		result.sort(Comparator.comparing(x -> x.getId()));
+		result = Database.readShifts(new ArrayList<String>(), start, end);
+		assertEquals(result.size(), expectedResult.size());
+		assertEquals(result, expectedResult);
+
+		//TODO update punches test
 
 	}
 
 	@Test
 	void deleteShifts(){
+		//test parameters
+		LocalDate start = shiftTestDataStartDate.minusDays(3);
+		LocalDate end = shiftTestDataEndDate.plusDays(3);
+		List<Shiftv2> shiftv2List = new ArrayList<>();
+
+		//result variables
+		List<Shiftv2> result = new ArrayList<>();
+		List<Shiftv2> expectedResult = new ArrayList<>();
+
 		//1. called before server initialized
 		assertThrows(IllegalStateException.class, () -> Database.readEmployee("e1"));
 
 		//set up the test
 		assertTrue(Database.init(updateEmployeecfg));
+
+		//check for null parameters
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.deleteShifts(null, LocalDate.now(), LocalDate.now()));
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.deleteShifts(new ArrayList<>(), null, LocalDate.now()));
+		assertThrows(IllegalArgumentException.class, () ->
+				Database.deleteShifts(new ArrayList<>(), LocalDate.now(), null));
 
 		//null id will delete all shifts between the date range
 		//valid start and null end will delete shift only on the start date

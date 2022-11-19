@@ -252,8 +252,9 @@ public class Database {
 	 * @throws IllegalStateException if called before the server has been started
 	 * @throws IllegalArgumentException if any parameters are null
 	 * @return a list of shifts that for the requested employees
+	 * 			missing ids in the result mean no shifts for that id were found
 	 */
-	public static List<Shiftv2> getShifts(List<String> ids, LocalDate start, LocalDate end){
+	public static List<Shiftv2> readShifts(List<String> ids, LocalDate start, LocalDate end){
 		return null;
 	}
 
@@ -262,7 +263,7 @@ public class Database {
 	 * @param shifts shifts to add into the database.
 	 * @precon database has been initialized, shifts is not null,
 	 * 			shifts has at least one key and value
-	 * @postcon the new shifts have been upserted in to the database.
+	 * @postcon the new shifts have been upserted in the database
 	 * @throws IllegalStateException if called before the server has been started
 	 * @throws IllegalArgumentException if shifts is null or empty
 	 * @return true if the data was inserted
@@ -274,19 +275,17 @@ public class Database {
 
 	/**
 	 * deletes all shifts for particular employees for the specified dates
+	 * to delete all shifts between the specified date, pass an empty id list
 	 * @param id the ids of the employees
 	 * @param start start date of the query
 	 * @param end end date of the query
-	 * @precon database has been initialized, id is not null,
+	 * @precon database has been initialized, parameters are not null,
 	 * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
-	 * 		null id will delete all shifts between the date range
-	 * 		valid start and null end will delete shift only on the start date
-	 * 		null start and null end deletes all shifts for the current week
-	 * 		null start and valid end deletes all shifts from the current date upto end
 	 * @throws IllegalStateException if called before the server has been started
-	 * @return
+	 * @throws IllegalArgumentException if any parameters are null
+	 * @return false if an error was encountered
 	 */
-	public static boolean deleteShifts(String id, LocalDate start, LocalDate end){
+	public static boolean deleteShifts(List<String> id, LocalDate start, LocalDate end){
 		return false;
 	}
 
