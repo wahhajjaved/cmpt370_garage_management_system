@@ -151,12 +151,19 @@ public class Model implements ModelInterface {
 
 	@Override
 	public boolean addShifts(List<Shiftv2> shifts) {
-		return false;
+		if(shifts == null || shifts.isEmpty() )
+			throw new IllegalArgumentException();
+		return model.Database.updateShifts(shifts);
 	}
 
 	@Override
 	public boolean addShift(Shiftv2 shift) {
-		return false;
+		if(shift == null)
+			throw new IllegalArgumentException();
+
+		List<Shiftv2> shifts = new ArrayList<>();
+		shifts.add(shift);
+		return addShifts(shifts);
 	}
 
 	@Override
