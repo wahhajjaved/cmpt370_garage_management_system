@@ -97,6 +97,23 @@ public class Model implements ModelInterface {
 
 	@Override
 	public Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
+		return  getSchedules(new ArrayList<>(), startDate, endDate);
+	}
+
+	@Override
+	public Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+		if(id == null)
+			throw new IllegalArgumentException();
+
+		List<String> ids = new ArrayList<>();
+		ids.add(id);
+		return  getSchedules(ids, startDate, endDate);
+	}
+
+	private Map<LocalDate, List<Shiftv2>> getSchedules(List<String> ids, LocalDate startDate, LocalDate endDate) {
+		if(ids == null)
+			throw new IllegalArgumentException();
+
 		LocalDate start;
 		LocalDate end;
 		if(startDate == null && endDate == null){
@@ -119,7 +136,7 @@ public class Model implements ModelInterface {
 		}
 
 		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
-		List<Shiftv2> shifts = model.Database.readShifts(new ArrayList<>(), start, end);
+		List<Shiftv2> shifts = model.Database.readShifts(ids, start, end);
 
 		//convert list to map
 		for(Shiftv2 shift : shifts){
@@ -129,32 +146,6 @@ public class Model implements ModelInterface {
 			}
 			resultMap.get(key).add(shift);
 		}
-
-		return  resultMap;
-
-	}
-
-	@Override
-	public Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
-		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
-		//create an empty map between the given dates
-		LocalDate date = startDate;
-		while(!date.isAfter(endDate)){
-			resultMap.put(date, new ArrayList<>());
-			date = date.plusDays(1);
-		}
-
-		List<String> ids = new ArrayList<>();
-		ids.add(id);
-
-		List<Shiftv2> shifts = model.Database.readShifts(ids, startDate, endDate);
-
-
-		//put the shift in the corresponding spot in the map
-		for(Shiftv2 s : shifts){
-			resultMap.get( s.getStartTime().toLocalDate() ).add(s);
-		}
-
 		return  resultMap;
 	}
 
