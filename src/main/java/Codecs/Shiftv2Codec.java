@@ -40,6 +40,9 @@ public class Shiftv2Codec implements Codec<Shiftv2> {
 	public void encode(BsonWriter bsonWriter, Shiftv2 shiftv2, EncoderContext encoderContext) {
 		bsonWriter.writeStartDocument();
 
+		bsonWriter.writeName("date");
+		bsonWriter.writeString(shiftv2.getStartTime().toLocalDate().toString());
+
 		bsonWriter.writeName("id");
 		bsonWriter.writeString(shiftv2.getId());
 

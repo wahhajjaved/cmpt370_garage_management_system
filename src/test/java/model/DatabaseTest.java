@@ -406,7 +406,11 @@ public class DatabaseTest {
 		//insert one shift to list
 		Random gen = new Random();
 		Object[] days = shifts.keySet().toArray();
-		List<Shiftv2> randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		List<Shiftv2> randomShifts;
+		do{
+			randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		} while(randomShifts.isEmpty());
+
 		Shiftv2 randomShift = randomShifts.get(gen.nextInt(randomShifts.size()));
 
 		shiftv2List.add(randomShift);
@@ -414,8 +418,9 @@ public class DatabaseTest {
 		assertTrue(Database.updateShifts(shiftv2List));
 
 		//insert multiple shifts
-		shiftv2List = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
-		shiftv2List.addAll(shifts.get( (LocalDate) days[gen.nextInt(days.length)] ));
+		while(shiftv2List.size() < 3){
+			shiftv2List.addAll(shifts.get( (LocalDate) days[gen.nextInt(days.length)] ));
+		}
 		expectedResult.addAll(shiftv2List);
 
 		assertTrue(Database.updateShifts(shiftv2List));
@@ -433,19 +438,21 @@ public class DatabaseTest {
 		assertEquals(result, expectedResult);
 
 		//update existing shifts
-		expectedResult.get(0).setStartTime(LocalDateTime.now());
+		//expectedResult.get(0).setStartTime(LocalDateTime.now());
 		expectedResult.get(0).setEndTime(LocalDateTime.now());
-		expectedResult.get(1).setStartTime(LocalDateTime.now());
+		//expectedResult.get(1).setStartTime(LocalDateTime.now());
 		expectedResult.get(1).setEndTime(LocalDateTime.now());
 
 		shiftv2List.clear();
 		shiftv2List.add( new Shiftv2(	expectedResult.get(0).getId(),
 										expectedResult.get(0).getStartTime(),
-										expectedResult.get(0).getEndTime())
-						);
+										expectedResult.get(0).getEndTime(),
+										expectedResult.get(0).getPunches()
+		));
 		shiftv2List.add( new Shiftv2(	expectedResult.get(1).getId(),
 										expectedResult.get(1).getStartTime(),
-										expectedResult.get(1).getEndTime())
+										expectedResult.get(1).getEndTime(),
+										expectedResult.get(1).getPunches())
 						);
 
 		assertTrue(Database.updateShifts(shiftv2List));

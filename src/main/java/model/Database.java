@@ -20,10 +20,7 @@ import org.bson.conversions.Bson;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.mongodb.client.model.Filters.eq;
 
@@ -284,15 +281,35 @@ public class Database {
 	/**
 	 * Adds shifts to the database
 	 * @param shifts shifts to add into the database.
-	 * @precon database has been initialized, shifts is not null,
-	 * 			shifts has at least one key and value
+	 * @precon database has been initialized, shifts is not null or empty
 	 * @postcon the new shifts have been upserted in the database
 	 * @throws IllegalStateException if called before the server has been started
 	 * @throws IllegalArgumentException if shifts is null or empty
 	 * @return true if the data was inserted
 	 */
 	public static boolean updateShifts(List<Shiftv2> shifts){
-		return false;
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(shifts == null || shifts.isEmpty() )
+			throw new IllegalArgumentException("invalid parameters");
+
+		for(Shiftv2 shift : shifts){
+			Bson filter =  Filters.and(Arrays.asList(
+					Filters.and(Filters.eq("id", shift.getId()),
+					Filters.eq("date", shift.getStartTime().toLocalDate().toString()))));
+
+			//Bson f1 = Filters.eq("id", shift.getId());
+			//Bson f2 = Filters.eq("date", shift.getStartTime().toLocalDate().toString());
+
+
+			ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+			UpdateResult result = Database.scheduleCollection.replaceOne(filter,shift,replaceOptions);
+			System.out.println("\n\n" + result + "\n\n");
+		}
+
+		return true;
 	}
 
 
