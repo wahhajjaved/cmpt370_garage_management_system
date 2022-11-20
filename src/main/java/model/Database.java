@@ -239,6 +239,19 @@ public class Database {
 		return ed;
 	}
 
+	public static List<EmployeeData> readAllEmployees(){
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+
+
+		List<EmployeeData> employeeDataList = new ArrayList<>();
+		edCollection.find().into(employeeDataList);
+		return employeeDataList;
+	}
+
 	/**
 	 * Gets the shifts for employees
 	 * empty id list gets shifts for all employees

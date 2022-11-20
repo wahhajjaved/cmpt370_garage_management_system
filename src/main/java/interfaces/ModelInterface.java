@@ -180,7 +180,7 @@ public interface ModelInterface {
      * Gets the employee personal information for all employees in the database
      * @return employee personal information for all employees
      */
-    ArrayList<EmployeeData> getAllEmployees();
+    List<EmployeeData> getAllEmployees();
 
     /**
      * Gets the employee information for a specific employee

@@ -212,29 +212,24 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public ArrayList<EmployeeData> getAllEmployees() {
-		ArrayList<EmployeeData> dataList = new ArrayList<>();
-		for (EmployeeData employee : allEmployeeData.values()) {
-			dataList.add(employee);
-		}
-		return dataList;
+	public List<EmployeeData> getAllEmployees() {
+
+		return model.Database.readAllEmployees();
 	}
 
 	@Override
 	public EmployeeData getEmployee(String employeeID) {
-		if (employeeID == null) {
-			return null;
-		}
+		if(employeeID == null || employeeID.trim().isEmpty())
+			throw new IllegalArgumentException("id invalid");
+
 		return model.Database.readEmployee(employeeID);
 	}
 
 	@Override
 	public void addEmployee(EmployeeData employee) {
-		if (employee == null) {
-			return;
-		}
+		if(employee == null )
+			throw new IllegalArgumentException("EmployeeData null");
 		model.Database.updateEmployee(employee);
-
 	}
 
 	@Override
