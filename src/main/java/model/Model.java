@@ -16,7 +16,18 @@ public class Model implements ModelInterface {
 	Map<EmployeeData, User> allUsers = new HashMap<>();
 	List<Vehicle> allVehicles;
 	Map<String,Tool> repairQueue = new HashMap<>();
-	Database dataBase;
+
+	public Model(){
+		model.Database.init(null);
+	}
+
+	/**
+	 * this method shuts down the database server.
+	 * Must be called when application exits.
+	 */
+	public void exit(){
+		model.Database.exit();
+	}
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
 		if (userName == null || password == null) {
