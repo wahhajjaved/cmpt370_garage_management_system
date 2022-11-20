@@ -1,18 +1,204 @@
-/*
+
 package model;
 
-import dataStructures.EmployeeData;
-import dataStructures.Sale;
-import dataStructures.Shift;
+import dataStructures.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 
 public class HarminderTests {
 
-    //data and input
+    Tool t = new Tool();
 
+    Model m = new Model();
+    EmployeeData mngr = new EmployeeData("9876543","tom","", "jerry","123456789",
+            "tom.jerry@aol.com","1995/03/12","123456789","manager");
+
+    EmployeeData mngr2 = new EmployeeData("9876543","tom","", "jerry","123456789",
+            "tom.jerry@aol.com","1995/03/12","123456789","manager");
+
+    void inventoryFeatureTestsandUser() {
+
+
+        if (t.getToolId() != null) {
+            System.out.println("Expected null return for getToolId when not set");
+        }
+
+        if (t.getToolName() != null) {
+            System.out.println("Expected null return for getToolName when not set");
+        }
+
+        if (t.getToolStatus() != null) {
+            System.out.println("Expected null return for getToolStatus when not set");
+        }
+
+        if (t.getInvoiceHistoryInstance("") != null) {
+            System.out.println("Expected null return for invoice history when no instances set");
+        }
+
+
+
+        t.setToolName("Lift");
+        t.setToolStatus("Needs repair");
+        t.setToolId("1123451");
+        t.setRepairDescription("Needs bolts replaced");
+
+        t.setInvoiceHistoryInstance("123", t.toString());
+
+
+
+
+
+        if (t.getToolId() != null) {
+            System.out.println("Expected null return for getSchedule empty arguments");
+        }
+
+        Tool a = new Tool();
+        Tool b = new Tool();
+        Tool c = new Tool();
+
+
+        a.setToolId("123");
+        b.setToolId("1234");
+        c.setToolId("12345");
+
+        m.addRepair(t, "123");
+        m.addRepair(b, "1234");
+        m.addRepair(c, "12345");
+
+        if (!m.repairQueue.containsKey("123")) {
+            System.out.println("Error: added key to repair key but could not find item");
+        }
+
+        if (!m.repairQueue.containsKey("1234")) {
+            System.out.println("Error: added key to repair key but could not find item");
+        }
+
+        if (!m.repairQueue.containsKey("12345")) {
+            System.out.println("Error: added key to repair key but could not find item");
+        }
+
+        if (t.getInvoiceHistoryInstance("123") !=  " Invoice ID: 1123451\n" +
+                " ToolId/MachineId: 1123451\n" +
+                " ToolName/MachineName: Lift\n" +
+                " ToolStatus/MachineStatus: Needs repair\n" +
+                " Repair Description: Needs bolts replaced\n") {
+            System.out.println("Error: Did not retrieve the correct invoice history receipt");
+        }
+
+        if (m.getRepair("123") != t) {
+            System.out.println("Error: Did not retrieve the correct repair from repair queue");
+        }
+
+        if (m.removeRepair("123", null) != 1) {
+            System.out.println("Error: Did not correctly remove repair from queue");
+        }
+
+        if (m.removeRepair("1234", null) != 1) {
+            System.out.println("Error: Did not correctly remove repair from queue");
+        }
+
+        if (m.removeRepair("12345", "Fully repaired") != 1) {
+            System.out.println("Error: Did not correctly remove repair from queue nor update status");
+        }
+
+        m.addRepair(t, "123");
+        m.removeRepair("123", "Fully repaired");
+        if ( m.repairQueue.containsKey("123")) {
+            System.out.println("Error: Did not correctly remove repair from queue nor update status");
+        }
+
+        m.updateRepairStatus("1123451", "Repairs almost complete", "101");
+
+        if (!m.repairQueue.containsKey("1123451")) {
+            System.out.println("Error: Did not correctly create new invoice after updating repair status");
+        }
+
+        if (m.getPreviousRepairInvoice("1123451", "101") == null) {
+            System.out.println("Error: Did not correctly return new invoice after updated repair status");
+        }
+
+        m.updateRepairDescription("1123451", "The tool will require a new part order", "1001");
+
+        if (m.getPreviousRepairInvoice("1123451", "1001") == null) {
+            System.out.println("Error: Did not correctly return new invoice after updated repair repair description");
+        }
+
+        if (m.repairQueue.containsKey(1123451)) {
+            System.out.println("Error: Did not correctly return new invoice after updated repair repair description");
+        }
+
+        if (m.getRepair("1123451").getInvoiceHistoryInstance("1001") != " Invoice ID: 1001\n" +
+                " ToolId/MachineId: 1123451\n" +
+                " ToolName/MachineName: Lift\n" +
+                " ToolStatus/MachineStatus: Repairs almost complete\n" +
+                " Repair Description: The tool will require a new part order\n") {
+            System.out.println("Error: Did not correctly return new invoice after updated repair repair description and status");
+        }
+
+        m.addUser(mngr, "man1", "123");
+
+        m.addUser(mngr2, "man2", "123");
+
+        if (m.getUser(mngr) == null) {
+            System.out.println("Did not retrieve a user");
+        }
+
+        if (m.getUser(mngr2) == null) {
+            System.out.println("Did not retrieve a user");
+        }
+
+        if (m.getUser(mngr) == null) {
+            System.out.println("Did not retrieve a user");
+        }
+
+        User u1 = m.getUser(mngr);
+        User u2 = m.getUser(mngr);
+
+        if (m.getUser(mngr) == u1) {
+            System.out.println("Did not retrieve the correct user");
+        }
+
+        if (m.getUser(mngr2) == u2) {
+            System.out.println("Did not retrieve the correct user");
+        }
+
+        if (m.getUser(mngr).getUsername() != "man1") {
+            System.out.println("Username was not set correctly");
+        }
+
+        if (m.getUser(mngr2).getUsername() != "man2") {
+            System.out.println("Username was not set correctly");
+        }
+
+        if (m.getUser(mngr2).getPassword() != "123") {
+            System.out.println("Password was not set correctly");
+        }
+
+        if (m.getUser(mngr).getPassword() != "123") {
+            System.out.println("Password was not set correctly");
+        }
+
+        if (m.getUser(mngr).getAssociatedEmployee() != mngr) {
+            System.out.println("Employee was not correctly associated to user account");
+        }
+
+        if (m.getUser(mngr2).getAssociatedEmployee() != mngr2) {
+            System.out.println("Employee was not correctly associated to user account");
+        }
+
+
+
+
+    }
+
+/**
+ **OLD SERIALIZED DATABASE TESTS COMMENTED OUT**
+*/
+    //data and input
+/*
     static EmployeeData e1 = new EmployeeData("e1", "Employee", "", "One",
             "111-111-1111", "e1@gms.com",
             new Date(2000, 1, 1), "123", "Mechanic");
@@ -234,5 +420,9 @@ public class HarminderTests {
         }
 
     }
+    */
+
 }
-*/
+
+
+

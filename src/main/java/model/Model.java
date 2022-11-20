@@ -10,11 +10,11 @@ import java.time.chrono.ChronoLocalDate;
 import java.util.*;
 
 public class Model implements ModelInterface {
-	List<Sale> allSales;
-	Map<String,EmployeeData> allEmployeeData;
-	Map<EmployeeData, User> allUsers;
+	List<Sale> allSales = new ArrayList<>();
+	Map<String,EmployeeData> allEmployeeData = new HashMap<>();
+	Map<EmployeeData, User> allUsers = new HashMap<>();
 	List<Vehicle> allVehicles;
-	Map<String,Tool> repairQueue;
+	Map<String,Tool> repairQueue = new HashMap<>();
 	Database dataBase;
 	@Override
 	public Boolean verifyLogin(String userName, String password) {
@@ -32,6 +32,7 @@ public class Model implements ModelInterface {
 	}
 
 	public void addUser(EmployeeData employee, String userName, String password) {
+
 		User user = new User();
 		user.setAssociatedEmployee(employee);
 		user.setAssociatedEmployee(employee);
@@ -237,18 +238,18 @@ public class Model implements ModelInterface {
 			return -1;
 		}
 
+
+		if (!repairQueue.containsKey(toolId)) {
+			return -1;
+		}
+
 		if (statusUpdate != null) { //if there is a status update added, this is not always required
 			repairQueue.get(toolId).setToolStatus(statusUpdate);
 		}
 
 		repairQueue.remove(toolId);
 
-		if (repairQueue.containsKey(toolId)) {
-			return -1;
-		}
-		else {
-			return 1;
-		}
+		return 1;
 	}
 
 	public void updateRepairStatus(String toolId, String status, String newInvoiceId) {

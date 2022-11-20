@@ -1,6 +1,7 @@
 package dataStructures;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 public class Tool {
@@ -12,7 +13,7 @@ public class Tool {
 
 	String currentInvoiceId;
 
-	Map<String, String> invoiceHistory;
+	Map<String, String> invoiceHistory = new HashMap<>();
 
 	public String getToolName() {
 		return toolName;
@@ -22,12 +23,13 @@ public class Tool {
 		return toolId;
 	}
 
-	public void setToolName(String toolId) {
+	public void setToolName(String toolName) {
 		this.toolName = toolName;
 	}
 
 	public void setToolId(String toolId) {
 		this.toolId = toolId;
+		this.currentInvoiceId = toolId;
 	}
 
 	public String getToolStatus() {
@@ -54,7 +56,6 @@ public class Tool {
 
 	public java.lang.String toString() {
 		return  " Invoice ID: " + this.currentInvoiceId + "\n" +
-				" Invoice TOOL/MACHINE:\n" +
 				" ToolId/MachineId: "  + this.toolId + "\n" +
 				" ToolName/MachineName: " + this.toolName + "\n" +
 				" ToolStatus/MachineStatus: " + this.toolStatus + "\n" +
