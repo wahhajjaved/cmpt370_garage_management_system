@@ -7,6 +7,7 @@ import com.mongodb.MongoException;
 import com.mongodb.client.*;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 import dataStructures.EmployeeData;
 import dataStructures.Shift;
@@ -316,7 +317,7 @@ public class Database {
 	/**
 	 * deletes all shifts for particular employees for the specified dates
 	 * to delete all shifts between the specified date, pass an empty id list
-	 * @param id the ids of the employees
+	 * @param ids the ids of the employees
 	 * @param start start date of the query
 	 * @param end end date of the query
 	 * @precon database has been initialized, parameters are not null,
@@ -325,8 +326,39 @@ public class Database {
 	 * @throws IllegalArgumentException if any parameters are null
 	 * @return false if an error was encountered
 	 */
-	public static boolean deleteShifts(List<String> id, LocalDate start, LocalDate end){
-		return false;
+	public static boolean deleteShifts(List<String> ids, LocalDate start, LocalDate end){
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(ids == null || start == null || end == null )
+			throw new IllegalArgumentException("invalid parameters");
+
+		if(ids.isEmpty()){
+			Bson filter =  Filters.and(Arrays.asList(
+					Filters.and(
+							Filters.gte("date", start.toString()),
+							Filters.lte("date", end.toString())
+					)));
+			//ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+			DeleteResult result = Database.scheduleCollection.deleteMany(filter);
+			System.out.println("\n\n" + result + "\n\n");
+		}
+		else{
+			for(String id : ids){
+				Bson filter =  Filters.and(Arrays.asList(
+						Filters.and(
+								Filters.eq("id", id),
+								Filters.gte("date", start.toString()),
+								Filters.lte("date", end.toString()))));
+
+				//ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+				DeleteResult result = Database.scheduleCollection.deleteOne(filter);
+				System.out.println("\n\n" + result + "\n\n");
+			}
+		}
+
+		return true;
 	}
 
 

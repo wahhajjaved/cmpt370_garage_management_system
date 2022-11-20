@@ -484,7 +484,7 @@ public class DatabaseTest {
 		//set up the test
 		deleteDB(deleteEmployeeDBPath);
 		restoreBackup(deleteEmployeeDBPathBackup, deleteEmployeeDBPath);
-		assertTrue(Database.init(updateEmployeecfg));
+		assertTrue(Database.init(deleteEmployeecfg));
 
 		//check for null parameters
 		assertThrows(IllegalArgumentException.class, () ->
@@ -497,7 +497,10 @@ public class DatabaseTest {
 		//delete a particular shift from the list
 		Random gen = new Random();
 		Object[] days = shifts.keySet().toArray();
-		List<Shiftv2> randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		List<Shiftv2> randomShifts;
+		do{
+			randomShifts = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		}while(randomShifts.isEmpty());
 		Shiftv2 randomShift = randomShifts.get(gen.nextInt(randomShifts.size()));
 
 		List<String> ids = new ArrayList<>();
@@ -507,7 +510,7 @@ public class DatabaseTest {
 		assertTrue(Database.deleteShifts(ids, randomShift.getStartTime().toLocalDate(),
 				randomShift.getStartTime().toLocalDate()));
 
-		result = Database.readShifts(new ArrayList<String>(), start, end);
+		result = Database.readShifts(new ArrayList<String>(), start, start.plusDays(7));
 		expectedResult.sort(Comparator.comparing(Shiftv2::getId));
 		assert result != null;
 		result.sort(Comparator.comparing(Shiftv2::getId));
