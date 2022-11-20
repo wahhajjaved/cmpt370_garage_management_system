@@ -25,6 +25,11 @@ public class Model implements ModelInterface {
 	 * this method shuts down the database server.
 	 * Must be called when application exits.
 	 */
+
+	public Map<EmployeeData, User> getAllUsers (){
+		return this.allUsers;
+	}
+
 	public void exit(){
 		model.Database.exit();
 	}

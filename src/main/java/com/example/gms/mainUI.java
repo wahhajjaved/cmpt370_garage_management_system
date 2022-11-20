@@ -131,6 +131,9 @@ public class mainUI {
             public void handle(ActionEvent actionEvent) {
                 userName = loginPage.userName.getText().toLowerCase();
                 passwrod = loginPage.userPass.getText();
+
+
+
                 if (Objects.equals(userName, userPass.get(0)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
                     root.getChildren().add(managerMainMenu.mainMenu);
