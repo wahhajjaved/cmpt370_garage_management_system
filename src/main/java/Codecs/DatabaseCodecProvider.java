@@ -11,6 +11,9 @@ public class DatabaseCodecProvider implements CodecProvider {
 		if(aClass == EmployeeData.class){
 			return (Codec<T>) new EmployeeDataCodec();
 		}
+		else if (aClass == Shiftv2Codec.class){
+			return (Codec<T>) new Shiftv2Codec();
+		}
 
 		return null;
 	}

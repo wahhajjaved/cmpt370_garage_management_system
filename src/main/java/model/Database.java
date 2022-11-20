@@ -4,10 +4,7 @@ import Codecs.DatabaseCodecProvider;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoException;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.*;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.result.UpdateResult;
@@ -23,6 +20,7 @@ import org.bson.conversions.Bson;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -78,7 +76,7 @@ public class Database {
 	/**
 	 * The schedule collection
 	 */
-	private static MongoCollection<Document> scheduleCollection;
+	private static MongoCollection<Shiftv2> scheduleCollection;
 
 	/**
 	 * The password collection
@@ -157,7 +155,8 @@ public class Database {
 		database = mongoClient.getDatabase(dbName);
 		edCollection = database.getCollection(edString, EmployeeData.class)
 				.withCodecRegistry(codecRegistry);
-		scheduleCollection = database.getCollection(scheduleString);
+		scheduleCollection = database.getCollection(edString, Shiftv2.class)
+				.withCodecRegistry(codecRegistry);;
 		passCollection = database.getCollection(passString);
 
 		//Test the connection and check that all the collections exist
@@ -255,7 +254,25 @@ public class Database {
 	 * 			missing ids in the result mean no shifts for that id were found
 	 */
 	public static List<Shiftv2> readShifts(List<String> ids, LocalDate start, LocalDate end){
-		return null;
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(ids == null || start == null || end == null)
+			throw new IllegalArgumentException("invalid parameters");
+
+		List<Shiftv2> shifts = new ArrayList<>();
+		for(String id : ids){
+			MongoIterable<Shiftv2> findIterable = scheduleCollection.find(eq("id", id));
+			if(findIterable == null)
+				break;
+			for( Shiftv2 shift : findIterable){
+				if(!(shift.getStartTime().toLocalDate().isBefore(start) ||
+						shift.getEndTime().toLocalDate().isAfter(end)))
+					shifts.add(shift);
+			}
+		}
+		return shifts;
 	}
 
 	/**

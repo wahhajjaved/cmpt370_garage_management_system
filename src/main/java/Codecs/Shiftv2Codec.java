@@ -2,6 +2,7 @@ package Codecs;
 
 import dataStructures.Shiftv2;
 import org.bson.BsonReader;
+import org.bson.BsonType;
 import org.bson.BsonWriter;
 import org.bson.codecs.Codec;
 import org.bson.codecs.DecoderContext;
@@ -22,9 +23,13 @@ public class Shiftv2Codec implements Codec<Shiftv2> {
 		String startTime = nullToStr(bsonReader.readString("startTime"));
 		String endTime = nullToStr(bsonReader.readString("endTime"));
 
-		List<String> punched = new ArrayList<>();
-
-
+		List<String> punches = new ArrayList<>();
+		bsonReader.readString("punches");
+		bsonReader.readStartArray();
+		while(bsonReader.readBsonType() != BsonType.END_OF_DOCUMENT){
+			punches.add(nullToStr(bsonReader.readString()));
+		}
+		bsonReader.readEndArray();
 
 		bsonReader.readEndDocument();
 		return new Shiftv2(id, startTime, endTime, punches);
@@ -44,13 +49,11 @@ public class Shiftv2Codec implements Codec<Shiftv2> {
 		bsonWriter.writeString(shiftv2.getEndTime().toString());
 
 		bsonWriter.writeName("punches");
-		bsonWriter.writeStartDocument();
 		bsonWriter.writeStartArray();
 		for(LocalDateTime punch : shiftv2.getPunches()){
 			bsonWriter.writeString(punch.toString());
 		}
 		bsonWriter.writeEndArray();
-		bsonWriter.writeEndDocument();
 
 		bsonWriter.writeEndDocument();
 
