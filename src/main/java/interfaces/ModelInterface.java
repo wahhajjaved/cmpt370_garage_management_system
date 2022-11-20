@@ -98,7 +98,7 @@ public interface ModelInterface {
 
     /**
      * Gets the schedule for all employees between the specified dates.
-     * null startDate and startDate values get the schedule for the current week
+     * null startDate and endDate values get the schedule for the current week
      * valid start and null end get shifts between start and start + 1 week inclusive
      * null start and valid end gets all shifts between today and end inclusive
      * @param startDate start of the requested range, inclusive

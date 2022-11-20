@@ -4,9 +4,12 @@ import dataStructures.*;
 import interfaces.Database;
 import interfaces.ModelInterface;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.chrono.ChronoLocalDate;
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
 public class Model implements ModelInterface {
@@ -94,19 +97,37 @@ public class Model implements ModelInterface {
 
 	@Override
 	public Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
-		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
-		List<Shiftv2> shifts = model.Database.readShifts(new ArrayList<>(), startDate, endDate);
-
-		//create an empty map between the given dates
-		LocalDate date = startDate;
-		while(!date.isAfter(endDate)){
-			resultMap.put(date, new ArrayList<>());
-			date = date.plusDays(1);
+		LocalDate start;
+		LocalDate end;
+		if(startDate == null && endDate == null){
+			start = LocalDate.now().with(
+					TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+			end = LocalDate.now().with(
+					TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		}
+		else if(startDate != null && endDate == null){
+			start = startDate;
+			end = startDate.plusWeeks(1);
+		}
+		else if (startDate == null && endDate != null){
+			start = LocalDate.now();
+			end = endDate;
+		}
+		else{
+			start = startDate;
+			end = endDate;
 		}
 
-		//put the shift in the corresponding spot in the map
-		for(Shiftv2 s : shifts){
-			resultMap.get( s.getStartTime().toLocalDate() ).add(s);
+		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
+		List<Shiftv2> shifts = model.Database.readShifts(new ArrayList<>(), start, end);
+
+		//convert list to map
+		for(Shiftv2 shift : shifts){
+			LocalDate key = shift.getStartTime().toLocalDate();
+			if(!resultMap.containsKey(key)){
+				resultMap.put(key, new ArrayList<>());
+			}
+			resultMap.get(key).add(shift);
 		}
 
 		return  resultMap;
