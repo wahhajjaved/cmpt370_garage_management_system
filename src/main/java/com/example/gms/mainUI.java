@@ -94,7 +94,8 @@ public class mainUI {
         userPass.add("manager");
         userPass.add("cashier");
         userPass.add("mechanic");
-        userPass.add("1234");
+        userPass.add("owner");
+        userPass.add("maintenance");
 
         LoginView loginPage = new LoginView();
         loginPage.loginView();
@@ -129,22 +130,33 @@ public class mainUI {
         loginPage.submit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                userName = loginPage.userName.getText();
+                userName = loginPage.userName.getText().toLowerCase();
                 passwrod = loginPage.userPass.getText();
-                if (Objects.equals(userName, userPass.get(0))){
+                if (Objects.equals(userName, userPass.get(0)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
                     root.getChildren().add(managerMainMenu.mainMenu);
                 }
 
-                if (Objects.equals(userName,userPass.get(1))){
+                if (Objects.equals(userName,userPass.get(1)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
                     root.getChildren().add(cashierMainMenuView.mainMenu);
                 }
 
-                if (Objects.equals(userName,userPass.get(2))){
+                if (Objects.equals(userName,userPass.get(2)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
                     root.getChildren().add(mechanicMainMenuView.mainMenu);
                 }
+
+                if (Objects.equals(userName,userPass.get(3)) && Objects.equals(passwrod, "12345")){
+                    root.getChildren().clear();
+                    root.getChildren().add(mechanicMainMenuView.mainMenu);
+                }
+
+                if (Objects.equals(userName,userPass.get(4)) && Objects.equals(passwrod, "12345")){
+                    root.getChildren().clear();
+                    root.getChildren().add(mechanicMainMenuView.mainMenu);
+                }
+
             }
         });
 
