@@ -19,12 +19,13 @@ public class Shiftv2Codec implements Codec<Shiftv2> {
 		bsonReader.readStartDocument();
 
 		bsonReader.readObjectId();
+		bsonReader.readString("date");
 		String id = nullToStr(bsonReader.readString("id"));
 		String startTime = nullToStr(bsonReader.readString("startTime"));
 		String endTime = nullToStr(bsonReader.readString("endTime"));
 
 		List<String> punches = new ArrayList<>();
-		bsonReader.readString("punches");
+		bsonReader.readName("punches");
 		bsonReader.readStartArray();
 		while(bsonReader.readBsonType() != BsonType.END_OF_DOCUMENT){
 			punches.add(nullToStr(bsonReader.readString()));

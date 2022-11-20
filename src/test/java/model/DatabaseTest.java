@@ -96,7 +96,8 @@ public class DatabaseTest {
 				List<LocalDateTime> punches = new ArrayList<>();
 				NodeList ps = element.getElementsByTagName("punches");
 				for (int j = 0; j < ps.getLength(); j++) {
-					punches.add(LocalDateTime.parse(ps.item(j).getTextContent()));
+					if(!ps.item(j).getTextContent().isEmpty())
+						punches.add(LocalDateTime.parse(ps.item(j).getTextContent()));
 				}
 				shiftv2.setPunches(punches);
 
@@ -289,8 +290,9 @@ public class DatabaseTest {
 			List<Shiftv2> currentDaysShifts = shifts.get(start);
 			if(currentDaysShifts != null)
 				ret.addAll(currentDaysShifts);
+			start = start.plusDays(1);
 		}
-		if(ids == null) return ret;
+		if(ids == null || ids.isEmpty()) return ret;
 		//filter the list and remove any shifts that don't match an id in ids
 		Iterator<Shiftv2> iter = ret.iterator();
 		while(iter.hasNext()){
@@ -339,7 +341,9 @@ public class DatabaseTest {
 		ids.clear();
 		Random gen = new Random();
 		Object[] days = shifts.keySet().toArray();
-		expectedResult = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		do{
+			expectedResult = shifts.get( (LocalDate) days[gen.nextInt(days.length)] );
+		}while (expectedResult.size() == 0);
 		Shiftv2 randomShift = expectedResult.get(gen.nextInt(expectedResult.size()));
 
 		ids.add(randomShift.getId());

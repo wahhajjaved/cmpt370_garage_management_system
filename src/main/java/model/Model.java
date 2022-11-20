@@ -7,10 +7,7 @@ import interfaces.ModelInterface;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.chrono.ChronoLocalDate;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Model implements ModelInterface {
 	ArrayList<Sale> allSales;
@@ -96,13 +93,48 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
-		return null;
+	public Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
+		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
+		List<Shiftv2> shifts = model.Database.readShifts(new ArrayList<>(), startDate, endDate);
+
+		//create an empty map between the given dates
+		LocalDate date = startDate;
+		while(!date.isAfter(endDate)){
+			resultMap.put(date, new ArrayList<>());
+			date = date.plusDays(1);
+		}
+
+		//put the shift in the corresponding spot in the map
+		for(Shiftv2 s : shifts){
+			resultMap.get( s.getStartTime().toLocalDate() ).add(s);
+		}
+
+		return  resultMap;
+
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
-		return null;
+	public Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
+		//create an empty map between the given dates
+		LocalDate date = startDate;
+		while(!date.isAfter(endDate)){
+			resultMap.put(date, new ArrayList<>());
+			date = date.plusDays(1);
+		}
+
+		List<String> ids = new ArrayList<>();
+		ids.add(id);
+
+		List<Shiftv2> shifts = model.Database.readShifts(ids, startDate, endDate);
+
+
+		//put the shift in the corresponding spot in the map
+		for(Shiftv2 s : shifts){
+			resultMap.get( s.getStartTime().toLocalDate() ).add(s);
+		}
+
+		return  resultMap;
 	}
 
 	@Override
@@ -139,7 +171,7 @@ public class Model implements ModelInterface {
 		if (employeeID == null) {
 			return null;
 		}
-		return allEmployeeData.get(employeeID);
+		return model.Database.readEmployee(employeeID);
 	}
 
 	@Override
@@ -147,7 +179,7 @@ public class Model implements ModelInterface {
 		if (employee == null) {
 			return;
 		}
-		allEmployeeData.put(employee.getId(), employee);
+		model.Database.updateEmployee(employee);
 
 	}
 

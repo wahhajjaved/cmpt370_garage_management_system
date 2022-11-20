@@ -155,7 +155,7 @@ public class Database {
 		database = mongoClient.getDatabase(dbName);
 		edCollection = database.getCollection(edString, EmployeeData.class)
 				.withCodecRegistry(codecRegistry);
-		scheduleCollection = database.getCollection(edString, Shiftv2.class)
+		scheduleCollection = database.getCollection(scheduleString, Shiftv2.class)
 				.withCodecRegistry(codecRegistry);;
 		passCollection = database.getCollection(passString);
 
@@ -262,16 +262,22 @@ public class Database {
 			throw new IllegalArgumentException("invalid parameters");
 
 		List<Shiftv2> shifts = new ArrayList<>();
-		for(String id : ids){
-			MongoIterable<Shiftv2> findIterable = scheduleCollection.find(eq("id", id));
-			if(findIterable == null)
-				break;
-			for( Shiftv2 shift : findIterable){
-				if(!(shift.getStartTime().toLocalDate().isBefore(start) ||
-						shift.getEndTime().toLocalDate().isAfter(end)))
-					shifts.add(shift);
-			}
+		MongoIterable<Shiftv2> findIterable;
+		//run the query
+		Bson filter = Filters.and(
+				Filters.gte("date", start.toString()),
+				Filters.lte("date", end.toString()));
+		findIterable = scheduleCollection.find(filter);
+
+		if(ids.isEmpty()) {
+			findIterable.into(shifts);
 		}
+		else {
+			for(Shiftv2 s : findIterable) {
+				if(ids.contains(s.getId()))
+					shifts.add(s);
+				}
+			}
 		return shifts;
 	}
 

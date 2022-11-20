@@ -105,7 +105,7 @@ public interface ModelInterface {
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate);
 
     /**
      * Gets the schedule for a particular employees between the specified dates.
@@ -117,7 +117,7 @@ public interface ModelInterface {
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
 
 
     /**

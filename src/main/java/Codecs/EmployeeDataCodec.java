@@ -12,8 +12,6 @@ import org.bson.codecs.configuration.CodecRegistry;
 import java.time.LocalDate;
 
 public class EmployeeDataCodec implements Codec<EmployeeData> {
-
-
 	@Override
 	public EmployeeData decode(BsonReader bsonReader, DecoderContext decoderContext) {
 		bsonReader.readStartDocument();
