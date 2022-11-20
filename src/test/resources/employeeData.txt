@@ -1,3 +1,27 @@
-e1:e1,Employee,N,One,111-111-1111,e1@gms.com,Thu Feb 01 00:00:00 CST 3900,123,Mechanic
-e2:e2,Employee,N,Two,222-222-2222,e2@gms.com,Fri Mar 02 00:00:00 CST 3900,456,Cashier
-e3:e3,Employee,N,Three,333-333-3333,e3@gms.com,Tue Apr 03 00:00:00 CST 3900,789,Manager
+e1:EMPLOYEE DATA:
+ FirstName: Employee
+ LastName: One
+ PhoneNumber: 111-111-1111
+ Email: e1@gms.com
+ Date Of Birth: 2000-01-01
+ Social Insurance Number: 123
+ Employee Type: Mechanic
+
+e2:EMPLOYEE DATA:
+ FirstName: Employee
+ LastName: Two
+ PhoneNumber: 222-222-2222
+ Email: e2@gms.com
+ Date Of Birth: 2000-02-02
+ Social Insurance Number: 456
+ Employee Type: Cashier
+
+e3:EMPLOYEE DATA:
+ FirstName: Employee
+ LastName: Three
+ PhoneNumber: 333-333-3333
+ Email: e3@gms.com
+ Date Of Birth: 2000-03-03
+ Social Insurance Number: 789
+ Employee Type: Manager
+

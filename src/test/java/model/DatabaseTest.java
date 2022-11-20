@@ -163,8 +163,8 @@ public class DatabaseTest {
 		Database.exit();
 
 		//test initialization of deleteEmployees server
-		//assertTrue(Database.init(deleteEmployeecfg));
-		//Database.exit();
+		assertTrue(Database.init(deleteEmployeecfg));
+		Database.exit();
 
 		//test initialization of non-existent server
 		assertFalse(Database.init("wrong path"));
@@ -305,6 +305,7 @@ public class DatabaseTest {
 
 	@Test
 	void readShifts() {
+
 		//test parameters
 		LocalDate start = shiftTestDataStartDate.minusDays(3);
 		LocalDate end = shiftTestDataEndDate.plusDays(3);
@@ -469,6 +470,7 @@ public class DatabaseTest {
 
 	@Test
 	void deleteShifts(){
+
 		//test parameters
 		LocalDate start = shiftTestDataStartDate.plusDays(7);
 		LocalDate end = shiftTestDataEndDate.plusDays(3);
