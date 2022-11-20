@@ -12,14 +12,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import model.Model;
-import view.LoginView;
-import view.managerMainMenuView;
-import view.cashierMainMenuView;
-import view.addEmployee;
-import view.removeEmployee;
-import view.viewSchedule;
-import view.mechanicMainMenuView;
-import view.createSchedule;
+import view.*;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -122,6 +115,12 @@ public class mainUI {
 
         createSchedule createSchedule = new createSchedule();
 
+        ownerMainMenuView ownerMenuView = new ownerMainMenuView();
+        ownerMenuView.mainMenu();
+
+        maintenanceMainMenuView maintenanceMainMenu = new maintenanceMainMenuView();
+        maintenanceMainMenu.mainMenuMaintenance();
+
 
         root.getChildren().add(loginPage.loginGroup);
 
@@ -149,12 +148,12 @@ public class mainUI {
 
                 if (Objects.equals(userName,userPass.get(3)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
-                    root.getChildren().add(mechanicMainMenuView.mainMenu);
+                    root.getChildren().add(ownerMenuView.mainMenuOwner);
                 }
 
                 if (Objects.equals(userName,userPass.get(4)) && Objects.equals(passwrod, "12345")){
                     root.getChildren().clear();
-                    root.getChildren().add(mechanicMainMenuView.mainMenu);
+                    root.getChildren().add(maintenanceMainMenu.mainMenuMaintenance);
                 }
 
             }

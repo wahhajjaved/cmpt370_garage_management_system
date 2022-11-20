@@ -9,7 +9,7 @@ import javafx.scene.layout.GridPane;
 public class addEmployee {
     public TextField employeeFNameTF;
     public TextField employeeLNameTF;
-    public TextField employeeDOBTF;
+    public DatePicker employeeDOBTF;
     public Button addEmployee;
     public ToggleGroup genderGroup;
     public ToggleGroup typeGroup;
@@ -34,7 +34,7 @@ public class addEmployee {
 
         // Employee Date of Birth.
         Label employeeDOBLabel = new Label("Date Of Birth");
-        employeeDOBTF = new TextField();
+        employeeDOBTF = new DatePicker();
 
         // Employee Gender.
         Label employeeGenderLabel = new Label("Gender");
