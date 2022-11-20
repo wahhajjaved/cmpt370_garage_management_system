@@ -168,12 +168,47 @@ public class Model implements ModelInterface {
 
 	@Override
 	public boolean deleteShifts(LocalDate start, LocalDate end) {
-		return false;
+		if(start == null || end == null)
+			throw new IllegalArgumentException();
+
+		return deleteShifts(new ArrayList<>(), start, end);
 	}
 
 	@Override
 	public boolean deleteShifts(String id, LocalDate start, LocalDate end) {
-		return false;
+		if(id == null)
+			throw new IllegalArgumentException();
+
+		List<String> ids = new ArrayList<>();
+		ids.add(id);
+		return deleteShifts(ids, start, end );
+	}
+	private boolean deleteShifts(List<String> ids, LocalDate startDate, LocalDate endDate){
+		if(ids == null)
+			throw new IllegalArgumentException();
+
+		LocalDate start;
+		LocalDate end;
+		if(startDate == null && endDate == null){
+			start = LocalDate.now().with(
+					TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+			end = LocalDate.now().with(
+					TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		}
+		else if(startDate != null && endDate == null){
+			start = startDate;
+			end = startDate.plusWeeks(1);
+		}
+		else if (startDate == null && endDate != null){
+			start = LocalDate.now();
+			end = endDate;
+		}
+		else{
+			start = startDate;
+			end = endDate;
+		}
+
+		return model.Database.deleteShifts(ids, start, end);
 	}
 
 	@Override
