@@ -4,15 +4,14 @@ import Codecs.DatabaseCodecProvider;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoException;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.*;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 import dataStructures.EmployeeData;
 import dataStructures.Shift;
+import dataStructures.Shiftv2;
 import org.bson.BsonDocument;
 import org.bson.BsonInt64;
 import org.bson.Document;
@@ -22,9 +21,7 @@ import org.bson.conversions.Bson;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.mongodb.client.model.Filters.eq;
 
@@ -77,7 +74,7 @@ public class Database {
 	/**
 	 * The schedule collection
 	 */
-	private static MongoCollection<Document> scheduleCollection;
+	private static MongoCollection<Shiftv2> scheduleCollection;
 
 	/**
 	 * The password collection
@@ -156,7 +153,8 @@ public class Database {
 		database = mongoClient.getDatabase(dbName);
 		edCollection = database.getCollection(edString, EmployeeData.class)
 				.withCodecRegistry(codecRegistry);
-		scheduleCollection = database.getCollection(scheduleString);
+		scheduleCollection = database.getCollection(scheduleString, Shiftv2.class)
+				.withCodecRegistry(codecRegistry);;
 		passCollection = database.getCollection(passString);
 
 		//Test the connection and check that all the collections exist
@@ -241,75 +239,145 @@ public class Database {
 		return ed;
 	}
 
-	/**
-	 * Gets all the scheduled shifts between the given time frame.
-	 * null values for start and end will get shifts for the current week.
-	 * valid start and null end get shifts between start and start + 1 week inclusive
-	 * null start and valid end gets all shifts between today and end inclusive
-	 * @param start start date of the query range
-	 * @param end end date of the query range
-	 * @precon database has been initialized.
-	 * @throws IllegalStateException if called before the server has been started
-	 * @return a map where the key is a date, and the value is a list
-	 * 			of all shifts scheduled for that day
-	 */
-	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
-		return null;
+	public static List<EmployeeData> readAllEmployees(){
+		//precons
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+
+
+		List<EmployeeData> employeeDataList = new ArrayList<>();
+		edCollection.find().into(employeeDataList);
+		return employeeDataList;
 	}
 
 	/**
 	 * Gets the shifts for employees
-	 * null id gets shifts for all employees
-	 * null values for start and end will get shifts for the current week.
-	 * valid start and null end get shifts between start and start + 1 week inclusive
-	 * null start and valid end gets all shifts between today and end inclusive
-	 * @param id the id of the employee
+	 * empty id list gets shifts for all employees
+	 * @param ids the id of the employees
 	 * @param start the start date of the query range
 	 * @param end the end date of the query range
-	 * @precon database has been initialized
+	 * @precon database has been initialized, start and end are not null
 	 * @throws IllegalStateException if called before the server has been started
-	 * @return shifts of the employee
+	 * @throws IllegalArgumentException if any parameters are null
+	 * @return a list of shifts that for the requested employees
+	 * 			missing ids in the result mean no shifts for that id were found
 	 */
-	public static List<Shift> getShifts(List<String> id, LocalDate start, LocalDate end){
-		return null;
+	public static List<Shiftv2> readShifts(List<String> ids, LocalDate start, LocalDate end){
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(ids == null || start == null || end == null)
+			throw new IllegalArgumentException("invalid parameters");
+
+		List<Shiftv2> shifts = new ArrayList<>();
+		MongoIterable<Shiftv2> findIterable;
+		//run the query
+		Bson filter = Filters.and(
+				Filters.gte("date", start.toString()),
+				Filters.lte("date", end.toString()));
+		findIterable = scheduleCollection.find(filter);
+
+		if(ids.isEmpty()) {
+			findIterable.into(shifts);
+		}
+		else {
+			for(Shiftv2 s : findIterable) {
+				if(ids.contains(s.getId()))
+					shifts.add(s);
+				}
+			}
+		return shifts;
 	}
 
 	/**
 	 * Adds shifts to the database
 	 * @param shifts shifts to add into the database.
-	 * @precon database has been initialized, shifts is not null,
-	 * 			shifts has at least one key
-	 * @postcon the new shifts have been upserted in to the database.
-	 * 		For a particular date, If the list of shifts is null
-	 * 		then no change is made in the database for that date.
-	 * 		If for a date, shifts is empty, then all shifts for that date
-	 * 		are deleted from the database
+	 * @precon database has been initialized, shifts is not null or empty
+	 * @postcon the new shifts have been upserted in the database
 	 * @throws IllegalStateException if called before the server has been started
-	 * @throws IllegalArgumentException if shifts is null
+	 * @throws IllegalArgumentException if shifts is null or empty
 	 * @return true if the data was inserted
 	 */
-	public static boolean updateShifts(List<Shift> shifts){
-		return false;
+	public static boolean updateShifts(List<Shiftv2> shifts){
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(shifts == null || shifts.isEmpty() )
+			throw new IllegalArgumentException("invalid parameters");
+
+		for(Shiftv2 shift : shifts){
+			Bson filter =  Filters.and(Arrays.asList(
+					Filters.and(Filters.eq("id", shift.getId()),
+					Filters.eq("date", shift.getStartTime().toLocalDate().toString()))));
+
+			//Bson f1 = Filters.eq("id", shift.getId());
+			//Bson f2 = Filters.eq("date", shift.getStartTime().toLocalDate().toString());
+
+
+			ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+			UpdateResult result = Database.scheduleCollection.replaceOne(filter,shift,replaceOptions);
+			System.out.println("\n\n" + result + "\n\n");
+		}
+
+		return true;
 	}
 
 
 	/**
-	 * deletes all shifts for a particular employee for the specified dates
-	 * @param id the id of the employee
+	 * deletes all shifts for particular employees for the specified dates
+	 * to delete all shifts between the specified date, pass an empty id list
+	 * @param ids the ids of the employees
 	 * @param start start date of the query
 	 * @param end end date of the query
-	 * @precon database has been initialized, id is not null,
+	 * @precon database has been initialized, parameters are not null,
 	 * @postcon shifts for the employee between the start and end dates, inclusive, have deleted
-	 * 		valid start and null end will delete shift only on the start date
-	 * 		null start and null end deletes all shifts for the current week
-	 * 		null start and valid end deletes all shifts from the current date upto end
 	 * @throws IllegalStateException if called before the server has been started
-	 * @throws IllegalArgumentException if shifts is null
-	 * @return
+	 * @throws IllegalArgumentException if any parameters are null
+	 * @return false if an error was encountered
 	 */
-	public static boolean deleteShifts(String id, LocalDate start, LocalDate end){
-		return false;
+	public static boolean deleteShifts(List<String> ids, LocalDate start, LocalDate end){
+		if(Database.mongoClient == null || Database.database == null || Database.edCollection == null ||
+				Database.scheduleCollection == null || Database.passCollection == null ||
+				Database.server == null || !server.isAlive() )
+			throw new IllegalStateException("Call Database.init() before calling this method");
+		if(ids == null || start == null || end == null )
+			throw new IllegalArgumentException("invalid parameters");
+
+		if(ids.isEmpty()){
+			Bson filter =  Filters.and(Arrays.asList(
+					Filters.and(
+							Filters.gte("date", start.toString()),
+							Filters.lte("date", end.toString())
+					)));
+			//ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+			DeleteResult result = Database.scheduleCollection.deleteMany(filter);
+			System.out.println("\n\n" + result + "\n\n");
+		}
+		else{
+			for(String id : ids){
+				Bson filter =  Filters.and(Arrays.asList(
+						Filters.and(
+								Filters.eq("id", id),
+								Filters.gte("date", start.toString()),
+								Filters.lte("date", end.toString()))));
+
+				//ReplaceOptions replaceOptions = new ReplaceOptions().upsert(true);
+				DeleteResult result = Database.scheduleCollection.deleteOne(filter);
+				System.out.println("\n\n" + result + "\n\n");
+			}
+		}
+
+		return true;
 	}
+
+
+	/*******************************************************************************************
+	 * 			LEFT OVER METHODS. UNLIKELY TO BE IMPLEMENTED
+	 ******************************************************************************************/
 
 	/**
 	 * deletes all shifts between the specified dates inclusively
@@ -348,6 +416,22 @@ public class Database {
 	 * @return EmployeeData for all employees
 	 */
 	public static List<EmployeeData> getAllEmployees(){
+		return null;
+	}
+
+	/**
+	 * Gets all the scheduled shifts between the given time frame.
+	 * null values for start and end will get shifts for the current week.
+	 * valid start and null end get shifts between start and start + 1 week inclusive
+	 * null start and valid end gets all shifts between today and end inclusive
+	 * @param start start date of the query range
+	 * @param end end date of the query range
+	 * @precon database has been initialized.
+	 * @throws IllegalStateException if called before the server has been started
+	 * @return a map where the key is a date, and the value is a list
+	 * 			of all shifts scheduled for that day
+	 */
+	public static Map<LocalDate,List<Shift>> getShifts(LocalDate start, LocalDate end){
 		return null;
 	}
 

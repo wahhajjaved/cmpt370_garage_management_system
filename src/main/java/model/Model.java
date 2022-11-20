@@ -1,12 +1,14 @@
 package model;
 
 import dataStructures.*;
-import interfaces.Database;
 import interfaces.ModelInterface;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.chrono.ChronoLocalDate;
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
 public class Model implements ModelInterface {
@@ -117,59 +119,140 @@ public class Model implements ModelInterface {
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate) {
-		return null;
+	public Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate) {
+		return  getSchedules(new ArrayList<>(), startDate, endDate);
 	}
 
 	@Override
-	public Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
-		return null;
+	public Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate) {
+		if(id == null)
+			throw new IllegalArgumentException();
+
+		List<String> ids = new ArrayList<>();
+		ids.add(id);
+		return  getSchedules(ids, startDate, endDate);
+	}
+
+	private Map<LocalDate, List<Shiftv2>> getSchedules(List<String> ids, LocalDate startDate, LocalDate endDate) {
+		if(ids == null)
+			throw new IllegalArgumentException();
+
+		LocalDate start;
+		LocalDate end;
+		if(startDate == null && endDate == null){
+			start = LocalDate.now().with(
+					TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+			end = LocalDate.now().with(
+					TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		}
+		else if(startDate != null && endDate == null){
+			start = startDate;
+			end = startDate.plusWeeks(1);
+		}
+		else if (startDate == null && endDate != null){
+			start = LocalDate.now();
+			end = endDate;
+		}
+		else{
+			start = startDate;
+			end = endDate;
+		}
+
+		Map<LocalDate, List<Shiftv2>> resultMap = new TreeMap<>();
+		List<Shiftv2> shifts = model.Database.readShifts(ids, start, end);
+
+		//convert list to map
+		for(Shiftv2 shift : shifts){
+			LocalDate key = shift.getStartTime().toLocalDate();
+			if(!resultMap.containsKey(key)){
+				resultMap.put(key, new ArrayList<>());
+			}
+			resultMap.get(key).add(shift);
+		}
+		return  resultMap;
 	}
 
 	@Override
-	public boolean addShifts(List<Shift> shifts) {
-		return false;
+	public boolean addShifts(List<Shiftv2> shifts) {
+		if(shifts == null || shifts.isEmpty() )
+			throw new IllegalArgumentException();
+		return model.Database.updateShifts(shifts);
 	}
 
 	@Override
-	public boolean addShift(List<Shift> shift) {
-		return false;
+	public boolean addShift(Shiftv2 shift) {
+		if(shift == null)
+			throw new IllegalArgumentException();
+
+		List<Shiftv2> shifts = new ArrayList<>();
+		shifts.add(shift);
+		return addShifts(shifts);
 	}
 
 	@Override
 	public boolean deleteShifts(LocalDate start, LocalDate end) {
-		return false;
+		if(start == null || end == null)
+			throw new IllegalArgumentException();
+
+		return deleteShifts(new ArrayList<>(), start, end);
 	}
 
 	@Override
 	public boolean deleteShifts(String id, LocalDate start, LocalDate end) {
-		return false;
+		if(id == null)
+			throw new IllegalArgumentException();
+
+		List<String> ids = new ArrayList<>();
+		ids.add(id);
+		return deleteShifts(ids, start, end );
+	}
+	private boolean deleteShifts(List<String> ids, LocalDate startDate, LocalDate endDate){
+		if(ids == null)
+			throw new IllegalArgumentException();
+
+		LocalDate start;
+		LocalDate end;
+		if(startDate == null && endDate == null){
+			start = LocalDate.now().with(
+					TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+			end = LocalDate.now().with(
+					TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+		}
+		else if(startDate != null && endDate == null){
+			start = startDate;
+			end = startDate.plusWeeks(1);
+		}
+		else if (startDate == null && endDate != null){
+			start = LocalDate.now();
+			end = endDate;
+		}
+		else{
+			start = startDate;
+			end = endDate;
+		}
+
+		return model.Database.deleteShifts(ids, start, end);
 	}
 
 	@Override
-	public ArrayList<EmployeeData> getAllEmployees() {
-		ArrayList<EmployeeData> dataList = new ArrayList<>();
-		for (EmployeeData employee : allEmployeeData.values()) {
-			dataList.add(employee);
-		}
-		return dataList;
+	public List<EmployeeData> getAllEmployees() {
+
+		return model.Database.readAllEmployees();
 	}
 
 	@Override
 	public EmployeeData getEmployee(String employeeID) {
-		if (employeeID == null) {
-			return null;
-		}
-		return allEmployeeData.get(employeeID);
+		if(employeeID == null || employeeID.trim().isEmpty())
+			throw new IllegalArgumentException("id invalid");
+
+		return model.Database.readEmployee(employeeID);
 	}
 
 	@Override
 	public void addEmployee(EmployeeData employee) {
-		if (employee == null) {
-			return;
-		}
-		allEmployeeData.put(employee.getId(), employee);
-
+		if(employee == null )
+			throw new IllegalArgumentException("EmployeeData null");
+		model.Database.updateEmployee(employee);
 	}
 
 	@Override

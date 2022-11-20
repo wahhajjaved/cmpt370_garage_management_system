@@ -14,6 +14,7 @@ import java.util.Map;
 import dataStructures.EmployeeData;
 import dataStructures.Sale;
 import dataStructures.Shift;
+import dataStructures.Shiftv2;
 
 
 public interface ModelInterface {
@@ -97,14 +98,14 @@ public interface ModelInterface {
 
     /**
      * Gets the schedule for all employees between the specified dates.
-     * null startDate and startDate values get the schedule for the current week
+     * null startDate and endDate values get the schedule for the current week
      * valid start and null end get shifts between start and start + 1 week inclusive
      * null start and valid end gets all shifts between today and end inclusive
      * @param startDate start of the requested range, inclusive
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shift>> getSchedules(LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, List<Shiftv2>> getSchedules(LocalDate startDate, LocalDate endDate);
 
     /**
      * Gets the schedule for a particular employees between the specified dates.
@@ -116,7 +117,7 @@ public interface ModelInterface {
      * @param endDate   end of the requested range, inclusive
      * @return A schedule object for each day requested
      */
-    Map<LocalDate, ArrayList<Shift>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
+    Map<LocalDate, List<Shiftv2>> getSchedule(String id, LocalDate startDate, LocalDate endDate);
 
 
     /**
@@ -127,7 +128,7 @@ public interface ModelInterface {
      *  if user id and date match
      * @return true if shift was added, false if an error was encountered
      */
-    boolean addShifts(List<Shift> shifts);
+    boolean addShifts(List<Shiftv2> shifts);
 
 
     /**
@@ -138,7 +139,7 @@ public interface ModelInterface {
      *  if user id and date match
      * @return true if shift was added, false if an error was encountered
      */
-    boolean addShift(List<Shift> shift);
+    boolean addShift(Shiftv2 shift);
 
 
     /**
@@ -179,7 +180,7 @@ public interface ModelInterface {
      * Gets the employee personal information for all employees in the database
      * @return employee personal information for all employees
      */
-    ArrayList<EmployeeData> getAllEmployees();
+    List<EmployeeData> getAllEmployees();
 
     /**
      * Gets the employee information for a specific employee

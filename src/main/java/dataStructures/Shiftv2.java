@@ -3,7 +3,9 @@ package dataStructures;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class models a shift. It is the updated version of Shift
@@ -35,6 +37,23 @@ public class Shiftv2 implements Comparable{
 		this.startTime = startTime;
 		this.endTime = endTime;
 		this.punches = punches;
+	}
+
+	public Shiftv2(String id, LocalDateTime startTime, LocalDateTime endTime) {
+		this.id = id;
+		this.startTime = startTime;
+		this.endTime = endTime;
+		this.punches = new ArrayList<>();
+	}
+
+	public Shiftv2(String id, String startTime, String endTime, List<String> punches){
+		this.id = id;
+		this.startTime = LocalDateTime.parse(startTime);
+		this.endTime = LocalDateTime.parse(endTime);
+		this.punches = new ArrayList<>();
+		for(String p : punches){
+			this.punches.add(LocalDateTime.parse(p));
+		}
 	}
 
 	public String getId() {
@@ -81,6 +100,21 @@ public class Shiftv2 implements Comparable{
 				", endTime=" + endTime +
 				", punches=" + punches +
 				'}';
+	}
+
+	@Override
+	public boolean equals(Object o) {
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Shiftv2 shiftv2 = (Shiftv2) o;
+		if(		this.id.equals(shiftv2.id)
+				&& this.startTime.equals(shiftv2.startTime)
+				&& this.endTime.equals(shiftv2.endTime)
+				&& this.punches.equals(shiftv2.punches)
+		)
+			return true;
+		return false;
 	}
 
 

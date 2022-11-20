@@ -1,6 +1,6 @@
 package Codecs;
 
-import dataStructures.EmployeeData;
+import dataStructures.*;
 import org.bson.codecs.Codec;
 import org.bson.codecs.configuration.CodecProvider;
 import org.bson.codecs.configuration.CodecRegistry;
@@ -10,6 +10,9 @@ public class DatabaseCodecProvider implements CodecProvider {
 	public <T> Codec<T> get(Class<T> aClass, CodecRegistry codecRegistry) {
 		if(aClass == EmployeeData.class){
 			return (Codec<T>) new EmployeeDataCodec();
+		}
+		else if (aClass == Shiftv2.class){
+			return (Codec<T>) new Shiftv2Codec();
 		}
 
 		return null;
