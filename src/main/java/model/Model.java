@@ -308,14 +308,21 @@ public class Model implements ModelInterface {
 	public String viewAllVehicles() {
 		String allInGarage = "All Vehicles, (StallNumber of -1 indicates vehicle is not in any stall):" + "\n";
 		for (Vehicle vehicle: this.allVehicles) {
-			allInGarage += allInGarage + vehicle.toString();
+			allInGarage += vehicle.toString();
 		}
 
 		return allInGarage;
 	}
+
+	/**
+	 * Add vehicle to database();
+	 * @param vehicle vehicle object
+	 * @param plateNumber platenumber of vehicle being added
+	 */
 	public void addVehicle (Vehicle vehicle, String plateNumber) {
 		if (vehicle == null) { return; }
 		if (plateNumber == null) { return ;}
+		vehicle.setPlateNumber(plateNumber);
 		this.allVehicles.add(vehicle);
 	}
 	public void removeVehicle(String plateNumber) {

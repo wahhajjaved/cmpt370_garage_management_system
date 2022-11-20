@@ -5,7 +5,7 @@ public class Vehicle {
 
 	String vehicleStatus;
 
-	String stallNumber; //0 if vehicle not in any of the stalls
+	String stallNumber = "-1"; //-1 if vehicle not in any of the stalls
 
 	public String getPlateNumber() {
 		return plateNumber;
@@ -31,7 +31,7 @@ public class Vehicle {
 		return "VEHICLE:\n" +
 				" Plate Number: " + this.plateNumber + "\n" +
 				" vehicleStatus: " + this.vehicleStatus + "\n" +
-				" stallNUmber(value of -1 = not in any stalls): " + this.stallNumber + "\n";
+				" stallNumber: " + this.stallNumber + "\n";
 	}
 
 
