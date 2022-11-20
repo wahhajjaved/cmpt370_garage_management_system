@@ -4,7 +4,7 @@ import interfaces.PasswordManager;
 
 public class User implements PasswordManager {
     private EmployeeData associatedEmployee;
-    private String employeeType;
+    public String employeeType;
     private String userName;
     private String password;
     private String accessToken;
