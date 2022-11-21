@@ -26,21 +26,31 @@ public class createSchedule {
 
     public DatePicker selectDate;
 
-    public ComboBox<String> time;
+    public ComboBox<String> startTime;
+
+    public ComboBox<String> endTime;
 
 
     public Button createScheduleButton;
     public VBox cSchedule(){
         selectDate = new DatePicker();
-        time = new ComboBox<>();
+        startTime = new ComboBox<>();
         timeClass temp = new timeClass();
+        endTime = new ComboBox<>();
         int x = 0;
         while (x < 11){
-            time.getItems().add(temp.toString());
+            startTime.getItems().add(temp.toString());
             temp.hour++;
             x++;
         }
 
+        timeClass temp2 = new timeClass();
+        x = 0;
+        while (x < 11){
+            endTime.getItems().add(temp2.toString());
+            temp2.hour++;
+            x++;
+        }
         VBox createSchedule = new VBox();
         createSchedule.setSpacing(20);
         createSchedule.setAlignment(Pos.CENTER);
@@ -52,7 +62,7 @@ public class createSchedule {
         createScheduleButton = new Button("Create");
 
 
-        createSchedule.getChildren().addAll(employeeCName, selectDate,time, createScheduleButton);
+        createSchedule.getChildren().addAll(employeeCName, selectDate,startTime, endTime, createScheduleButton);
 
         return createSchedule;
     }

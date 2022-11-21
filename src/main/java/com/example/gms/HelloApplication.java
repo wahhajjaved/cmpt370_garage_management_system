@@ -6,11 +6,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import model.Database;
+import model.Model;
+
 import java.io.IOException;
 
 public class HelloApplication extends Application {
+
+    public static Model model = new Model();
     @Override
     public void start(Stage stage) throws IOException {
+
         mainUI root = new mainUI();
         root.main();
         Scene scene = new Scene(root.root, 600, 600);
@@ -22,7 +28,9 @@ public class HelloApplication extends Application {
 
     @Override
     public void stop(){
-        model.Database.exit();
+
+        Database.exit();
+
     }
 
     public static void main(String[] args) {launch();}

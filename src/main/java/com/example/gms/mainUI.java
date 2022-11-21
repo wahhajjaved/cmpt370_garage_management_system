@@ -2,19 +2,23 @@ package com.example.gms;
 
 import dataStructures.EmployeeData;
 import dataStructures.Shift;
+import dataStructures.Shiftv2;
 import dataStructures.User;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
+import javafx.scene.control.DatePicker;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import model.Model;
+import model.shiftView;
 import view.*;
 
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 
@@ -29,6 +33,8 @@ public class mainUI {
 
     private int counter = 6;
 
+    public ArrayList<shiftView> shifts = new ArrayList<>();
+
 
 
     public EmployeeData dataEmployee;
@@ -42,39 +48,37 @@ public class mainUI {
         EmployeeData mngr = new EmployeeData("1","tom","", "jerry","123456789",
                 "tom.jerry@aol.com",LocalDate.of(2000, Month.JANUARY, 1),"123456789","manager");
 
-        Model n = new Model();
-        n.addEmployee(mngr);
-        n.addUser(mngr,mngr.getFirstName(),"12345");
+        HelloApplication.model.addEmployee(mngr);
+        HelloApplication.model.addUser(mngr,mngr.getFirstName(),"12345");
 
         EmployeeData owner = new EmployeeData("2","jack","", "james","123456789",
                 "jack.james@aol.com",LocalDate.of(2005, Month.FEBRUARY, 20),"1879897889","owner");
 
-        n.addEmployee(owner);
-        n.addUser(mngr,owner.getFirstName(),"12345");
+        HelloApplication.model.addEmployee(owner);
+        HelloApplication.model.addUser(mngr,owner.getFirstName(),"12345");
 
 
         EmployeeData cashier = new EmployeeData("3","anas","", "mub","1546565789",
                 "anas.mub@aol.com",LocalDate.of(2007, Month.DECEMBER, 3),"8989877889","cashier");
 
-        n.addEmployee(cashier);
-        n.addUser(mngr,cashier.getFirstName(),"12345");
+        HelloApplication.model.addEmployee(cashier);
+        HelloApplication.model.addUser(mngr,cashier.getFirstName(),"12345");
 
 
         EmployeeData mechanic = new EmployeeData("4","sunny","", "jan","8778899129",
                 "sunny.jan@aol.com",LocalDate.of(2009, Month.JULY, 7),"645465889","cashier");
 
-        n.addEmployee(mechanic);
-        n.addUser(mngr,mechanic.getFirstName(),"12345");
+        HelloApplication.model.addEmployee(mechanic);
+        HelloApplication.model.addUser(mngr,mechanic.getFirstName(),"12345");
 
 
         EmployeeData maintaince = new EmployeeData("5","joy","", "hunter","8777799129",
                 "joy.h@aol.com",LocalDate.of(2002, Month.JULY, 4),"645466889","maintenance");
 
-        n.addEmployee(maintaince);
-        n.addUser(mngr,maintaince.getFirstName(),"12345");
+        HelloApplication.model.addEmployee(maintaince);
+        HelloApplication.model.addUser(mngr,maintaince.getFirstName(),"12345");
 
-        ArrayList<EmployeeData> allEmployees = n.getAllEmployees();
-
+        List<EmployeeData> allEmployees = HelloApplication.model.getAllEmployees();
 
 
 
@@ -188,8 +192,8 @@ public class mainUI {
                 EmployeeData newEmployee = new EmployeeData(Integer.toString(counter), addEmployee.employeeFNameTF.getText(), "n/a", addEmployee.employeeLNameTF.getText(),
                         addEmployee.employeePhone.getText(), addEmployee.employeeEmail.getText(), addEmployee.employeeDOBTF.getValue(), addEmployee.employeeSinTF.getText(),
                         addEmployee.typeGroup.getSelectedToggle().toString());
-                n.addEmployee(newEmployee);
-                n.addUser(newEmployee,newEmployee.getFirstName(),"12345");
+                HelloApplication.model.addEmployee(newEmployee);
+                HelloApplication.model.addUser(newEmployee,newEmployee.getFirstName(),"12345");
                 root.getChildren().clear();
                 root.getChildren().add(managerMainMenu.mainMenu);
             }
@@ -200,8 +204,8 @@ public class mainUI {
             public void handle(ActionEvent actionEvent) {
                 root.getChildren().clear();
                 int x = 0;
-                while (x < n.getAllEmployees().size()){
-                    removeEmployee.ListOfEmployees.getItems().addAll(n.getAllEmployees().get(x));
+                while (x < HelloApplication.model.getAllEmployees().size()){
+                    removeEmployee.ListOfEmployees.getItems().addAll(HelloApplication.model.getAllEmployees().get(x));
                     x++;
                 }
                 root.getChildren().add(removeEmployeeVbox);
@@ -232,8 +236,8 @@ public class mainUI {
             public void handle(ActionEvent actionEvent) {
                 root.getChildren().clear();
                 int x = 0;
-                while (x < n.getAllEmployees().size()){
-                    removeEmployee.ListOfEmployees.getItems().addAll(n.getAllEmployees().get(x));
+                while (x < HelloApplication.model.getAllEmployees().size()){
+                    removeEmployee.ListOfEmployees.getItems().addAll(HelloApplication.model.getAllEmployees().get(x));
                     x++;
                 }
                 root.getChildren().add(removeEmployeeVbox);
@@ -244,17 +248,43 @@ public class mainUI {
         managerMainMenu.createSchedule.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-
+                root.getChildren().clear();
                 int x = 0;
-                while(x < n.getAllEmployees().size()){
-                    createScheduleview.employeeCName.getItems().add(n.getAllEmployees().get(x).getFirstName());
+                while(x < HelloApplication.model.getAllEmployees().size()){
+                    createScheduleview.employeeCName.getItems().add(HelloApplication.model.getAllEmployees().get(x).getFirstName());
                     x++;
                 }
-
-                String selectedEmp = createScheduleview.employeeCName.getSelectionModel().getSelectedItem();
-
-                root.getChildren().clear();
                 root.getChildren().add(createSchedule);
+            }
+        });
+
+        createScheduleview.createScheduleButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                String selectedEmp = createScheduleview.employeeCName.getSelectionModel().getSelectedItem();
+                DatePicker date = createScheduleview.selectDate;
+                String startTime = createScheduleview.startTime.getSelectionModel().getSelectedItem();
+                EmployeeData currentEmployee = HelloApplication.model.getEmployee(selectedEmp);
+                String endTime = createScheduleview.endTime.getSelectionModel().getSelectedItem();
+
+                shiftView shift = new shiftView();
+                shift.date = date.getValue().toString();
+                shift.name = currentEmployee.getFirstName();
+                shift.endTime = endTime;
+                shift.startTime = startTime;
+                shifts.add(shift);
+                System.out.println(shift);
+
+
+
+
+
+//                EmployeeData currentEmployee = HelloApplication.model.getEmployee(selectedEmp);
+//                String endTime = createScheduleview.endTime.getSelectionModel().getSelectedItem();
+//                List<String> punches = new ArrayList<>();
+//                punches.add("No past punches");
+//                Shiftv2 shift = new Shiftv2(currentEmployee.getId(),startTime, endTime,punches);
+//                HelloApplication.model.addShift(shift);
             }
         });
 
