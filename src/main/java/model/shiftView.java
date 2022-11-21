@@ -8,6 +8,6 @@ public class shiftView {
 
     @Override
     public String toString() {
-        return "Employee: "+name + "Date: "+ date +" Shift Start time: "+ startTime + ":00"+ " Shift End Time: "+endTime+":00" ;
+        return "Employee: "+name + " Date: "+ date +" Shift Start time: "+ startTime + ""+ " Shift End Time: "+endTime+"" ;
     }
 }
