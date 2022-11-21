@@ -14,6 +14,10 @@ public class addEmployee {
     public ToggleGroup genderGroup;
     public ToggleGroup typeGroup;
     public TextField employeeSinTF;
+
+    public TextField employeeEmail;
+
+    public TextField employeePhone;
     public GridPane createAddEmployeeForm(){
 
         GridPane addEmployeeForm = new GridPane();
@@ -23,6 +27,10 @@ public class addEmployee {
         addEmployeeForm.setHgap(20);
         addEmployeeForm.setAlignment(Pos.CENTER);
 
+        //add email to VBOC
+        employeeEmail = new TextField();
+        //add phone to VBOX
+        employeePhone = new TextField();
         // Employee First Name.
         Label employeeFNameLabel = new Label("First Name");
         employeeFNameTF = new TextField();
