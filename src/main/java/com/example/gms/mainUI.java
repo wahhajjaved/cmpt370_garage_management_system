@@ -253,7 +253,6 @@ public class mainUI {
 
                 String selectedEmp = createScheduleview.employeeCName.getSelectionModel().getSelectedItem();
 
-                Shift newShift = new Shift(createScheduleview.selectDate.getValue(),)
                 root.getChildren().clear();
                 root.getChildren().add(createSchedule);
             }
