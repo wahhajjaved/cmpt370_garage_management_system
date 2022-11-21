@@ -28,6 +28,7 @@ public class mainUI {
     //public Group root = new Group();
     public StackPane root = new StackPane();
 
+    public ListView<status> machineStatus = new ListView<>();
     public ListView<Sale> allSales = new ListView();
     public EmployeeData seletedEmployee;
 
@@ -72,7 +73,7 @@ public class mainUI {
 
 
         EmployeeData mechanic = new EmployeeData("4","sunny","", "jan","8778899129",
-                "sunny.jan@aol.com",LocalDate.of(2009, Month.JULY, 7),"645465889","cashier");
+                "sunny.jan@aol.com",LocalDate.of(2009, Month.JULY, 7),"645465889","mechanic");
 
         n.addEmployee(mechanic);
         n.addUser(mngr,mechanic.getFirstName(),"12345");
@@ -499,6 +500,83 @@ public class mainUI {
             }
         });
 
+        maintenanceMainMenu.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(viewScheduleManagerOwner.viewSchedule);
+            }
+        });
+
+        maintenanceMainMenu.logout.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(loginPage.loginGroup);
+            }
+        });
+
+        maintenanceMainMenu.checkMachineStatus.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                VBox n = new VBox();
+                n.setMinSize(400, 400);
+                n.setPadding(new Insets(10, 10, 10, 10));
+                n.setSpacing(20);
+                n.setAlignment(Pos.CENTER);
+                Button goBack = new Button("Go Back");
+
+                n.getChildren().addAll(machineStatus, goBack);
+
+                goBack.setOnAction(new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        root.getChildren().clear();
+                        root.getChildren().add(maintenanceMainMenu.mainMenuMaintenance);
+                    }
+                });
+
+
+                root.getChildren().clear();
+                root.getChildren().add(n);
+
+            }
+        });
+
+        mechanicMainMenuView.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(viewScheduleManagerOwner.viewSchedule);
+            }
+        });
+
+        mechanicMainMenuView.machineStatus.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                VBox n = new VBox();
+                n.setMinSize(400, 400);
+                n.setPadding(new Insets(10, 10, 10, 10));
+                n.setSpacing(20);
+                n.setAlignment(Pos.CENTER);
+                Button goBack = new Button("Go Back");
+
+                n.getChildren().addAll(machineStatus, goBack);
+
+                goBack.setOnAction(new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        root.getChildren().clear();
+                        root.getChildren().add(maintenanceMainMenu.mainMenuMaintenance);
+                    }
+                });
+
+
+                root.getChildren().clear();
+                root.getChildren().add(n);
+
+            }
+        });
 
     }
 }

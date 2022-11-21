@@ -29,4 +29,6 @@ public class maintenanceMainMenuView {
 
         mainMenuMaintenance.getChildren().addAll(greeting, viewSchedule, checkMachineStatus, logout);
     }
+
+
 }
