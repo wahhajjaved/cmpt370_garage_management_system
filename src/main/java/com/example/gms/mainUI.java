@@ -52,6 +52,7 @@ public class mainUI {
     public void main (){
         Model n = new Model();
 
+        //adding employees
         EmployeeData mngr = new EmployeeData("1","tom","", "jerry","123456789",
                 "tom.jerry@aol.com",LocalDate.of(2000, Month.JANUARY, 1),"123456789","manager");
 
@@ -101,6 +102,8 @@ public class mainUI {
         userPass.add("owner");
         userPass.add("maintenance");
 
+
+        //intiliazation of views and creating objects
         LoginView loginPage = new LoginView();
         loginPage.loginView();
 
@@ -141,6 +144,7 @@ public class mainUI {
          * manager features
          */
 
+        //login page
         loginPage.submit.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -187,6 +191,7 @@ public class mainUI {
             }
         });
 
+        //adding employee feature
         managerMainMenu.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -195,6 +200,7 @@ public class mainUI {
             }
         });
 
+        //ading employee feature
         addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -210,6 +216,7 @@ public class mainUI {
             }
         });
 
+        //setonAction for removeEmployee button
         managerMainMenu.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -223,7 +230,7 @@ public class mainUI {
             }
         });
 
-
+    //set on acttion for goBack button
         removeEmployee.goBack.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -232,6 +239,7 @@ public class mainUI {
             }
         });
 
+        //removing employee on removeEmployee button
         removeEmployee.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -242,6 +250,7 @@ public class mainUI {
             }
         });
 
+        //checking employee on checkEmployee setOnAction
         managerMainMenu.checkEmployees.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -256,6 +265,7 @@ public class mainUI {
         });
 
 
+        //creating schedule setOnAction
         managerMainMenu.createSchedule.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -269,6 +279,7 @@ public class mainUI {
             }
         });
 
+        //creating scheudles
         createScheduleview.createScheduleButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -314,6 +325,8 @@ public class mainUI {
             }
         });
 
+
+        //setonAction for logOut button
         managerMainMenu.logOut.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -322,6 +335,7 @@ public class mainUI {
             }
         });
 
+        //setOnaction for viewSchedule
         managerMainMenu.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
@@ -336,6 +350,7 @@ public class mainUI {
             }
         });
 
+        //setOnaction for goBack
         viewScheduleManagerOwner.goBack.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
