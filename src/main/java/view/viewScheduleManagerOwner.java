@@ -5,13 +5,14 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
+import model.shiftView;
 
 public class viewScheduleManagerOwner {
     public Group viewSchedule;
     public Button goBack;
     public Button quit;
     public ComboBox<String> employeeName;
-    public ListView<Shift> employeeSchedule;
+    public ListView<shiftView> employeeSchedule;
 
     public void view(){
 

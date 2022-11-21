@@ -13,7 +13,7 @@ import java.io.IOException;
 
 public class HelloApplication extends Application {
 
-    public static Model model = new Model();
+//    public static Model model = new Model();
     @Override
     public void start(Stage stage) throws IOException {
 
