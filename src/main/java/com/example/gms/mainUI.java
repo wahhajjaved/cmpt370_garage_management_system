@@ -1,16 +1,14 @@
 package com.example.gms;
 
 import dataStructures.EmployeeData;
+import dataStructures.Shift;
 import dataStructures.User;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
-import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 import model.Model;
 import view.*;
 
@@ -28,6 +26,8 @@ public class mainUI {
     String passwrod = new String();
 
     public ArrayList<User> allUsers = new ArrayList<>();
+
+    private int counter = 6;
 
 
 
@@ -73,7 +73,7 @@ public class mainUI {
         n.addEmployee(maintaince);
         n.addUser(mngr,maintaince.getFirstName(),"12345");
 
-
+        ArrayList<EmployeeData> allEmployees = n.getAllEmployees();
 
 
 
@@ -107,13 +107,14 @@ public class mainUI {
 
 
 
-        viewSchedule viewSchedule = new viewSchedule();
-        viewSchedule.view();
+        viewScheduleManagerOwner viewScheduleManagerOwner = new viewScheduleManagerOwner();
+        viewScheduleManagerOwner.view();
 
         mechanicMainMenuView mechanicMainMenuView = new mechanicMainMenuView();
         mechanicMainMenuView.mainMenu();
 
-        createSchedule createSchedule = new createSchedule();
+        createSchedule createScheduleview = new createSchedule();
+        VBox createSchedule =  createScheduleview.cSchedule();
 
         ownerMainMenuView ownerMenuView = new ownerMainMenuView();
         ownerMenuView.mainMenu();
@@ -131,58 +132,66 @@ public class mainUI {
             public void handle(ActionEvent actionEvent) {
                 userName = loginPage.userName.getText().toLowerCase();
                 passwrod = loginPage.userPass.getText();
-                if (Objects.equals(userName, userPass.get(0)) && Objects.equals(passwrod, "12345")){
-                    root.getChildren().clear();
-                    root.getChildren().add(managerMainMenu.mainMenu);
+
+
+                int x = 0;
+                int found = -1;
+
+                while (x < allEmployees.size()){
+                    if (Objects.equals(userName, allEmployees.get(x).getFirstName())){
+                        found = x;
+                    }
+                    x++;
                 }
+                if (found != -1){
 
-                if (Objects.equals(userName,userPass.get(1)) && Objects.equals(passwrod, "12345")){
-                    root.getChildren().clear();
-                    root.getChildren().add(cashierMainMenuView.mainMenu);
-                }
-
-                if (Objects.equals(userName,userPass.get(2)) && Objects.equals(passwrod, "12345")){
-                    root.getChildren().clear();
-                    root.getChildren().add(mechanicMainMenuView.mainMenu);
-                }
-
-                if (Objects.equals(userName,userPass.get(3)) && Objects.equals(passwrod, "12345")){
-                    root.getChildren().clear();
-                    root.getChildren().add(ownerMenuView.mainMenuOwner);
-                }
-
-                if (Objects.equals(userName,userPass.get(4)) && Objects.equals(passwrod, "12345")){
-                    root.getChildren().clear();
-                    root.getChildren().add(maintenanceMainMenu.mainMenuMaintenance);
-                }
-
-            }
-        });
-
-        //add employee in main manger view
-        managerMainMenu.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                //TODO the date is the date of birth of the employee
-                //but the code below initializes date to the current date
-                //Date d = new Date();
-
-                //changed to LocalDate object so the code compiles
-                LocalDate d = LocalDate.now();
-
-                root.getChildren().clear();
-                root.getChildren().add(addEmployeeGridPane);
-                dataEmployee = new EmployeeData("1",addEmployee.employeeFNameTF.getText()
-                        , "     ", addEmployee.employeeLNameTF.getText(),"Phone #"
-                ,"Email", d,addEmployee.employeeSinTF.getText(),"employee");
-                addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
-                    @Override
-                    public void handle(ActionEvent actionEvent) {
-                        allEmployees.add(dataEmployee);
+                    if (Objects.equals("manager",allEmployees.get(found).getEmployeeType()) && Objects.equals(passwrod, "12345")){
                         root.getChildren().clear();
                         root.getChildren().add(managerMainMenu.mainMenu);
                     }
-                });
+
+                    if (Objects.equals("cashier",allEmployees.get(found).getEmployeeType())  && Objects.equals(passwrod, "12345")){
+                        root.getChildren().clear();
+                        root.getChildren().add(cashierMainMenuView.mainMenu);
+                    }
+
+                    if (Objects.equals("mechanic",allEmployees.get(found).getEmployeeType())  && Objects.equals(passwrod, "12345")){
+                        root.getChildren().clear();
+                        root.getChildren().add(mechanicMainMenuView.mainMenu);
+                    }
+
+                    if (Objects.equals("owner",allEmployees.get(found).getEmployeeType())  && Objects.equals(passwrod, "12345")){
+                        root.getChildren().clear();
+                        root.getChildren().add(ownerMenuView.mainMenuOwner);
+                    }
+
+                    if (Objects.equals("maintenance",allEmployees.get(found).getEmployeeType())  && Objects.equals(passwrod, "12345")){
+                        root.getChildren().clear();
+                        root.getChildren().add(maintenanceMainMenu.mainMenuMaintenance);
+                    }
+                }
+            }
+        });
+
+        managerMainMenu.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                root.getChildren().add(addEmployeeGridPane);
+            }
+        });
+
+        addEmployee.addEmployee.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                counter++;
+                EmployeeData newEmployee = new EmployeeData(Integer.toString(counter), addEmployee.employeeFNameTF.getText(), "n/a", addEmployee.employeeLNameTF.getText(),
+                        addEmployee.employeePhone.getText(), addEmployee.employeeEmail.getText(), addEmployee.employeeDOBTF.getValue(), addEmployee.employeeSinTF.getText(),
+                        addEmployee.typeGroup.getSelectedToggle().toString());
+                n.addEmployee(newEmployee);
+                n.addUser(newEmployee,newEmployee.getFirstName(),"12345");
+                root.getChildren().clear();
+                root.getChildren().add(managerMainMenu.mainMenu);
             }
         });
 
@@ -191,22 +200,14 @@ public class mainUI {
             public void handle(ActionEvent actionEvent) {
                 root.getChildren().clear();
                 int x = 0;
-                while (x < allEmployees.size()){
-                    removeEmployee.ListOfEmployees.getItems().add(allEmployees.get(x));
+                while (x < n.getAllEmployees().size()){
+                    removeEmployee.ListOfEmployees.getItems().addAll(n.getAllEmployees().get(x));
                     x++;
                 }
                 root.getChildren().add(removeEmployeeVbox);
-                removeEmployee.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
-                    @Override
-                    public void handle(ActionEvent actionEvent) {
-                        removeEmployee.ListOfEmployees.getItems().remove(removeEmployee.ListOfEmployees
-                                .getSelectionModel().getSelectedIndex());
-                        root.getChildren().clear();
-                        root.getChildren().add(removeEmployeeVbox);
-                    }
-                });
             }
         });
+
 
         removeEmployee.goBack.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -216,111 +217,49 @@ public class mainUI {
             }
         });
 
+        removeEmployee.removeEmployee.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+//                root.getChildren().clear();
+                allEmployees.remove(removeEmployee.ListOfEmployees.getSelectionModel().getSelectedItem());
+                removeEmployee.ListOfEmployees.getItems().remove(removeEmployee.ListOfEmployees.getSelectionModel().getSelectedItem());
+//                root.getChildren().add(removeEmployeeVbox);
+            }
+        });
+
+        managerMainMenu.checkEmployees.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent actionEvent) {
+                root.getChildren().clear();
+                int x = 0;
+                while (x < n.getAllEmployees().size()){
+                    removeEmployee.ListOfEmployees.getItems().addAll(n.getAllEmployees().get(x));
+                    x++;
+                }
+                root.getChildren().add(removeEmployeeVbox);
+            }
+        });
+
+
         managerMainMenu.createSchedule.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                root.getChildren().add(createSchedule.cSchedule());
-                createSchedule.createScheduleButton.setOnAction(new EventHandler<ActionEvent>() {
-                    @Override
-                    public void handle(ActionEvent actionEvent) {
-                        root.getChildren().clear();
-                        root.getChildren().add(managerMainMenu.mainMenu);
-                    }
-                });
-            }
-        });
-
-        managerMainMenu.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                viewSchedule.employeeName.getItems().add("Saeed");
-                viewSchedule.employeeName.getItems().add("Ivan");
-                viewSchedule.employeeName.getItems().add("Zadck");
-                viewSchedule.employeeName.getItems().add("Indder");
-                viewSchedule.employeeName.getItems().add("Zara");
 
                 int x = 0;
-                while (x < viewSchedule.employeeName.getItems().size()) {
-                    viewSchedule.employeeSchedule.getItems().add(viewSchedule.
-                            employeeName.getItems().get(x) +
-                            "--------> No Currect Schedule on File");
+                while(x < n.getAllEmployees().size()){
+                    createScheduleview.employeeCName.getItems().add(n.getAllEmployees().get(x).getFirstName());
                     x++;
                 }
-                root.getChildren().clear();
 
-                root.getChildren().add(viewSchedule.viewSchedule);
-            }
-        });
-        managerMainMenu.logOut.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
+                String selectedEmp = createScheduleview.employeeCName.getSelectionModel().getSelectedItem();
+
+                Shift newShift = new Shift(createScheduleview.selectDate.getValue(),)
                 root.getChildren().clear();
-                root.getChildren().add(loginPage.loginGroup);
+                root.getChildren().add(createSchedule);
             }
         });
 
-        viewSchedule.goBack.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                root.getChildren().add(managerMainMenu.mainMenu);
-            }
-        });
 
-        cashierMainMenuView.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                root.getChildren().add(viewSchedule.viewSchedule);
-            }
-        });
-
-        cashierMainMenuView.logOut.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                root.getChildren().add(loginPage.loginGroup);
-            }
-        });
-
-        cashierMainMenuView.totalSales.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                Label sale = new Label(" No reported sales");
-                sale.setFont(Font.font(25));
-                root.getChildren().add(sale);
-            }
-        });
-
-        cashierMainMenuView.timeOff.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                Label timeOff = new Label(" Time Off Accepted");
-                timeOff.setFont(Font.font(25));
-                root.getChildren().add(timeOff);
-            }
-        });
-
-        mechanicMainMenuView.viewSchedule.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                root.getChildren().add(viewSchedule.viewSchedule);
-            }
-        });
-
-        mechanicMainMenuView.machineStatus.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                root.getChildren().clear();
-                Label status = new Label("Status for the machines");
-                status.setFont(Font.font(25));
-                root.getChildren().add(status);
-            }
-        });
 
     }
 }
